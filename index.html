@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK NEXUS — 독자형 스마트 안경폰</title>
+  <title>HK-NEXUS 안경폰 · 피로 건강체크 · 태양광 충전 · HKWB</title>
   <style>
     :root {
-      --bg-dark: #07091a;
-      --bg-purple: #1b093a;
-      --card: rgba(25, 14, 58, 0.88);
-      --gold: #ffd447;
-      --neon: #38f2ff;
-      --text: #f7f8ff;
-      --sub: #bab5db;
-      --border: rgba(155, 92, 255, 0.36);
+      --bg-deep: #090514;
+      --bg-navy: #120c29;
+      --bg-purple: #26124d;
+      --card-bg: rgba(24, 13, 50, 0.92);
+      --card-border: rgba(246, 196, 83, 0.36);
+      --gold: #f6c453;
+      --gold-soft: #ffe08a;
+      --text-main: #f7f4ff;
+      --text-sub: #c5b8e8;
+      --accent-green: #2ee59d;
+      --shadow-gold: 0 0 24px rgba(246, 196, 83, 0.16);
     }
 
     * {
@@ -23,131 +26,1291 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: radial-gradient(circle at top left, #2f116b 0%, var(--bg-purple) 38%, var(--bg-dark) 100%);
-      color: var(--text);
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #37176e 0%, var(--bg-navy) 46%, var(--bg-deep) 100%);
+      color: var(--text-main);
       min-height: 100vh;
-      padding: 20px 16px 48px;
+      padding-bottom: 86px;
+      line-height: 1.5;
     }
 
-    .wrap {
-      max-width: 820px;
-      margin: 0 auto;
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(9, 5, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
     }
 
-    .hero {
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(12, 20, 58, 0.95));
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px 20px;
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: rgba(246, 196, 83, 0.13);
+      border: 1px solid var(--card-border);
+      color: var(--gold-soft);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      background: rgba(246, 196, 83, 0.25);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .lang-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-select {
+      background: #1b0f3a;
+      color: var(--gold-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      max-width: 145px;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 60;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: -320px;
+      width: 300px;
+      max-width: 85vw;
+      height: 100vh;
+      background: #140b2c;
+      border-right: 1px solid var(--card-border);
+      z-index: 70;
+      padding: 20px 16px;
+      overflow-y: auto;
+      transition: left 0.25s ease;
+    }
+
+    .drawer.open {
+      left: 0;
+    }
+
+    .drawer-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-section {
       margin-bottom: 18px;
     }
 
-    .tag {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--neon);
+    .drawer-label {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .drawer-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(246, 196, 83, 0.22);
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 8px;
       margin-bottom: 6px;
+      font-size: 13px;
+      cursor: pointer;
     }
 
-    h1 {
-      font-size: 25px;
-      font-weight: 900;
-      color: var(--gold);
-      margin-bottom: 10px;
+    .drawer-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-soft);
     }
 
-    .lead {
-      font-size: 14px;
-      color: var(--sub);
-      line-height: 1.65;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
       padding: 16px;
     }
 
-    .card-kicker {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--neon);
-      margin-bottom: 6px;
+    .view-panel {
+      display: none;
     }
 
-    .card-val {
-      font-size: 20px;
-      font-weight: 900;
+    .view-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
       color: var(--gold);
-      margin-bottom: 6px;
     }
 
-    .card-desc {
-      font-size: 13px;
-      color: var(--sub);
-      line-height: 1.55;
+    .badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(246, 196, 83, 0.16);
+      color: var(--gold-soft);
+      border: 1px solid rgba(246, 196, 83, 0.4);
     }
 
-    .footer-note {
-      margin-top: 18px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(56, 242, 255, 0.08);
-      border: 1px solid rgba(56, 242, 255, 0.28);
+    .badge.green {
+      background: rgba(46, 229, 157, 0.16);
+      color: var(--accent-green);
+      border-color: rgba(46, 229, 157, 0.42);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: rgba(14, 7, 32, 0.88);
+      border: 1px solid rgba(246, 196, 83, 0.25);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .stat-value {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--gold-soft);
+      margin-top: 4px;
+    }
+
+    .stat-note {
+      font-size: 11px;
+      color: var(--accent-green);
+      margin-top: 2px;
+    }
+
+    .node-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .node-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .node-card {
+      background: rgba(12, 6, 28, 0.92);
+      border: 1px solid rgba(46, 229, 157, 0.5);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+    }
+
+    .node-name {
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+
+    .node-ping {
+      color: var(--accent-green);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .action-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .action-btn {
+      background: linear-gradient(145deg, rgba(55, 23, 110, 0.78), rgba(19, 10, 42, 0.96));
+      border: 1px solid rgba(246, 196, 83, 0.32);
+      border-radius: 12px;
+      padding: 14px 10px;
+      color: var(--text-main);
       font-size: 13px;
-      color: var(--text);
-      line-height: 1.55;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    .action-btn.selected {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 14px rgba(46, 229, 157, 0.24);
+    }
+
+    .action-icon {
+      font-size: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .field input,
+    .field select {
+      background: #100826;
+      border: 1px solid rgba(246, 196, 83, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 13px;
+    }
+
+    .primary-btn {
+      background: linear-gradient(90deg, #e5ad36, #ffd66b);
+      color: #160b2e;
+      font-weight: 800;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .secondary-btn {
+      background: rgba(246, 196, 83, 0.14);
+      color: var(--gold-soft);
+      font-weight: 700;
+      border: 1px solid rgba(246, 196, 83, 0.4);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(246, 196, 83, 0.18);
+      text-align: left;
+    }
+
+    th {
+      color: var(--gold);
+      background: rgba(246, 196, 83, 0.08);
+    }
+
+    .log-box {
+      background: #0d071e;
+      border: 1px solid rgba(246, 196, 83, 0.22);
+      border-radius: 12px;
+      padding: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .log-item {
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .log-item:last-child {
+      border-bottom: none;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(11, 6, 24, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--card-border);
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-tab.active {
+      color: var(--gold);
+      background: rgba(246, 196, 83, 0.12);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #180d36;
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-x {
+      background: none;
+      border: none;
+      color: var(--gold-soft);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #23124a;
+      color: var(--gold-soft);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .coming-box {
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    .coming-box h3 {
+      color: var(--gold);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .coming-box p {
+      color: var(--text-sub);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .footer-meta {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sub);
+      padding: 8px 16px 12px;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <section class="hero">
-      <div class="tag">STANDALONE GLASSES PHONE · HK-NEXUS</div>
-      <h1>HK NEXUS 독자형 안경폰</h1>
-      <p class="lead">
-        스마트폰 연결 없이 단독으로 구동되는 일체형 스마트 안경폰 프로젝트입니다. 통화, 문자, 타자, 메신저 및 피로 건강체크 등 핵심 기능을 안경 본체 중심으로 구현하는 것을 목표로 합니다.
-      </p>
+  <header class="top-bar">
+    <div class="brand-group">
+      <button type="button" class="icon-btn" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
+      <div>
+        <div class="brand-title" data-i18n="brandTitle">HK-NEXUS 안경폰 · HKWB</div>
+        <div class="brand-sub" data-i18n="brandSub">ljw2358.github.io/HK-NEXUS · 추천인 ljw2358 · 고객센터 ASI 삐니</div>
+      </div>
+    </div>
+    <div class="lang-box">
+      <button type="button" class="icon-btn" onclick="openModal('exclamationModal')" title="Photo Text">!</button>
+      <select id="langSelect" class="lang-select" onchange="changeLanguage(this.value)" aria-label="Language"></select>
+    </div>
+  </header>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+  <aside id="sideDrawer" class="drawer">
+    <div class="drawer-title">
+      <span data-i18n="drawerTitle">HK-NEXUS 내비게이터</span>
+      <button type="button" class="close-x" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <div class="drawer-section">
+      <div class="drawer-label" data-i18n="navLabel">바로가기</div>
+      <button type="button" class="drawer-btn" onclick="switchTab('home'); toggleDrawer(false);" data-i18n="navHome">👓 홈 (피로 건강체크 · 태양광 충전)</button>
+      <button type="button" class="drawer-btn" onclick="switchTab('rates'); toggleDrawer(false);" data-i18n="navRates">📈 기간별 이율 & 수익 배분</button>
+      <button type="button" class="drawer-btn" onclick="switchTab('bank'); toggleDrawer(false);" data-i18n="navBank">🏦 은행 (COMING SOON)</button>
+      <button type="button" class="drawer-btn" onclick="switchTab('glasses'); toggleDrawer(false);" data-i18n="navGlasses">🔋 하드웨어 & 10대 분산망</button>
+    </div>
+    <div class="drawer-section">
+      <div class="drawer-label" data-i18n="supportLabel">백서 · 정책 · 고객센터</div>
+      <button type="button" class="drawer-btn" onclick="openModal('whitepaperModal'); toggleDrawer(false);" data-i18n="openWhitepaper">📘 6섹션 백서 요약</button>
+      <button type="button" class="drawer-btn" onclick="openModal('policyModal'); toggleDrawer(false);" data-i18n="openPolicy">⚖️ 이용약관 · 개인정보 · AML/KYC/KYB</button>
+      <button type="button" class="drawer-btn" onclick="openModal('pinnyModal'); toggleDrawer(false);" data-i18n="openPinny">🤖 고객센터 ASI 삐니</button>
+    </div>
+  </aside>
+
+  <main class="container">
+    <!-- 홈 탭 -->
+    <section id="view-home" class="view-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title" data-i18n="homeTitle">HK-NEXUS 단독형 안경폰 · 피로 건강체크 & 태양광 충전</div>
+            <div class="brand-sub" data-i18n="homeDesc">휴대폰 연결 불필요 · 태양광 충전 · 피로 건강체크 · 60개국어 변환 · 추천인 ljw2358</div>
+          </div>
+          <span class="badge green" id="networkBadge" data-i18n="nodesSynced">10대 분산망 동기화 완료</span>
+        </div>
+
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="fatigueLabel">피로 건강체크</div>
+            <div class="stat-value" id="fatigueScoreText">양호 (18/100)</div>
+            <div class="stat-note" id="fatigueStatusNote">눈·신체 피로 실시간 체크 활성</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="solarLabel">태양광 충전 · 배터리</div>
+            <div class="stat-value" id="solarOutputText">충전 중 (+14W · 36h)</div>
+            <div class="stat-note" id="solarSubNote">30g 미만 · 태양광 충전 연동</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="activeLangLabel">활성 언어 · 10대 노드</div>
+            <div class="stat-value" id="activeLangDisplay">한국어 (ko)</div>
+            <div class="stat-note" id="nodeSyncCount">10 / 10 (ko)</div>
+          </div>
+        </div>
+
+        <!-- 10대 분산 연동망 -->
+        <div class="card" style="background: rgba(12, 6, 28, 0.9); margin-bottom: 16px;">
+          <div class="card-header">
+            <div class="card-title" data-i18n="nodeGridTitle">10대 분산 연동망 상태</div>
+            <button type="button" class="secondary-btn" onclick="syncTenNodes()" data-i18n="syncNodesBtn">10대 노드 즉시 동기화</button>
+          </div>
+          <div class="node-grid" id="nodeGrid"></div>
+        </div>
+
+        <!-- 5x2 / 2x5 액션 그리드 -->
+        <div class="action-grid" id="nexusActionGrid">
+          <button type="button" class="action-btn selected" data-action="fatigueCheck" onclick="selectAction('fatigueCheck')">
+            <span class="action-icon">🩺</span>
+            <span data-i18n="actFatigue">피로 건강체크</span>
+          </button>
+          <button type="button" class="action-btn" data-action="solarCharge" onclick="selectAction('solarCharge')">
+            <span class="action-icon">☀️</span>
+            <span data-i18n="actSolar">태양광 충전</span>
+          </button>
+          <button type="button" class="action-btn" data-action="photo3p" onclick="selectAction('photo3p')">
+            <span class="action-icon">📷</span>
+            <span data-i18n="actPhoto">3인칭 사진</span>
+          </button>
+          <button type="button" class="action-btn" data-action="video3p" onclick="selectAction('video3p')">
+            <span class="action-icon">🎥</span>
+            <span data-i18n="actVideo">3인칭 동영상</span>
+          </button>
+          <button type="button" class="action-btn" data-action="smsSend" onclick="selectAction('smsSend')">
+            <span class="action-icon">💬</span>
+            <span data-i18n="actSms">단독 문자</span>
+          </button>
+          <button type="button" class="action-btn" data-action="kakaoSend" onclick="selectAction('kakaoSend')">
+            <span class="action-icon">💛</span>
+            <span data-i18n="actKakao">단독 카카오톡</span>
+          </button>
+          <button type="button" class="action-btn" onclick="switchTab('rates')">
+            <span class="action-icon">📊</span>
+            <span data-i18n="actRates">기간별 이율</span>
+          </button>
+          <button type="button" class="action-btn" onclick="openModal('whitepaperModal')">
+            <span class="action-icon">📑</span>
+            <span data-i18n="actWhitepaper">6섹션 백서</span>
+          </button>
+          <button type="button" class="action-btn" onclick="openModal('pinnyModal')">
+            <span class="action-icon">🤖</span>
+            <span data-i18n="actPinny">ASI 삐니</span>
+          </button>
+          <button type="button" class="action-btn" onclick="resetState()">
+            <span class="action-icon">🔄</span>
+            <span data-i18n="actReset">초기화</span>
+          </button>
+        </div>
+
+        <!-- 실행 워크스페이스 -->
+        <div class="card" style="margin-top: 16px; background: rgba(13, 6, 30, 0.92);">
+          <div class="card-header">
+            <div class="card-title" id="workspaceTitle" data-i18n="wsFatigueTitle">피로 건강체크 실행</div>
+            <span class="badge" id="workspaceTag" data-i18n="actFatigue">피로 건강체크</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="targetInput" data-i18n="targetLabel">체크 대상 / 광량 / 수신자 메모</label>
+              <input id="targetInput" type="text" placeholder="예: 야외 태양광 / 눈 피로 점검 / 수신자" />
+            </div>
+            <div class="field">
+              <label for="modeSelect" data-i18n="modeLabel">실행 모드 선택</label>
+              <select id="modeSelect">
+                <option value="auto" data-i18n="modeAuto">자동 정밀 진단 · 충전</option>
+                <option value="eco" data-i18n="modeEco">저전력 · 휴식 권고 모드</option>
+                <option value="boost" data-i18n="modeBoost">고출력 · 집중 케어 모드</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="primary-btn" id="executeBtn" onclick="executeAction()" data-i18n="executeBtn">실행하기</button>
+            <button type="button" class="secondary-btn" onclick="openModal('pinnyModal')" data-i18n="openPinny">고객센터 ASI 삐니</button>
+          </div>
+          <div class="log-box" id="txLogBox"></div>
+        </div>
+      </div>
     </section>
 
-    <div class="grid">
+    <!-- 기간별 이율 & 수익 배분 탭 -->
+    <section id="view-rates" class="view-panel">
       <div class="card">
-        <div class="card-kicker">무게 목표</div>
-        <div class="card-val">30g 이하</div>
-        <p class="card-desc">장시간 착용 부담을 줄이기 위해 30g 이하 경량 설계를 목표로 합니다.</p>
+        <div class="card-header">
+          <div class="card-title" data-i18n="ratesTableTitle">기간별 예치 이율 및 중도 해지 조건</div>
+          <span class="badge" data-i18n="earlyRateBadge">중도 해지 이율 2%</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colPeriod">예치 기간</th>
+                <th data-i18n="colRate">적용 이율 범위</th>
+                <th data-i18n="colEarly">중도 해지 이율</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="p6m">6개월</td>
+                <td>4% ~ 7%</td>
+                <td>2%</td>
+              </tr>
+              <tr>
+                <td data-i18n="p1y">1년</td>
+                <td>6% ~ 10%</td>
+                <td>2%</td>
+              </tr>
+              <tr>
+                <td data-i18n="p2y">2년</td>
+                <td>8% ~ 14%</td>
+                <td>2%</td>
+              </tr>
+              <tr>
+                <td data-i18n="p3y">3년</td>
+                <td>10% ~ 18%</td>
+                <td>2%</td>
+              </tr>
+              <tr>
+                <td data-i18n="p5y">5년</td>
+                <td>15% ~ 23%</td>
+                <td>2%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div class="card">
-        <div class="card-kicker">배터리 지속 목표</div>
-        <div class="card-val">36시간</div>
-        <p class="card-desc">별도의 외장 배터리나 추가 웨어러블 기기 없이 36시간 구동을 목표로 합니다.</p>
+        <div class="card-header">
+          <div class="card-title" data-i18n="profitTitle">플랫폼 순수익 배분 구조</div>
+          <span class="badge">UBI · 운영비 · HK 사회재단 40%</span>
+        </div>
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-label">UBI</div>
+            <div class="stat-value">30%</div>
+            <div class="stat-note" data-i18n="ubiNote">글로벌 사용자 순환 배분</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="opCostLabel">회사 운영비</div>
+            <div class="stat-value">30%</div>
+            <div class="stat-note" data-i18n="opNote">인프라 · 보안 · 운영</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="foundLabel">HK 사회재단</div>
+            <div class="stat-value">40%</div>
+            <div class="stat-note" data-i18n="foundNote">투자자본 필요 시 활용</div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="card">
-        <div class="card-kicker">렌즈 및 촬영</div>
-        <div class="card-val">다초점 · 변색 · 1/3인칭</div>
-        <p class="card-desc">다초점 렌즈 및 변색 렌즈 적용과 착용 중 1인칭 영상 및 배경이 담긴 3인칭 촬영 기능을 구상합니다.</p>
+    <!-- 은행 탭 (COMING SOON) -->
+    <section id="view-bank" class="view-panel">
+      <div class="card coming-box">
+        <span class="badge">HK-BANK · ljw2358.github.io/HK-BANK</span>
+        <h3 style="margin-top: 12px;" data-i18n="bankComingTitle">은행 서비스 COMING SOON</h3>
+        <p data-i18n="bankComingDesc">HK-BANK(송금, 입금, 출금, 예치, 대출) 정식 오픈 준비 중입니다.</p>
+        <button type="button" class="primary-btn" onclick="switchTab('home')" data-i18n="backHome">홈으로 돌아가기</button>
       </div>
+    </section>
 
+    <!-- 하드웨어 사양 탭 -->
+    <section id="view-glasses" class="view-panel">
       <div class="card">
-        <div class="card-kicker">메모리 및 A/S</div>
-        <div class="card-val">TB급 · 통신사 A/S</div>
-        <p class="card-desc">테라(TB)급 메모리 구성을 목표로 하며, 국내 A/S는 기존 SK·LG·KT 대리점망 활용을 구상합니다.</p>
+        <div class="card-header">
+          <div class="card-title" data-i18n="hwSpecTitle">HK-NEXUS 하드웨어 핵심 사양</div>
+          <span class="badge green" data-i18n="hwBadge">휴대폰 연결 불필요 단독형</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colItem">항목</th>
+                <th data-i18n="colSpec">사양</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="hwFatigue">피로 건강체크</td>
+                <td data-i18n="hwFatigueVal">실시간 피로 지수 분석 및 휴식·건강 알림</td>
+              </tr>
+              <tr>
+                <td data-i18n="hwSolar">태양광 충전 & 배터리</td>
+                <td data-i18n="hwSolarVal">태양광 충전 + 36시간 배터리 + 30g 미만 초경량</td>
+              </tr>
+              <tr>
+                <td data-i18n="hwOptic">광학 · 촬영 · 저장</td>
+                <td data-i18n="hwOpticVal">다초점 변색 렌즈 · 3인칭 사진/동영상 · 테라급 메모리</td>
+              </tr>
+              <tr>
+                <td data-i18n="hwComms">단독 통신</td>
+                <td data-i18n="hwCommsVal">휴대폰 연결 없이 단독 문자 · 카카오톡 지원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
+    </section>
+
+    <div class="footer-meta">
+      support@hkwb.world · Ref: ljw2358 · HK-NEXUS / HKWB
     </div>
+  </main>
 
-    <div class="footer-note">
-      HK 그룹 총재 이재완 · 문의: support@hkwb.world · 스마트폰 대체형 독자 안경폰(HK-NEXUS) 기획안
+  <!-- 하단 고정 4탭 -->
+  <nav class="bottom-nav" aria-label="Bottom Navigation">
+    <button type="button" class="nav-tab active" data-tab="home" onclick="switchTab('home')">
+      <span>👓</span>
+      <span data-i18n="tabHome">홈</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="rates" onclick="switchTab('rates')">
+      <span>📈</span>
+      <span data-i18n="tabRates">이율</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="bank" onclick="switchTab('bank')">
+      <span>🏦</span>
+      <span data-i18n="tabBank">은행</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="glasses" onclick="switchTab('glasses')">
+      <span>🔋</span>
+      <span data-i18n="tabGlasses">사양</span>
+    </button>
+  </nav>
+
+  <!-- 고객센터 ASI 삐니 모달 -->
+  <div id="pinnyModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'pinnyModal')">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span data-i18n="pinnyModalTitle">고객센터 ASI 삐니</span>
+        <button type="button" class="close-x" onclick="closeModal('pinnyModal')">✕</button>
+      </div>
+      <p style="font-size: 13px; color: var(--text-sub); margin-bottom: 10px;" data-i18n="pinnyIntro">
+        안녕하세요! 고객센터 ASI 삐니입니다. HK-NEXUS 피로 건강체크, 태양광 충전, 기간별 이율(4~23%, 중도 해지 2%), 10대 분산망, 추천인 ljw2358, support@hkwb.world 문의를 지원합니다.
+      </p>
+      <div class="field">
+        <label for="pinnyQuestion" data-i18n="pinnyInputLabel">질문 입력</label>
+        <input id="pinnyQuestion" type="text" placeholder="예: 피로 건강체크와 태양광 충전은 어떻게 되나요?" />
+      </div>
+      <div class="btn-row">
+        <button type="button" class="primary-btn" onclick="askPinny()" data-i18n="pinnyAskBtn">ASI 삐니에게 질문</button>
+      </div>
+      <div id="pinnyAnswer" class="log-box" style="margin-top: 10px;">
+        <div class="log-item"><span data-i18n="pinnyReady">ASI 삐니가 대기 중입니다.</span></div>
+      </div>
     </div>
   </div>
+
+  <!-- 6섹션 백서 모달 -->
+  <div id="whitepaperModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'whitepaperModal')">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span data-i18n="wpTitle">6섹션 백서 요약</span>
+        <button type="button" class="close-x" onclick="closeModal('whitepaperModal')">✕</button>
+      </div>
+      <p style="font-size: 13px; color: var(--text-sub); margin-bottom: 10px;" data-i18n="wpBody">
+        1. 글로벌 포용 금융 · 2. 웹3 파이 연동 & 10대 분산망 · 3. 기간별 예치(4~23%) 및 중도 해지(2%) · 4. 수익 배분(UBI 30%, 회사 운영비 30%, HK 사회재단 40%) · 5. AML/KYC/KYB · 6. HK-NEXUS & HK-BANK
+      </p>
+      <button type="button" class="primary-btn" onclick="closeModal('whitepaperModal')" data-i18n="confirmBtn">확인</button>
+    </div>
+  </div>
+
+  <!-- 정책 모달 -->
+  <div id="policyModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'policyModal')">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span data-i18n="policyTitle">이용약관 · 개인정보처리방침 · AML/KYC/KYB</span>
+        <button type="button" class="close-x" onclick="closeModal('policyModal')">✕</button>
+      </div>
+      <p style="font-size: 13px; color: var(--text-sub); margin-bottom: 10px;" data-i18n="policyBody">
+        HK-NEXUS 및 HKWB는 AML, KYC, KYB 기준을 준수하며 공식 고객지원 이메일은 support@hkwb.world 입니다.
+      </p>
+      <button type="button" class="primary-btn" onclick="closeModal('policyModal')" data-i18n="closeBtn">닫기</button>
+    </div>
+  </div>
+
+  <!-- 느낌표 사진 텍스트 생성 모달 -->
+  <div id="exclamationModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'exclamationModal')">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span>! 사진 → 선택 언어 텍스트 생성</span>
+        <button type="button" class="close-x" onclick="closeModal('exclamationModal')">✕</button>
+      </div>
+      <div class="field">
+        <label for="photoInput" data-i18n="photoLabel">이미지 선택</label>
+        <input id="photoInput" type="file" accept="image/*" onchange="generatePhotoText(this)" />
+      </div>
+      <div id="photoResult" class="log-box" style="margin-top: 10px;">
+        <div class="log-item"><span data-i18n="noPhoto">선택된 사진이 없습니다.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const LANGUAGES = [
+      ["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh-CN", "简体中文"], ["zh-TW", "繁體中文"],
+      ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"], ["it", "Italiano"], ["pt", "Português"],
+      ["ru", "Русский"], ["ar", "العربية"], ["hi", "हिन्दी"], ["th", "ไทย"], ["vi", "Tiếng Việt"],
+      ["id", "Bahasa Indonesia"], ["ms", "Bahasa Melayu"], ["tr", "Türkçe"], ["nl", "Nederlands"], ["pl", "Polski"],
+      ["sv", "Svenska"], ["no", "Norsk"], ["da", "Dansk"], ["fi", "Suomi"], ["el", "Ελληνικά"],
+      ["he", "עברית"], ["uk", "Українська"], ["cs", "Čeština"], ["ro", "Română"], ["hu", "Magyar"],
+      ["fa", "فارسی"], ["ur", "اردو"], ["bn", "বাংলা"], ["ta", "தமிழ்"], ["te", "తెలుగు"],
+      ["mr", "मराठी"], ["gu", "ગુજરાતી"], ["kn", "ಕನ್ನಡ"], ["ml", "മലയാളം"], ["pa", "ਪੰਜਾਬੀ"],
+      ["sw", "Kiswahili"], ["am", "አማርኛ"], ["zu", "isiZulu"], ["af", "Afrikaans"], ["tl", "Filipino"],
+      ["my", "မြန်မာ"], ["km", "ខ្មែរ"], ["lo", "ລາວ"], ["ne", "नेपाली"], ["si", "සිංහල"],
+      ["ka", "ქართული"], ["hy", "Հայերեն"], ["az", "Azərbaycan"], ["kk", "Қазақ"], ["uz", "Oʻzbek"],
+      ["bg", "Български"], ["hr", "Hrvatski"], ["sr", "Српски"], ["sk", "Slovenčina"], ["sl", "Slovenščina"]
+    ];
+
+    const DICT = {
+      ko: {
+        brandTitle: "HK-NEXUS 안경폰 · HKWB",
+        brandSub: "ljw2358.github.io/HK-NEXUS · 추천인 ljw2358 · 고객센터 ASI 삐니",
+        drawerTitle: "HK-NEXUS 내비게이터",
+        navLabel: "바로가기",
+        navHome: "👓 홈 (피로 건강체크 · 태양광 충전)",
+        navRates: "📈 기간별 이율 & 수익 배분",
+        navBank: "🏦 은행 (COMING SOON)",
+        navGlasses: "🔋 하드웨어 & 10대 분산망",
+        supportLabel: "백서 · 정책 · 고객센터",
+        openWhitepaper: "📘 6섹션 백서 요약",
+        openPolicy: "⚖️ 이용약관 · 개인정보 · AML/KYC/KYB",
+        openPinny: "🤖 고객센터 ASI 삐니",
+        homeTitle: "HK-NEXUS 단독형 안경폰 · 피로 건강체크 & 태양광 충전",
+        homeDesc: "휴대폰 연결 불필요 · 태양광 충전 · 피로 건강체크 · 60개국어 변환 · 추천인 ljw2358",
+        nodesSynced: "10대 분산망 동기화 완료",
+        fatigueLabel: "피로 건강체크",
+        fatigueStatusNote: "눈·신체 피로 실시간 체크 활성",
+        solarLabel: "태양광 충전 · 배터리",
+        solarSubNote: "30g 미만 · 태양광 충전 연동",
+        activeLangLabel: "활성 언어 · 10대 노드",
+        nodeGridTitle: "10대 분산 연동망 상태",
+        syncNodesBtn: "10대 노드 즉시 동기화",
+        actFatigue: "피로 건강체크",
+        actSolar: "태양광 충전",
+        actPhoto: "3인칭 사진",
+        actVideo: "3인칭 동영상",
+        actSms: "단독 문자",
+        actKakao: "단독 카카오톡",
+        actRates: "기간별 이율",
+        actWhitepaper: "6섹션 백서",
+        actPinny: "ASI 삐니",
+        actReset: "초기화",
+        wsFatigueTitle: "피로 건강체크 실행",
+        targetLabel: "체크 대상 / 광량 / 수신자 메모",
+        modeLabel: "실행 모드 선택",
+        modeAuto: "자동 정밀 진단 · 충전",
+        modeEco: "저전력 · 휴식 권고 모드",
+        modeBoost: "고출력 · 집중 케어 모드",
+        executeBtn: "실행하기",
+        ratesTableTitle: "기간별 예치 이율 및 중도 해지 조건",
+        earlyRateBadge: "중도 해지 이율 2%",
+        colPeriod: "예치 기간",
+        colRate: "적용 이율 범위",
+        colEarly: "중도 해지 이율",
+        p6m: "6개월",
+        p1y: "1년",
+        p2y: "2년",
+        p3y: "3년",
+        p5y: "5년",
+        profitTitle: "플랫폼 순수익 배분 구조",
+        ubiNote: "글로벌 사용자 순환 배분",
+        opCostLabel: "회사 운영비",
+        opNote: "인프라 · 보안 · 운영",
+        foundLabel: "HK 사회재단",
+        foundNote: "투자자본 필요 시 활용",
+        bankComingTitle: "은행 서비스 COMING SOON",
+        bankComingDesc: "HK-BANK(송금, 입금, 출금, 예치, 대출) 정식 오픈 준비 중입니다.",
+        hwSpecTitle: "HK-NEXUS 하드웨어 핵심 사양",
+        hwBadge: "휴대폰 연결 불필요 단독형",
+        colItem: "항목",
+        colSpec: "사양",
+        hwFatigue: "피로 건강체크",
+        hwFatigueVal: "실시간 피로 지수 분석 및 휴식·건강 알림",
+        hwSolar: "태양광 충전 & 배터리",
+        hwSolarVal: "태양광 충전 + 36시간 배터리 + 30g 미만 초경량",
+        hwOptic: "광학 · 촬영 · 저장",
+        hwOpticVal: "다초점 변색 렌즈 · 3인칭 사진/동영상 · 테라급 메모리",
+        hwComms: "단독 통신",
+        hwCommsVal: "휴대폰 연결 없이 단독 문자 · 카카오톡 지원",
+        tabHome: "홈",
+        tabRates: "이율",
+        tabBank: "은행",
+        tabGlasses: "사양",
+        pinnyModalTitle: "고객센터 ASI 삐니",
+        pinnyIntro: "안녕하세요! 고객센터 ASI 삐니입니다. HK-NEXUS 피로 건강체크, 태양광 충전, 기간별 이율(4~23%, 중도 해지 2%), 10대 분산망, 추천인 ljw2358, support@hkwb.world 문의를 지원합니다.",
+        pinnyInputLabel: "질문 입력",
+        pinnyAskBtn: "ASI 삐니에게 질문",
+        pinnyReady: "ASI 삐니가 대기 중입니다.",
+        wpTitle: "6섹션 백서 요약",
+        wpBody: "1. 글로벌 포용 금융 · 2. 웹3 파이 연동 & 10대 분산망 · 3. 기간별 예치(4~23%) 및 중도 해지(2%) · 4. 수익 배분(UBI 30%, 회사 운영비 30%, HK 사회재단 40%) · 5. AML/KYC/KYB · 6. HK-NEXUS & HK-BANK",
+        policyTitle: "이용약관 · 개인정보처리방침 · AML/KYC/KYB",
+        policyBody: "HK-NEXUS 및 HKWB는 AML, KYC, KYB 기준을 준수하며 공식 고객지원 이메일은 support@hkwb.world 입니다.",
+        photoLabel: "이미지 선택",
+        noPhoto: "선택된 사진이 없습니다.",
+        confirmBtn: "확인",
+        closeBtn: "닫기"
+      },
+      en: {
+        brandTitle: "HK-NEXUS GLASSES · HKWB",
+        brandSub: "ljw2358.github.io/HK-NEXUS · Ref ljw2358 · Support ASI Pinny",
+        drawerTitle: "HK-NEXUS Navigator",
+        navLabel: "Navigation",
+        navHome: "👓 Home (Fatigue Health · Solar Charge)",
+        navRates: "📈 Term Rates & Profit Split",
+        navBank: "🏦 Bank (COMING SOON)",
+        navGlasses: "🔋 Hardware & 10-Node Mesh",
+        supportLabel: "Whitepaper · Policy · Support",
+        openWhitepaper: "📘 6-Section Whitepaper",
+        openPolicy: "⚖️ Terms · Privacy · AML/KYC/KYB",
+        openPinny: "🤖 Support ASI Pinny",
+        homeTitle: "HK-NEXUS Standalone Glasses · Fatigue Health & Solar Charging",
+        homeDesc: "No Phone Needed · Solar Charging · Fatigue Health Check · 60 Languages · Ref ljw2358",
+        nodesSynced: "10-Node Network Synced",
+        fatigueLabel: "Fatigue Health Check",
+        fatigueStatusNote: "Real-time eye & body fatigue check active",
+        solarLabel: "Solar Charging · Battery",
+        solarSubNote: "<30g weight · Solar charging active",
+        activeLangLabel: "Active Language · 10 Nodes",
+        nodeGridTitle: "10-Node Distributed Network Status",
+        syncNodesBtn: "Sync 10 Nodes Now",
+        actFatigue: "Fatigue Check",
+        actSolar: "Solar Charge",
+        actPhoto: "3rd-Person Photo",
+        actVideo: "3rd-Person Video",
+        actSms: "Standalone SMS",
+        actKakao: "Standalone Kakao",
+        actRates: "Term Rates",
+        actWhitepaper: "Whitepaper",
+        actPinny: "ASI Pinny",
+        actReset: "Reset",
+        wsFatigueTitle: "Run Fatigue Health Check",
+        targetLabel: "Target / Lux / Recipient Memo",
+        modeLabel: "Execution Mode",
+        modeAuto: "Auto Precision Diagnostic & Charge",
+        modeEco: "Low Power & Rest Advisory",
+        modeBoost: "High Output & Focus Care",
+        executeBtn: "Execute",
+        ratesTableTitle: "Deposit Interest Rates & Early Withdrawal Terms",
+        earlyRateBadge: "Early Exit Rate 2%",
+        colPeriod: "Period",
+        colRate: "Rate Range",
+        colEarly: "Early Exit Rate",
+        p6m: "6 Months",
+        p1y: "1 Year",
+        p2y: "2 Years",
+        p3y: "3 Years",
+        p5y: "5 Years",
+        profitTitle: "Net Profit Allocation Model",
+        ubiNote: "Global UBI Circulation",
+        opCostLabel: "Operating Expenses",
+        opNote: "Infrastructure · Security · Ops",
+        foundLabel: "HK Social Foundation",
+        foundNote: "Used for Capital / Acquisitions",
+        bankComingTitle: "Banking Service COMING SOON",
+        bankComingDesc: "HK-BANK (Transfer, Deposit, Withdraw, Lock, Loan) is preparing for launch.",
+        hwSpecTitle: "HK-NEXUS Hardware Core Specifications",
+        hwBadge: "Standalone Without Phone",
+        colItem: "Item",
+        colSpec: "Specification",
+        hwFatigue: "Fatigue Health Check",
+        hwFatigueVal: "Real-time fatigue score analysis and rest/health alerts",
+        hwSolar: "Solar Charging & Battery",
+        hwSolarVal: "Solar charging + 36h battery + <30g ultra-lightweight",
+        hwOptic: "Optics · Capture · Storage",
+        hwOpticVal: "Multifocal photochromic lenses · 3rd-person photo/video · TB memory",
+        hwComms: "Standalone Comms",
+        hwCommsVal: "Standalone SMS & KakaoTalk without a phone",
+        tabHome: "Home",
+        tabRates: "Rates",
+        tabBank: "Bank",
+        tabGlasses: "Specs",
+        pinnyModalTitle: "Support ASI Pinny",
+        pinnyIntro: "Hello! I am ASI Pinny. Ask me about HK-NEXUS fatigue health check, solar charging, term rates (4~23%, early exit 2%), 10-node mesh, referral ljw2358, or support@hkwb.world.",
+        pinnyInputLabel: "Enter Question",
+        pinnyAskBtn: "Ask ASI Pinny",
+        pinnyReady: "ASI Pinny is ready.",
+        wpTitle: "6-Section Whitepaper Summary",
+        wpBody: "1. Inclusive Finance · 2. Pi Web3 & 10-Node Mesh · 3. Term Deposits (4~23%) & Early Exit (2%) · 4. Profit Split (UBI 30%, Ops 30%, HK Foundation 40%) · 5. AML/KYC/KYB · 6. HK-NEXUS & HK-BANK",
+        policyTitle: "Terms · Privacy Policy · AML/KYC/KYB",
+        policyBody: "HK-NEXUS and HKWB follow AML, KYC, and KYB standards. Official support: support@hkwb.world.",
+        photoLabel: "Select Image",
+        noPhoto: "No image selected.",
+        confirmBtn: "Confirm",
+        closeBtn: "Close"
+      }
+    };
+
+    const TEN_NODES = [
+      "NODE-01 · KR-SEOUL", "NODE-02 · KR-BUSAN", "NODE-03 · JP-TOKYO", "NODE-04 · SG-HUB", "NODE-05 · HK-CORE",
+      "NODE-06 · US-WEST", "NODE-07 · US-EAST", "NODE-08 · EU-FRANKFURT", "NODE-09 · UK-LONDON", "NODE-10 · UAE-DUBAI"
+    ];
+
+    function loadPersistedLang() {
+      try {
+        const saved = localStorage.getItem("hknexus_lang60");
+        if (saved && LANGUAGES.some(([code]) => code === saved)) return saved;
+        const hashMatch = window.location.hash.match(/lang=([a-zA-Z-]+)/);
+        if (hashMatch && LANGUAGES.some(([code]) => code === hashMatch[1])) return hashMatch[1];
+      } catch (_) {}
+      return "ko";
+    }
+
+    function savePersistedLang(langCode) {
+      try {
+        localStorage.setItem("hknexus_lang60", langCode);
+        sessionStorage.setItem("hknexus_lang60", langCode);
+        window.location.hash = `lang=${encodeURIComponent(langCode)}`;
+      } catch (_) {}
+    }
+
+    const state = {
+      lang: loadPersistedLang(),
+      currentAction: "fatigueCheck",
+      fatigueScore: 18,
+      solarWatts: 14
+    };
+
+    function getText(key) {
+      if (DICT[state.lang] && DICT[state.lang][key]) return DICT[state.lang][key];
+      if (DICT.en[key]) return DICT.en[key];
+      return DICT.ko[key] || key;
+    }
+
+    function applyLanguageDeep() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        el.textContent = getText(key);
+      });
+      const found = LANGUAGES.find(([c]) => c === state.lang);
+      const label = found ? `${found[1]} (${found[0]})` : state.lang;
+      document.getElementById("activeLangDisplay").textContent = label;
+      updateVitals();
+      renderNodes();
+      selectAction(state.currentAction);
+    }
+
+    function initLanguages() {
+      const select = document.getElementById("langSelect");
+      select.innerHTML = LANGUAGES.map(([code, name]) =>
+        `<option value="${code}" ${code === state.lang ? "selected" : ""}>${name}</option>`
+      ).join("");
+    }
+
+    function changeLanguage(langCode) {
+      state.lang = langCode;
+      savePersistedLang(langCode);
+      applyLanguageDeep();
+      appendLog(`[60-LANG] ${langCode} · ${getText("nodesSynced")}`);
+      showToast(`${langCode} → ${getText("nodesSynced")}`);
+    }
+
+    function renderNodes() {
+      const grid = document.getElementById("nodeGrid");
+      grid.innerHTML = TEN_NODES.map((name, idx) => {
+        const ms = 12 + ((idx * 7) % 29);
+        return `
+          <div class="node-card">
+            <div class="node-name">${name}</div>
+            <div class="node-ping">● ACTIVE · ${ms}ms · [${state.lang}]</div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("nodeSyncCount").textContent = `10 / 10 (${state.lang})`;
+    }
+
+    function syncTenNodes() {
+      renderNodes();
+      const msg = `${getText("nodesSynced")} (${state.lang})`;
+      appendLog(msg);
+      showToast(msg);
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById("sideDrawer").classList.toggle("open", open);
+      document.getElementById("drawerBackdrop").classList.toggle("open", open);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".view-panel").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-tab").forEach(el => el.classList.remove("active"));
+      const panel = document.getElementById(`view-${tabName}`);
+      if (panel) panel.classList.add("active");
+      const btn = document.querySelector(`.nav-tab[data-tab="${tabName}"]`);
+      if (btn) btn.classList.add("active");
+    }
+
+    function selectAction(action) {
+      state.currentAction = action;
+      document.querySelectorAll("#nexusActionGrid .action-btn").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.action === action);
+      });
+      const map = {
+        fatigueCheck: "actFatigue",
+        solarCharge: "actSolar",
+        photo3p: "actPhoto",
+        video3p: "actVideo",
+        smsSend: "actSms",
+        kakaoSend: "actKakao"
+      };
+      const label = getText(map[action] || "actFatigue");
+      document.getElementById("workspaceTitle").textContent = `${label} · HK-NEXUS`;
+      document.getElementById("workspaceTag").textContent = label;
+    }
+
+    function executeAction() {
+      const note = document.getElementById("targetInput").value.trim() || "HK-NEXUS";
+      const mode = document.getElementById("modeSelect").selectedOptions[0].textContent;
+      const action = state.currentAction;
+      let logMsg = "";
+
+      if (action === "fatigueCheck") {
+        state.fatigueScore = Math.min(95, Math.max(10, ((state.fatigueScore + 11) % 70) + 12));
+        logMsg = `[${state.lang}] ${getText("actFatigue")} (${state.fatigueScore}/100) · ${note} · ${mode}`;
+      } else if (action === "solarCharge") {
+        state.solarWatts = ((state.solarWatts + 4) % 18) + 8;
+        logMsg = `[${state.lang}] ${getText("actSolar")} (+${state.solarWatts}W) · ${note} · ${mode}`;
+      } else {
+        logMsg = `[${state.lang}] ${getText("actFatigue")}/${getText("actSolar")} · ${note} · ${mode}`;
+      }
+
+      updateVitals();
+      appendLog(logMsg);
+      document.getElementById("targetInput").value = "";
+      showToast(logMsg);
+    }
+
+    function resetState() {
+      state.fatigueScore = 18;
+      state.solarWatts = 14;
+      updateVitals();
+      appendLog(`[${state.lang}] ${getText("actReset")}`);
+      showToast(getText("actReset"));
+    }
+
+    function updateVitals() {
+      const status = state.fatigueScore >= 60 ? "주의" : "양호";
+      document.getElementById("fatigueScoreText").textContent = `${status} (${state.fatigueScore}/100)`;
+      document.getElementById("solarOutputText").textContent = `+${state.solarWatts}W · 36h`;
+    }
+
+    function appendLog(text) {
+      const box = document.getElementById("txLogBox");
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const row = document.createElement("div");
+      row.className = "log-item";
+      row.innerHTML = `<span>${text}</span><span>${now}</span>`;
+      box.prepend(row);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function askPinny() {
+      const q = document.getElementById("pinnyQuestion").value.trim() || "HK-NEXUS";
+      const ans = document.getElementById("pinnyAnswer");
+      const text = `ASI 삐니 [${state.lang}]: "${q}" → 피로 건강체크(${state.fatigueScore}/100) & 태양광 충전(+${state.solarWatts}W) 활성 · 예치 이율 4~23%(중도 해지 2%) · 수익 배분 UBI 30%, 운영비 30%, HK 사회재단 40% · support@hkwb.world (Ref: ljw2358)`;
+      ans.innerHTML = `<div class="log-item"><span>${text}</span></div>`;
+    }
+
+    function generatePhotoText(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      document.getElementById("photoResult").innerHTML =
+        `<div class="log-item"><span>[${state.lang}] ${file.name} (${Math.round(file.size / 1024)} KB) · HK-NEXUS / ljw2358</span></div>`;
+      showToast(`[${state.lang}] OK`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => toast.classList.remove("show"), 2300);
+    }
+
+    initLanguages();
+    applyLanguageDeep();
+    appendLog("HK-NEXUS · Fatigue Check + Solar Charging · 10-Node Mesh · ASI Pinny · Ref ljw2358");
+  </script>
 </body>
 </html>
