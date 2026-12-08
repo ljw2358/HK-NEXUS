@@ -6,18 +6,19 @@
   <title>HK 넥서스 (HK NEXUS) - 세상의 모든 가치를 담은 초연결 넥서스</title>
   <style>
     :root {
-      --bg-page: #f5f8fc;
-      --bg-card: #ffffff;
-      --bg-soft: #eef4fb;
-      --bg-accent-soft: #e3effd;
-      --text-main: #102033;
-      --text-sub: #4a5d73;
-      --text-muted: #72859c;
-      --primary: #0f62fe;
-      --primary-dark: #0043ce;
-      --teal: #0b877d;
-      --border: #d9e4f0;
-      --shadow: 0 8px 24px rgba(16, 32, 51, 0.06);
+      --bg-page: #05080f;
+      --bg-deep-navy: #091324;
+      --bg-card: #0e1a2e;
+      --bg-soft: #13233d;
+      --bg-accent-soft: #122d4f;
+      --text-main: #f1f6fc;
+      --text-sub: #b8c7dc;
+      --text-muted: #7f94b2;
+      --primary: #2f81f7;
+      --primary-hover: #4895ff;
+      --teal: #20c9b7;
+      --border: #1e3252;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
@@ -32,7 +33,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
-      background: linear-gradient(180deg, #f7faff 0%, var(--bg-page) 100%);
+      background: radial-gradient(circle at top right, #0d1d38 0%, var(--bg-deep-navy) 38%, var(--bg-page) 100%);
       color: var(--text-main);
       line-height: 1.55;
       padding-bottom: calc(var(--nav-height) + 28px);
@@ -40,11 +41,12 @@
     }
 
     a {
-      color: var(--primary);
+      color: #58a6ff;
       text-decoration: none;
     }
 
     a:hover {
+      color: #8cc2ff;
       text-decoration: underline;
     }
 
@@ -53,7 +55,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(7, 13, 25, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 18px;
@@ -80,13 +82,13 @@
       height: 38px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--primary), var(--teal));
-      color: #fff;
-      font-weight: 800;
+      color: #04101c;
+      font-weight: 900;
       font-size: 14px;
       display: grid;
       place-items: center;
       letter-spacing: -0.02em;
-      box-shadow: 0 4px 12px rgba(15, 98, 254, 0.22);
+      box-shadow: 0 4px 14px rgba(32, 201, 183, 0.25);
     }
 
     .brand-title {
@@ -142,7 +144,7 @@
 
     /* Hero Card */
     .hero-card {
-      background: linear-gradient(135deg, #ffffff 0%, #eaf3ff 100%);
+      background: linear-gradient(135deg, #0d1b33 0%, #091324 55%, #071929 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 26px 22px;
@@ -153,7 +155,8 @@
     .hero-badge {
       display: inline-block;
       background: var(--bg-accent-soft);
-      color: var(--primary-dark);
+      border: 1px solid rgba(47, 129, 247, 0.35);
+      color: #79c0ff;
       font-size: 12px;
       font-weight: 700;
       padding: 5px 11px;
@@ -171,7 +174,7 @@
 
     .hero-tagline {
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--teal);
       margin-bottom: 10px;
     }
@@ -183,7 +186,7 @@
     }
 
     .social-strip {
-      background: var(--bg-card);
+      background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 10px 14px;
@@ -198,7 +201,7 @@
       color: var(--text-muted);
     }
 
-    /* Section Header */
+    /* Section Card */
     .section-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -250,19 +253,19 @@
 
     .feature-box:hover {
       transform: translateY(-2px);
-      border-color: var(--primary);
+      border-color: var(--teal);
     }
 
     .feature-logo-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 9px;
-      background: var(--primary);
-      color: #ffffff;
-      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #04101c;
+      font-weight: 900;
       font-size: 12px;
       margin-bottom: 10px;
       letter-spacing: -0.02em;
@@ -303,14 +306,18 @@
       padding: 10px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: #fff;
-      font-size: 14px;
+      background: #081120;
       color: var(--text-main);
+      font-size: 14px;
+    }
+
+    .input-field::placeholder {
+      color: var(--text-muted);
     }
 
     .btn-primary {
-      background: var(--primary);
-      color: #fff;
+      background: linear-gradient(135deg, var(--primary), #1a66d8);
+      color: #ffffff;
       border: none;
       padding: 10px 16px;
       border-radius: var(--radius-sm);
@@ -320,11 +327,11 @@
     }
 
     .btn-primary:hover {
-      background: var(--primary-dark);
+      background: linear-gradient(135deg, var(--primary-hover), var(--primary));
     }
 
     .result-box {
-      background: #ffffff;
+      background: #081120;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 14px;
@@ -355,7 +362,7 @@
     .metric-val {
       font-size: 18px;
       font-weight: 800;
-      color: var(--primary-dark);
+      color: var(--teal);
     }
 
     /* Accordion & Scroll Lists */
@@ -382,16 +389,17 @@
     }
 
     .list-item {
-      background: #ffffff;
+      background: #081120;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
       margin-bottom: 8px;
       font-size: 13px;
+      color: var(--text-sub);
     }
 
     .list-item strong {
-      color: var(--primary-dark);
+      color: #79c0ff;
     }
 
     .policy-box {
@@ -411,12 +419,12 @@
       left: 0;
       right: 0;
       height: var(--nav-height);
-      background: #ffffff;
+      background: #070e1c;
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       z-index: 50;
-      box-shadow: 0 -4px 18px rgba(16, 32, 51, 0.06);
+      box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.55);
     }
 
     .nav-btn {
@@ -434,8 +442,8 @@
     }
 
     .nav-btn.active {
-      color: var(--primary);
-      background: #f2f7ff;
+      color: var(--teal);
+      background: #0d1d35;
     }
 
     .nav-dot {
@@ -652,9 +660,8 @@
 
   <script>
     (function () {
-      const STORAGE_KEY_LANG = "hk_nexus_lang_v1";
+      const STORAGE_KEY_LANG = "hk_nexus_lang_dark_v1";
 
-      // 230+ 언어 목록 (대표 언어 + 글로벌 지역/언어 확장 목록)
       const BASE_LANGUAGES = [
         { code: "ko", name: "한국어 (Korean)" },
         { code: "en", name: "English (영어)" },
@@ -812,7 +819,6 @@
         } catch (e) {}
       }
 
-      // Populate 230+ language selector
       const langSelect = document.getElementById("languageSelect");
       let savedLang = "ko";
       try {
@@ -832,7 +838,6 @@
         applyLanguage(e.target.value);
       });
 
-      // Bottom Tab Navigation
       const navButtons = document.querySelectorAll(".nav-btn");
       const tabPanels = document.querySelectorAll(".tab-panel");
       navButtons.forEach((btn) => {
@@ -847,7 +852,6 @@
         });
       });
 
-      // Pi 10% Discount Calculator
       const priceInput = document.getElementById("originalPriceInput");
       const calcPiBtn = document.getElementById("calcPiBtn");
       const piCalcResult = document.getElementById("piCalcResult");
@@ -866,7 +870,6 @@
           `최종 결제 금액: <strong>${finalPrice.toLocaleString()}</strong>`;
       });
 
-      // Health Checkup & Fatigue Evaluator
       const glucoseInput = document.getElementById("glucoseInput");
       const fatigueInput = document.getElementById("fatigueInput");
       const evalHealthBtn = document.getElementById("evalHealthBtn");
@@ -895,7 +898,6 @@
           : "공복 혈당(mg/dL) 또는 피로도(1~10)를 입력해 주세요.";
       });
 
-      // Populate 50 Whitepaper Items
       const wpContainer = document.getElementById("whitepaperList");
       const wpTopics = [
         "HK 넥서스 비전과 초연결 아키텍처", "30g 초경량 프레임 소재 설계", "다초점 렌즈 광학 설계",
@@ -924,7 +926,6 @@
         wpContainer.appendChild(div);
       });
 
-      // Populate 20 FAQ Items
       const faqContainer = document.getElementById("faqList");
       const faqs = [
         ["Q1. 스마트폰 없이도 사용할 수 있나요?", "네, 스마트폰 연결 없이 독립 작동하며 문자·메신저 등 핵심 기능을 지원하도록 설계되었습니다."],
