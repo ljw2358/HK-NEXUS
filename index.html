@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK 넥서스 (HK NEXUS)</title>
+  <title>HK Nexus — 세상의 모든 가치를 담은 초연결 넥서스</title>
   <style>
     :root {
-      --bg-main: linear-gradient(160deg, #12151c 0%, #191d27 50%, #101318 100%);
-      --bg-card: linear-gradient(145deg, #202532 0%, #181c26 100%);
-      --bg-panel: linear-gradient(180deg, #1d222e 0%, #151922 100%);
-      --bg-header: rgba(16, 19, 26, 0.94);
-      --bg-footer: linear-gradient(180deg, #171b24 0%, #0e1117 100%);
-      --gold-main: #f3c669;
-      --gold-soft: #d9a74a;
-      --text-main: #f5f7fa;
-      --text-sub: #c6cedb;
-      --text-muted: #9aa5b6;
-      --border-line: rgba(243, 198, 105, 0.28);
-      --shadow-dark: 0 10px 24px rgba(0, 0, 0, 0.35);
-      --success-tone: #6ee7b7;
+      --bg-main: #090d16;
+      --bg-surface: #111827;
+      --bg-card: #162033;
+      --bg-elevated: #1e2b45;
+      --text-main: #f3f6fc;
+      --text-muted: #9aa7bd;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --nav-height: 68px;
     }
 
     * {
@@ -27,122 +29,110 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-main);
+    html, body {
+      background-color: var(--bg-main);
       color: var(--text-main);
-      line-height: 1.65;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      line-height: 1.55;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 72px;
+      scroll-behavior: smooth;
+      padding-bottom: calc(var(--nav-height) + 28px);
     }
 
-    /* 상단 헤더 */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      background: var(--bg-header);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-line);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-    }
-
-    .header-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding-left: 14px;
-    }
-
-    .hamburger-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      border: 1px solid var(--border-line);
-      background: #232938;
-      color: var(--gold-main);
-      font-size: 20px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .hamburger-btn:hover {
-      background: #2c3346;
-    }
-
-    .brand-logo-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
+    a {
+      color: var(--accent);
       text-decoration: none;
     }
 
-    .brand-logo-svg {
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
+    a:hover {
+      text-decoration: underline;
     }
 
-    .brand-logo-text {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      color: var(--gold-main);
-      white-space: nowrap;
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(9, 13, 22, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .lang-wrap {
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--accent);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .brand-sub {
+        display: block;
+      }
+    }
+
+    .topbar-right {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .lang-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-sub);
-      white-space: nowrap;
-    }
-
     .lang-select {
-      background: #222836;
+      height: 40px;
+      max-width: 148px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
       color: var(--text-main);
-      border: 1px solid var(--border-line);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13px;
       cursor: pointer;
-      max-width: 210px;
     }
 
-    /* 햄버거 드로어 메뉴 */
+    /* Drawer Menu */
     .drawer-backdrop {
-      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      z-index: 200;
+      background: rgba(2, 6, 15, 0.68);
+      z-index: 60;
+      display: none;
     }
 
     .drawer-backdrop.open {
@@ -152,959 +142,899 @@
     .drawer {
       position: fixed;
       top: 0;
-      left: -340px;
-      width: 320px;
-      max-width: 88vw;
-      height: 100%;
-      background: #171b24;
-      border-right: 1px solid var(--border-line);
-      padding: 22px 18px;
+      left: -300px;
+      width: 290px;
+      max-width: 85vw;
+      height: 100vh;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      z-index: 70;
+      padding: 20px 16px;
       transition: left 0.25s ease;
-      z-index: 210;
       overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
 
     .drawer.open {
       left: 0;
     }
 
-    .drawer-top {
+    .drawer-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 14px;
-      margin-bottom: 6px;
-      border-bottom: 1px solid var(--border-line);
-      color: var(--gold-main);
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .drawer-close {
-      background: #242a38;
-      color: var(--text-main);
-      border: 1px solid var(--border-line);
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .drawer-section-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--gold-main);
-      margin-top: 10px;
-      margin-bottom: 4px;
-      padding-left: 4px;
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .drawer-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #212735;
-      border: 1px solid var(--border-line);
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
       color: var(--text-main);
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
     }
 
     .drawer-link:hover {
-      background: #2a3142;
-      color: var(--gold-main);
+      border-color: var(--accent);
+      text-decoration: none;
     }
 
-    /* 메인 레이아웃 */
-    .main {
-      max-width: 1160px;
-      width: 100%;
+    .badge-soon {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--warning);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 36px 20px 44px;
-      flex: 1;
+      padding: 20px 16px;
     }
 
+    /* Hero */
     .hero {
-      background: var(--bg-card);
-      border: 1px solid var(--border-line);
-      border-radius: 16px;
-      padding: 28px 24px;
-      margin-bottom: 36px;
-      box-shadow: var(--shadow-dark);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.12)), var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      margin-bottom: 24px;
     }
 
-    .hero-tag {
+    .hero-kicker {
       display: inline-block;
       font-size: 12px;
-      font-weight: 800;
-      color: var(--gold-main);
-      background: rgba(243, 198, 105, 0.14);
-      border: 1px solid var(--border-line);
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .hero h1 {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 8px;
+      font-size: clamp(24px, 4.5vw, 38px);
+      line-height: 1.25;
+      margin-bottom: 10px;
     }
 
-    .hero p {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--gold-main);
+    .hero-tagline {
+      font-size: clamp(16px, 2.5vw, 20px);
+      color: #dbeafe;
+      font-weight: 500;
+      margin-bottom: 14px;
     }
 
-    .section {
-      margin-top: 44px;
-      scroll-margin-top: 84px;
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 760px;
       margin-bottom: 18px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-line);
     }
 
-    .section-title {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .section-desc {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-sub);
-    }
-
-    /* 6대 핵심 기능 (2x3 그리드) */
-    .grid-6 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-line);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: var(--shadow-dark);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .card-icon-placeholder {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      background: rgba(243, 198, 105, 0.15);
-      border: 1px solid var(--border-line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-    }
-
-    .card h3 {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .card p {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-sub);
-      line-height: 1.5;
-    }
-
-    /* 분실 방지 보안 인증 (얼굴 사진 촬영 + 신분증 등록) */
-    .security-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .security-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-line);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: var(--shadow-dark);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .security-box h3 {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--gold-main);
-    }
-
-    .security-box p {
-      font-size: 14px;
-      color: var(--text-sub);
-    }
-
-    .camera-stage {
-      background: #10131a;
-      border: 1px solid var(--border-line);
-      border-radius: 10px;
-      padding: 16px;
-      min-height: 180px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-align: center;
-    }
-
-    .camera-stage video,
-    .camera-stage img {
-      max-width: 100%;
-      max-height: 220px;
-      border-radius: 8px;
-      border: 1px solid var(--border-line);
-    }
-
-    .btn-row {
+    .hero-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn-gold {
-      background: var(--gold-main);
-      color: #14171f;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-gold:hover {
-      filter: brightness(1.06);
-    }
-
-    .btn-dark {
-      background: #232938;
-      color: var(--text-main);
-      border: 1px solid var(--border-line);
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-dark:hover {
-      background: #2c3346;
-    }
-
-    .status-note {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--success-tone);
-    }
-
-    /* 햄버거 메뉴 선택 시 표시되는 정책/문서 뷰어 */
-    .policy-content-box {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-line);
-      border-radius: 12px;
-      padding: 28px;
-      box-shadow: var(--shadow-dark);
-    }
-
-    .policy-text-block {
-      font-size: 15px;
-      color: var(--text-sub);
-      line-height: 1.8;
-      white-space: pre-line;
-      background: #12151c;
-      padding: 20px;
-      border-radius: 8px;
-      border: 1px solid rgba(243, 198, 105, 0.15);
-    }
-
-    /* 하단 푸터 */
-    .footer {
-      background: var(--bg-footer);
-      border-top: 1px solid var(--border-line);
-      padding: 28px 20px;
-      margin-top: 36px;
-      color: var(--text-main);
-    }
-
-    .footer-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .as-center-box {
-      width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-line);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: var(--shadow-dark);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .as-center-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .as-center-title {
-      font-size: 21px;
-      font-weight: 800;
-      color: var(--gold-main);
-      margin-bottom: 4px;
-    }
-
-    .as-center-desc {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-sub);
-    }
-
-    .as-center-badge {
-      padding: 8px 14px;
-      border-radius: 8px;
-      background: rgba(243, 198, 105, 0.14);
-      border: 1px solid var(--border-line);
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--gold-main);
-    }
-
-    .qa-form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .qa-input {
-      width: 100%;
-      min-height: 88px;
-      resize: vertical;
-      background: #12161f;
-      color: var(--text-main);
-      border: 1px solid var(--border-line);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-family: inherit;
-    }
-
-    .qa-input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .qa-actions {
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .qa-submit {
-      background: var(--gold-main);
-      color: #14171f;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 18px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .qa-submit:hover {
-      filter: brightness(1.06);
-    }
-
-    .qa-thread {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .qa-entry {
-      background: #131721;
-      border: 1px solid var(--border-line);
-      border-radius: 10px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .qa-q {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--gold-main);
-    }
-
-    .qa-a {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-main);
-    }
-
-    .footer-bottom-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .footer-left {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .footer-contact-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .footer-email {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--gold-main);
-      text-decoration: none;
-    }
-
-    .footer-email:hover {
-      text-decoration: underline;
-    }
-
-    .social-split-bar {
-      display: flex;
-      width: 360px;
-      max-width: 100%;
-      min-height: 48px;
-      background: #202634;
-      border: 1px solid var(--border-line);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .social-half {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text-main);
-      text-decoration: none;
-      padding: 10px 14px;
       gap: 8px;
     }
 
-    .social-half + .social-half {
-      border-left: 1px solid var(--border-line);
+    .pill {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
     }
 
-    .social-half:hover {
-      background: rgba(243, 198, 105, 0.14);
-      color: var(--gold-main);
+    /* Sections */
+    .section {
+      margin-bottom: 28px;
     }
 
-    .social-logo-placeholder {
-      font-size: 18px;
+    .section-header {
+      margin-bottom: 14px;
     }
 
-    /* 최하단 고정 바: 홈 / PI 결제 / 건강 / 전체 */
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 2x3 Core Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .feature-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Two-column interactive area */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 780px) {
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .panel h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .panel-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #061021;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .highlight {
+      color: var(--success);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* Accordion / Lists for Whitepaper, FAQ, Policies */
+    .doc-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .scroll-list {
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .list-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .list-item strong {
+      color: #e2e8f0;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .list-item span {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .policy-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .social-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .contact-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.75);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-body p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* Bottom 4-item Navigation Bar */
     .bottom-nav {
       position: fixed;
+      bottom: 0;
       left: 0;
       right: 0;
-      bottom: 0;
-      z-index: 150;
-      background: rgba(14, 17, 23, 0.97);
-      border-top: 1px solid var(--border-line);
-      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.45);
-    }
-
-    .bottom-nav-inner {
-      max-width: 1160px;
-      margin: 0 auto;
+      height: var(--nav-height);
+      background: rgba(9, 13, 22, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 50;
     }
 
-    .bottom-nav-item {
-      padding: 14px 8px;
-      text-align: center;
-      text-decoration: none;
-      color: var(--text-sub);
-      font-size: 14px;
-      font-weight: 800;
-      border-right: 1px solid rgba(243, 198, 105, 0.14);
+    .bottom-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .bottom-nav-item:last-child {
-      border-right: none;
+    .bottom-btn.active {
+      color: var(--accent);
     }
 
-    .bottom-nav-item:hover,
-    .bottom-nav-item.active {
-      color: var(--gold-main);
-      background: rgba(243, 198, 105, 0.1);
-    }
-
-    @media (max-width: 960px) {
-      .grid-6 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .security-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 780px) {
-      .grid-6 {
-        grid-template-columns: 1fr;
-      }
-
-      .lang-label {
-        display: none;
-      }
-
-      .brand-logo-text {
-        font-size: 18px;
-      }
-
-      .social-split-bar {
-        width: 100%;
-      }
+    .bottom-btn span.ico {
+      font-size: 18px;
+      line-height: 1;
     }
   </style>
 </head>
-<body id="home">
-  <header class="header">
-    <div class="header-inner">
-      <div class="header-left">
-        <button id="hamburgerBtn" class="hamburger-btn" type="button" aria-label="메뉴 열기">☰</button>
-        <a href="#home" class="brand-logo-wrap" aria-label="HK 넥서스 로고">
-          <svg class="brand-logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="2" y="2" width="36" height="36" rx="10" fill="#232938" stroke="#f3c669" stroke-width="2" />
-            <circle cx="14" cy="20" r="5" stroke="#f3c669" stroke-width="2" />
-            <circle cx="26" cy="20" r="5" stroke="#f3c669" stroke-width="2" />
-            <path d="M19 20H21" stroke="#f5f7fa" stroke-width="2" stroke-linecap="round" />
-          </svg>
-          <span class="brand-logo-text">HK NEXUS</span>
-        </a>
-      </div>
+<body>
 
-      <div class="lang-wrap">
-        <label for="langSelect" class="lang-label">언어 선택 (60개국)</label>
-        <select id="langSelect" class="lang-select" aria-label="60개 언어 선택"></select>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn" id="menuOpenBtn" aria-label="메뉴 열기">☰</button>
+      <div>
+        <div class="brand-title">HK Nexus</div>
+        <div class="brand-sub">세상의 모든 가치를 담은 초연결 넥서스</div>
       </div>
+    </div>
+
+    <div class="topbar-right">
+      <select class="lang-select" id="langSelect" aria-label="언어 선택"></select>
+      <button type="button" class="icon-btn" id="supportOpenBtn" aria-label="고객지원 및 A/S">🎧</button>
     </div>
   </header>
 
-  <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="drawerMenu" class="drawer" aria-label="주요 메뉴">
-    <div class="drawer-top">
-      <strong>HK 넥서스 메뉴</strong>
-      <button id="drawerCloseBtn" class="drawer-close" type="button">닫기</button>
+  <!-- Slide Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="전체 메뉴">
+    <div class="drawer-header">
+      <strong>HK Nexus 메뉴</strong>
+      <button type="button" class="icon-btn" id="menuCloseBtn" aria-label="메뉴 닫기">✕</button>
     </div>
-
-    <div class="drawer-section-title">정책 및 안내 문서</div>
-    <a href="#policy-viewer" class="drawer-link" onclick="loadPolicy('whitepaper')"><span>백서 50선</span><span>&gt;</span></a>
-    <a href="#policy-viewer" class="drawer-link" onclick="loadPolicy('faq')"><span>FAQ 20선</span><span>&gt;</span></a>
-    <a href="#policy-viewer" class="drawer-link" onclick="loadPolicy('terms')"><span>이용약관</span><span>&gt;</span></a>
-    <a href="#policy-viewer" class="drawer-link" onclick="loadPolicy('privacy')"><span>개인정보처리방침</span><span>&gt;</span></a>
-    <a href="#policy-viewer" class="drawer-link" onclick="loadPolicy('aml')"><span>AML (자금세탁방지)</span><span>&gt;</span></a>
+    <nav class="drawer-nav">
+      <a href="#sec-home" class="drawer-link" onclick="closeDrawer()">홈 · 제품 소개</a>
+      <a href="#sec-features" class="drawer-link" onclick="closeDrawer()">6대 핵심 기능</a>
+      <a href="#sec-pi-pay" class="drawer-link" onclick="closeDrawer()">Pi 10% 결제 할인</a>
+      <a href="#sec-health" class="drawer-link" onclick="closeDrawer()">건강검진 · 피로도 체크</a>
+      <a href="#sec-whitepaper" class="drawer-link" onclick="closeDrawer()">백서 (50항목)</a>
+      <a href="#sec-faq" class="drawer-link" onclick="closeDrawer()">FAQ (20항목)</a>
+      <a href="#sec-policies" class="drawer-link" onclick="closeDrawer()">약관 · 개인정보 · AML</a>
+      <a href="#sec-footer" class="drawer-link" onclick="closeDrawer()">채널 · 고객지원/A/S</a>
+      <div class="drawer-link" style="opacity: 0.75; cursor: default;">
+        <span>은행 및 안경폰 연계</span>
+        <span class="badge-soon">COMING SOON</span>
+      </div>
+    </nav>
   </aside>
 
-  <main class="main" id="all-content">
-    <section class="hero">
-      <span class="hero-tag">HK NEXUS OFFICIAL</span>
-      <h1>HK 넥서스 (HK NEXUS)</h1>
-      <p>세상의 모든 가치를 담은 초연결 넥서스</p>
-    </section>
+  <!-- Main Content -->
+  <main class="container">
 
-    <!-- 넥서스 6대 핵심 기능 -->
-    <section id="core-6" class="section" aria-label="넥서스 핵심 6개 기능">
-      <div class="section-head">
-        <h2 class="section-title">넥서스 핵심 6개 기능</h2>
-        <span class="section-desc">혁신적인 6대 사양 및 혜택</span>
-      </div>
-      <div class="grid-6">
-        <article id="pi-pay" class="card">
-          <div class="card-icon-placeholder">🪙</div>
-          <h3>PI 결제 10% 할인</h3>
-          <p>PI 결제 이용 시 10% 할인 혜택이 적용되는 스마트 결제 지원 구성입니다.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon-placeholder">🪶</div>
-          <h3>총 무게 30g</h3>
-          <p>장시간 착용 부담을 줄인 30g 초경량 스마트 글라스 설계 기준입니다.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon-placeholder">🎥</div>
-          <h3>3인칭 사진·동영상</h3>
-          <p>3인칭 시점의 사진 촬영과 동영상 기록을 지원하는 영상 기능입니다.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon-placeholder">💾</div>
-          <h3>1TB 저장 용량</h3>
-          <p>고용량 사진·동영상 및 데이터 보관을 위한 1TB 메모리 구성입니다.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon-placeholder">☀️</div>
-          <h3>태양광 36시간</h3>
-          <p>태양광 충전 보조와 함께 최대 36시간 운용을 목표로 하는 전력 설계입니다.</p>
-        </article>
-        <article id="health-lens" class="card">
-          <div class="card-icon-placeholder">👓</div>
-          <h3>다초점 렌즈</h3>
-          <p>근거리와 원거리를 아우르는 다초점 광학 렌즈 및 건강·시야 관리 구성입니다.</p>
-        </article>
+    <!-- Hero Section -->
+    <section class="hero" id="sec-home">
+      <span class="hero-kicker">STANDALONE SMART GLASSES</span>
+      <h1>HK Nexus</h1>
+      <p class="hero-tagline">세상의 모든 가치를 담은 초연결 넥서스</p>
+      <p class="hero-desc">
+        스마트폰 연결 없이 단독으로 작동하는 30g 초경량 스마트 글래스입니다.
+        태양광 충전과 36시간 배터리, 1TB 저장공간, 실시간 60개 언어 번역, 채혈 기반 건강검진 및 피로도 분석,
+        그리고 Pi 10% 결제 할인 혜택까지 일상 속 핵심 경험을 하나로 연결합니다.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">30g 초경량 설계</span>
+        <span class="pill">태양광 충전 · 36시간 구동</span>
+        <span class="pill">1TB 스토리지</span>
+        <span class="pill">60개 언어 실시간 번역</span>
+        <span class="pill">Pi 결제 10% 할인</span>
       </div>
     </section>
 
-    <!-- 안경 분실 대비 보안 인증: 얼굴 사진 촬영 & 신분증 등록 -->
-    <section id="security-auth" class="section" aria-label="분실 방지 보안 인증">
-      <div class="section-head">
-        <h2 class="section-title">분실 방지 보안 인증 (얼굴 사진 · 신분증)</h2>
-        <span class="section-desc">안경 분실 시 외부 정보 유출 차단을 위한 본인 확인</span>
+    <!-- 6 Core Features (2x3 Grid, No Numbers) -->
+    <section class="section" id="sec-features">
+      <div class="section-header">
+        <h2 class="section-title">6대 핵심 기능</h2>
+        <p class="section-sub">일상과 이동, 건강과 통신을 아우르는 HK Nexus의 핵심 사양</p>
       </div>
-      <div class="security-grid">
-        <div class="security-box">
-          <h3>1. 보안용 얼굴 사진 촬영</h3>
-          <p>안경을 잃어버렸을 때 타인이 임의로 데이터를 열람하지 못하도록 본인 얼굴 사진을 촬영해 등록합니다.</p>
-          <div id="faceStage" class="camera-stage">
-            <video id="faceVideo" autoplay playsinline style="display: none;"></video>
-            <canvas id="faceCanvas" style="display: none;"></canvas>
-            <img id="facePreview" alt="촬영된 얼굴 사진 미리보기" style="display: none;" />
-            <span id="facePlaceholder" style="color: var(--text-muted); font-size: 13px;">카메라를 켜거나 얼굴 사진을 촬영해 주세요.</span>
-          </div>
-          <div class="btn-row">
-            <button id="startCamBtn" type="button" class="btn-dark">카메라 켜기</button>
-            <button id="captureFaceBtn" type="button" class="btn-gold">얼굴 사진 찍기</button>
-          </div>
-          <div id="faceStatus" class="status-note"></div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-logo">🪶</div>
+          <h3>30g 초경량 착용감</h3>
+          <p>장시간 착용해도 코와 귀에 부담을 줄이는 30g 이하 초경량 프레임과 다초점·변색 렌즈 옵션을 지원합니다.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-logo">☀️</div>
+          <h3>태양광 충전 &amp; 36시간 배터리</h3>
+          <p>외장 배터리 팩 없이 내장 배터리와 태양광 보조 충전을 결합해 최대 36시간 연속 사용을 목표로 설계되었습니다.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-logo">💾</div>
+          <h3>1TB 대용량 메모리</h3>
+          <p>고해상도 사진, 1인칭·3인칭 영상 기록, 오프라인 번역 데이터와 건강 리포트를 넉넉하게 저장하는 1TB 메모리를 탑재합니다.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-logo">🌐</div>
+          <h3>실시간 다국어 번역</h3>
+          <p>글로벌 커뮤니케이션을 위한 실시간 음성·자막 번역 기능을 제공하며 상단 셀렉터에서 60개 언어를 지원합니다.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-logo">🩺</div>
+          <h3>채혈 건강검진 &amp; 피로도 체크</h3>
+          <p>채혈 건강검진 데이터 기록과 시선·생체 기반 피로도 상태를 함께 관리하여 일일 컨디션과 건강 지표를 추적합니다.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-logo">📡</div>
+          <h3>스마트폰 독립 통신</h3>
+          <p>휴대폰을 꺼내지 않고도 단독 통신 모듈로 문자 및 메신저 알림 확인과 빠른 응답이 가능한 독립형 스마트 글래스입니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pi 10% Discount Calculator & Health / Fatigue Input -->
+    <section class="two-col">
+      <!-- Pi 10% Payment Discount Calculator -->
+      <div class="panel" id="sec-pi-pay">
+        <h3>Pi 10% 결제 할인 계산기</h3>
+        <p class="panel-desc">HK Nexus 기기 및 공식 제휴 결제를 Pi로 진행할 때 적용되는 10% 할인 혜택을 계산해 보세요.</p>
+
+        <div class="field">
+          <label for="orderAmount">결제 원가 (KRW)</label>
+          <input type="number" id="orderAmount" class="input" value="1200000" min="0" step="1000" />
         </div>
 
-        <div class="security-box">
-          <h3>2. 신분증 사진 찍어 올리기</h3>
-          <p>운전면허증 또는 주민등록증 사진을 촬영하거나 파일로 올려 본인 신원을 등록합니다.</p>
-          <div id="idStage" class="camera-stage">
-            <img id="idPreview" alt="등록된 신분증 미리보기" style="display: none;" />
-            <span id="idPlaceholder" style="color: var(--text-muted); font-size: 13px;">신분증 사진(운전면허증·주민등록증)을 선택하거나 촬영해 올려주세요.</span>
+        <div class="field">
+          <label for="piPrice">Pi 기준 단가 (KRW / Pi, 예시)</label>
+          <input type="number" id="piPrice" class="input" value="1000" min="1" step="10" />
+        </div>
+
+        <button type="button" class="btn-primary" id="calcPiBtn">10% 할인 혜택 계산하기</button>
+
+        <div class="result-box" id="piResultBox">
+          <div>할인 금액 (10%): <span class="highlight" id="discountAmt">120,000원</span></div>
+          <div style="margin-top: 6px;">최종 결제 금액: <strong id="finalAmt">1,080,000원</strong></div>
+          <div style="margin-top: 4px; color: var(--text-muted);">예상 필요 Pi 수량: <strong id="neededPi">1,080.00 Pi</strong></div>
+        </div>
+      </div>
+
+      <!-- Blood Checkup & Fatigue Input -->
+      <div class="panel" id="sec-health">
+        <h3>채혈 건강검진 &amp; 피로도 입력</h3>
+        <p class="panel-desc">채혈 검진 수치와 현재 피로도를 입력해 오늘의 컨디션 요약을 확인하세요.</p>
+
+        <div class="field">
+          <label for="bloodGlucose">공복 혈당 (mg/dL)</label>
+          <input type="number" id="bloodGlucose" class="input" placeholder="예: 94" value="94" />
+        </div>
+
+        <div class="field">
+          <label for="hemoglobin">혈색소 / 헤모글로빈 (g/dL)</label>
+          <input type="number" id="hemoglobin" class="input" step="0.1" placeholder="예: 14.5" value="14.5" />
+        </div>
+
+        <div class="field">
+          <label for="fatigueScore">체감 및 글래스 피로도 (1~10)</label>
+          <select id="fatigueScore" class="select">
+            <option value="2">2 — 매우 양호 (피로 낮음)</option>
+            <option value="4" selected>4 — 양호 (가벼운 집중 필요)</option>
+            <option value="7">7 — 주의 (휴식 및 수분 섭취 권장)</option>
+            <option value="9">9 — 높음 (즉시 휴식 권장)</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-primary" id="saveHealthBtn">건강 · 피로도 상태 반영</button>
+
+        <div class="result-box" id="healthResultBox">
+          <div>현재 상태 요약: <span class="highlight" id="healthSummary">양호 · 피로도 4/10</span></div>
+          <div style="margin-top: 6px; color: var(--text-muted);" id="healthAdvice">
+            혈당과 혈색소 입력값이 기록되었습니다. 60분 작업마다 5분 원거리 주시를 권장합니다.
           </div>
-          <div class="btn-row">
-            <label class="btn-gold" for="idFileInput" style="cursor: pointer;">신분증 사진 올리기</label>
-            <input id="idFileInput" type="file" accept="image/*" capture="environment" style="display: none;" />
-            <button id="clearIdBtn" type="button" class="btn-dark">초기화</button>
-          </div>
-          <div id="idStatus" class="status-note"></div>
         </div>
       </div>
     </section>
 
-    <!-- 햄버거 메뉴 선택 시 표시되는 문서 뷰어 -->
-    <section id="policy-viewer" class="section">
-      <div class="section-head">
-        <h2 id="policyTitle" class="section-title">정책 및 기술 문서 뷰어</h2>
-        <span id="policyDesc" class="section-desc">햄버거 메뉴에서 백서 50선, FAQ 20선, 이용약관, 개인정보처리방침, AML을 선택해 보세요.</span>
+    <!-- Whitepaper (50 Items) -->
+    <section class="doc-box" id="sec-whitepaper">
+      <div class="section-header">
+        <h2 class="section-title">HK Nexus 백서 (50항목)</h2>
+        <p class="section-sub">하드웨어 아키텍처, 에너지·스토리지, 헬스케어, 결제 및 거버넌스 핵심 50개 항목</p>
       </div>
-      <div class="policy-content-box">
-        <div id="policyContent" class="policy-text-block">왼쪽 상단 햄버거 삼선 메뉴를 열어 [백서 50선], [FAQ 20선], [이용약관], [개인정보처리방침], [AML] 중 원하시는 항목을 누르시면 이곳에 내용이 표시됩니다.</div>
-      </div>
+      <div class="scroll-list" id="whitepaperList"></div>
     </section>
+
+    <!-- FAQ (20 Items) -->
+    <section class="doc-box" id="sec-faq">
+      <div class="section-header">
+        <h2 class="section-title">자주 묻는 질문 FAQ (20항목)</h2>
+        <p class="section-sub">제품 사양, Pi 10% 할인, 건강 데이터 및 고객지원/A/S 안내</p>
+      </div>
+      <div class="scroll-list" id="faqList"></div>
+    </section>
+
+    <!-- Terms, Privacy & AML -->
+    <section class="doc-box" id="sec-policies">
+      <div class="section-header">
+        <h2 class="section-title">이용약관 · 개인정보처리방침 · AML 안내</h2>
+        <p class="section-sub">서비스 이용 기준, 생체·건강·신원 정보 보호 원칙 및 자금세탁방지(AML) 고지</p>
+      </div>
+
+      <div class="policy-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-policy="terms">이용약관</button>
+        <button type="button" class="tab-btn" data-policy="privacy">개인정보처리방침</button>
+        <button type="button" class="tab-btn" data-policy="aml">AML 정책</button>
+      </div>
+
+      <div class="result-box" id="policyContent"></div>
+    </section>
+
+    <!-- Footer: Single-line YouTube & TikTok + Support/A/S Info -->
+    <footer class="footer" id="sec-footer">
+      <div class="social-line">
+        <span>공식 채널:</span>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YouTube 공식 채널</a>
+        <span>·</span>
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">TikTok 공식 채널</a>
+      </div>
+      <div class="contact-line">
+        <span>문의 및 고객지원: <strong>support@hkwb.world</strong></span>
+        <span>추천인 코드: <strong>ljw2358</strong></span>
+        <span>A/S 안내: 전국 지정 서비스 거점 및 온라인 접수 지원</span>
+      </div>
+    </footer>
+
   </main>
 
-  <!-- 하단 푸터: 문답형 AS 센터 + 좌하단 문의 이메일 + 유튜브/틱톡 반반 구분 -->
-  <footer id="as-center" class="footer">
-    <div class="footer-inner">
-      <div class="as-center-box">
-        <div class="as-center-top">
-          <div>
-            <div class="as-center-title">AS 센터</div>
-            <p class="as-center-desc">제품 점검, 분실 잠금, PI 결제 및 렌즈·배터리 문의를 직접 남기고 답변을 확인하실 수 있습니다.</p>
-          </div>
-          <span class="as-center-badge">Q&amp;A SUPPORT &amp; A/S</span>
-        </div>
-
-        <form id="asQaForm" class="qa-form">
-          <textarea
-            id="asQaInput"
-            class="qa-input"
-            placeholder="궁금하신 질문을 직접 입력해 주세요."
-            required
-          ></textarea>
-          <div class="qa-actions">
-            <button type="submit" class="qa-submit">질문 등록 및 답변 받기</button>
-          </div>
-        </form>
-
-        <div id="asQaThread" class="qa-thread">
-          <div class="qa-entry">
-            <div class="qa-q">Q. PI 결제 10% 할인과 분실 시 보안 인증은 어떻게 되나요?</div>
-            <div class="qa-a">A. PI 결제 시 10% 할인이 안내되며, 안경 분실 시 정보 유출 방지를 위해 얼굴 사진 및 신분증 인증 절차를 활용할 수 있습니다. 상세 문의는 support@hkwb.world로도 접수됩니다.</div>
-          </div>
-        </div>
+  <!-- Customer Support & A/S Modal -->
+  <div class="modal-backdrop" id="supportModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="supportModalTitle">고객지원 및 A/S 센터</h3>
+        <button type="button" class="icon-btn" id="supportCloseBtn" aria-label="닫기">✕</button>
       </div>
-
-      <div class="footer-bottom-row">
-        <div class="footer-left">
-          <span class="footer-contact-label">문의 이메일</span>
-          <a href="mailto:support@hkwb.world" class="footer-email">support@hkwb.world</a>
-        </div>
-
-        <div class="social-split-bar" aria-label="유튜브 및 틱톡 채널">
-          <a id="youtube" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="social-half">
-            <span class="social-logo-placeholder">▶</span> 유튜브
-          </a>
-          <a id="tiktok" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="social-half">
-            <span class="social-logo-placeholder">🎵</span> 틱톡
-          </a>
-        </div>
+      <div class="modal-body">
+        <p><strong>HK Nexus 고객지원 및 A/S</strong>는 기기 점검, 렌즈·프레임 케어, Pi 결제 문의 및 초기 세팅 안내를 지원합니다.</p>
+        <p><strong>공식 이메일:</strong> support@hkwb.world</p>
+        <p><strong>추천인 코드:</strong> ljw2358</p>
+        <p><strong>A/S 접수 안내:</strong> 제품 일련번호와 증상을 남겨주시면 접수 절차와 가까운 지원 거점을 안내해 드립니다.</p>
       </div>
     </div>
-  </footer>
+  </div>
 
-  <!-- 최하단 고정 바: 홈 / PI 결제 / 건강 / 전체 -->
-  <nav class="bottom-nav" aria-label="하단 빠른 이동 메뉴">
-    <div class="bottom-nav-inner">
-      <a href="#home" class="bottom-nav-item active" onclick="setActiveNav(this)">홈</a>
-      <a href="#pi-pay" class="bottom-nav-item" onclick="setActiveNav(this)">PI 결제</a>
-      <a href="#health-lens" class="bottom-nav-item" onclick="setActiveNav(this)">건강</a>
-      <a href="#all-content" class="bottom-nav-item" onclick="setActiveNav(this)">전체</a>
-    </div>
+  <!-- Bottom 4-Item Bar: 홈, Pi 결제, 건강, 전체 -->
+  <nav class="bottom-nav" aria-label="하단 네비게이션">
+    <button type="button" class="bottom-btn active" id="navHome" onclick="handleBottomNav('home')">
+      <span class="ico">🏠</span>
+      <span>홈</span>
+    </button>
+    <button type="button" class="bottom-btn" id="navPi" onclick="handleBottomNav('pi')">
+      <span class="ico">π</span>
+      <span>Pi 결제</span>
+    </button>
+    <button type="button" class="bottom-btn" id="navHealth" onclick="handleBottomNav('health')">
+      <span class="ico">🩺</span>
+      <span>건강</span>
+    </button>
+    <button type="button" class="bottom-btn" id="navAll" onclick="handleBottomNav('all')">
+      <span class="ico">☰</span>
+      <span>전체</span>
+    </button>
   </nav>
 
   <script>
-    // 1. 60개 언어 목록 (영어 포함)
-    const languages60 = [
-      "한국어", "영어 (English)", "일본어", "중국어(간체)", "중국어(번체)", "스페인어", "프랑스어", "독일어", "이탈리아어", "포르투갈어",
-      "러시아어", "아랍어", "힌디어", "벵골어", "우르두어", "인도네시아어", "말레이어", "태국어", "베트남어", "타갈로그어",
-      "튀르키예어", "페르시아어", "히브리어", "폴란드어", "네덜란드어", "스웨덴어", "노르웨이어", "덴마크어", "핀란드어", "그리스어",
-      "체코어", "헝가리어", "루마니아어", "불가리아어", "우크라이나어", "크로아티아어", "세르비아어", "슬로바키아어", "슬로베니아어", "리투아니아어",
-      "라트비아어", "에스토니아어", "스위스 독일어", "카탈루냐어", "아이슬란드어", "아일랜드어", "웨일스어", "스와힐리어", "줄루어", "아프리칸스어",
-      "암하라어", "네팔어", "싱할라어", "크메르어", "라오어", "미얀마어", "몽골어", "카자흐어", "우즈베크어", "조지아어"
+    // 60 Languages Populate
+    const LANGUAGES_60 = [
+      "한국어 (Korean)", "English (영어)", "日本語 (일본어)", "简体中文 (중국어 간체)", "繁體中文 (중국어 번체)",
+      "Español (스페인어)", "Français (프랑스어)", "Deutsch (독일어)", "Italiano (이탈리아어)", "Português (포르투갈어)",
+      "Русский (러시아어)", "العربية (아랍어)", "हिन्दी (힌디어)", "বাংলা (벵골어)", "اردو (우르두어)",
+      "Tiếng Việt (베트남어)", "ภาษาไทย (태국어)", "Bahasa Indonesia (인도네시아어)", "Bahasa Melayu (말레이어)", "Filipino (필리핀어)",
+      "Türkçe (튀르키예어)", "Polski (폴란드어)", "Nederlands (네덜란드어)", "Svenska (스웨덴어)", "Norsk (노르웨이어)",
+      "Dansk (덴마크어)", "Suomi (핀란드어)", "Ελληνικά (그리스어)", "Čeština (체코어)", "Magyar (헝가리어)",
+      "Română (루마니아어)", "Українська (우크라이나어)", "עברית (히브리어)", "فارسی (페르시아어)", "Swahili (스와힐리어)",
+      "Amharic (암하라어)", "Hausa (하우사어)", "Yoruba (요루바어)", "Zulu (줄루어)", "Tamil (타밀어)",
+      "Telugu (텔루구어)", "Marathi (마라티어)", "Gujarati (구자라트어)", "Kannada (칸나다어)", "Malayalam (말라얄람어)",
+      "Punjabi (펀자브어)", "Nepali (네팔어)", "Sinhala (싱할라어)", "Khmer (크메르어)", "Lao (라오어)",
+      "Монгол (몽골어)", "Қазақ (카자흐어)", "Oʻzbek (우즈벡어)", "Azərbaycan (아제르바이잔어)", "ქართული (조지아어)",
+      "Hrvatski (크로아티아어)", "Srpski (세르비아어)", "Slovenščina (슬로베니아어)", "Slovenčina (슬로바키아어)", "Lietuvių (리투아니아어)"
     ];
 
     const langSelect = document.getElementById("langSelect");
-    languages60.forEach((lang, idx) => {
+    LANGUAGES_60.forEach((lang, idx) => {
       const opt = document.createElement("option");
-      opt.value = `lang-${idx + 1}`;
-      opt.textContent = `${idx + 1}. ${lang}`;
+      opt.value = lang;
+      opt.textContent = lang;
+      if (idx === 0) opt.selected = true;
       langSelect.appendChild(opt);
     });
 
-    // 2. 얼굴 사진 촬영 및 신분증 등록
-    let cameraStream = null;
-    const startCamBtn = document.getElementById("startCamBtn");
-    const captureFaceBtn = document.getElementById("captureFaceBtn");
-    const faceVideo = document.getElementById("faceVideo");
-    const faceCanvas = document.getElementById("faceCanvas");
-    const facePreview = document.getElementById("facePreview");
-    const facePlaceholder = document.getElementById("facePlaceholder");
-    const faceStatus = document.getElementById("faceStatus");
+    // Generate 50 Whitepaper Items
+    const wpTopics = [
+      "HK Nexus 비전과 초연결 아키텍처", "30g 초경량 프레임 하중 분산 설계", "다초점 광학 렌즈 설계 개요",
+      "광변색(포토크로믹) 렌즈 반응 특성", "태양광 에너지 하베스팅 구조", "36시간 배터리 연속 운용 시나리오",
+      "1TB 온보드 스토리지 파티션 구성", "독립형 통신 모뎀 및 연결 구조", "저전력 AI 추론 엔진 배치",
+      "실시간 음성 인식 파이프라인", "60개 언어 번역 모델 확장성", "오프라인 캐시 번역 지원 원리",
+      "1인칭 시점 기록 및 안정화", "3인칭 뷰 전환 및 공간 맥락", "채혈 건강검진 기록 연동 구조",
+      "혈당·혈색소 등 주요 수치 로깅", "시각 및 생체 기반 피로도 산출", "피로 누적 알림 및 휴식 가이드",
+      "Pi 결제 10% 할인 프로모션 구조", "결제 투명성 및 정산 프로세스", "온디바이스 암호화 및 키 보호",
+      "로컬 데이터 우선 저장 원칙", "사용자 동의 기반 클라우드 동기화", "고대비 다크 UI 가독성 설계",
+      "야간 눈부심 저감 디스플레이 제어", "음성 명령 및 제스처 인터페이스", "통화·메시지 알림 요약 기능",
+      "일정 및 리마인더 브리핑", "내비게이션 시각 안내 기초", "야외 자외선 대응 설계",
+      "습기 및 생활 방진 고려 사항", "열 관리 및 발열 억제 설계", "모듈형 부품 유지보수성",
+      "전국 단위 A/S 지원 체계", "제품 보증 및 교환 기준", "글로벌 현지화 확장 로드맵",
+      "다국어 UI 용어 표준화", "접근성(시청각 보조) 고려 사항", "데이터 내보내기 및 삭제 권리",
+      "계정 보안 및 이상 징후 탐지", "자금세탁방지(AML) 준수 프레임워크", "규제 준수 및 지역별 법령 대응",
+      "파트너십 및 공급망 품질 관리", "지속가능한 소재 및 패키징", "소프트웨어 OTA 업데이트 절차",
+      "베타 테스트 및 피드백 루프", "성능 벤치마크 측정 기준", "오류 복구 및 세이프 모드",
+      "장기 수명 주기 지원 정책", "HK Nexus 향후 확장 방향"
+    ];
 
-    async function enableCamera() {
-      try {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          faceStatus.textContent = "이 브라우저는 카메라 직접 연결을 지원하지 않습니다.";
-          return;
-        }
-        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
-        faceVideo.srcObject = cameraStream;
-        faceVideo.style.display = "block";
-        facePreview.style.display = "none";
-        facePlaceholder.style.display = "none";
-        faceStatus.textContent = "카메라가 연결되었습니다. '얼굴 사진 찍기'를 눌러주세요.";
-      } catch (err) {
-        faceStatus.textContent = "카메라 권한을 허용해 주세요.";
-      }
+    const wpListEl = document.getElementById("whitepaperList");
+    wpTopics.forEach((topic, i) => {
+      const div = document.createElement("div");
+      div.className = "list-item";
+      div.innerHTML = `<strong>백서 항목 ${i + 1}. ${topic}</strong><span>HK Nexus 기술 및 운영 표준 문서에 정의된 ${topic} 관련 핵심 설계 원칙입니다.</span>`;
+      wpListEl.appendChild(div);
+    });
+
+    // Generate 20 FAQ Items
+    const faqs = [
+      ["HK Nexus는 스마트폰 없이 단독으로 쓸 수 있나요?", "네, 핵심 통신 및 기록 기능이 내장되어 스마트폰 상시 연결 없이도 활용할 수 있도록 설계되었습니다."],
+      ["무게는 어느 정도인가요?", "장시간 착용 편의를 고려한 30g 초경량 기준을 목표로 설계되었습니다."],
+      ["배터리는 얼마나 가나요?", "태양광 충전 보조와 전력 최적화를 통해 36시간 구동을 목표로 합니다."],
+      ["저장 용량은 얼마인가요?", "1TB 메모리를 탑재해 영상, 사진, 건강 로그와 번역 데이터를 저장할 수 있습니다."],
+      ["몇 개 언어를 지원하나요?", "상단 언어 선택기에서 60개 언어를 선택할 수 있습니다."],
+      ["Pi 10% 할인은 어떻게 계산되나요?", "결제 원가의 10%가 할인되며, 화면의 Pi 10% 결제 할인 계산기로 바로 확인할 수 있습니다."],
+      ["채혈 건강검진 결과도 기록할 수 있나요?", "네, 건강 섹션에서 공복 혈당, 혈색소 등의 검진 수치를 입력하고 확인할 수 있습니다."],
+      ["피로도 체크는 어떤 역할을 하나요?", "체감 및 누적 피로 점수를 바탕으로 휴식 시점을 안내해 컨디션 관리를 돕습니다."],
+      ["A/S는 어디로 문의하나요?", "우측 상단 고객지원/A/S 아이콘 또는 하단 안내된 support@hkwb.world로 문의하실 수 있습니다."],
+      ["추천인 코드는 어디에 쓰이나요?", "관련 안내 및 등록 절차 시 추천인 코드 ljw2358을 참고하실 수 있습니다."],
+      ["개인정보와 건강 데이터는 어떻게 보호되나요?", "암호화 및 접근 통제를 적용하며, 이용자 동의 없이 외부에 무단 제공하지 않습니다."],
+      ["AML 정책은 왜 안내되나요?", "디지털 자산 및 결제 연계 과정에서 투명성과 건전성을 확보하기 위함입니다."],
+      ["렌즈 옵션도 고려되어 있나요?", "다초점 및 변색 렌즈 특성을 반영한 시야 편의성을 고려합니다."],
+      ["실내에서도 충전이 되나요?", "실내에서는 기본 충전 및 배터리 관리로 운용하고, 태양광은 야외 보조 충전에 활용됩니다."],
+      ["공식 영상과 소식은 어디서 보나요?", "하단 푸터의 YouTube 및 TikTok 공식 채널 링크를 통해 확인하실 수 있습니다."],
+      ["잘못된 수치를 입력했을 때 수정할 수 있나요?", "건강 및 계산기 입력란에서 값을 바로 수정해 다시 계산하거나 반영할 수 있습니다."],
+      ["다크 테마가 기본인 이유는 무엇인가요?", "글래스 및 저조도 환경에서 눈의 피로를 줄이고 가독성을 높이기 위함입니다."],
+      ["하단 4개 탭은 어떤 기능을 하나요?", "홈, Pi 결제, 건강, 전체 메뉴로 빠르게 이동할 수 있도록 구성되었습니다."],
+      ["은행 및 안경폰 연계 항목은 현재 어떤 상태인가요?", "별도 준비 중인 영역으로 COMING SOON 상태로 안내됩니다."],
+      ["추가 기술 문의는 어떻게 보내나요?", "support@hkwb.world 이메일로 문의 내용을 보내주시면 순차적으로 안내해 드립니다."]
+    ];
+
+    const faqListEl = document.getElementById("faqList");
+    faqs.forEach(([q, a], idx) => {
+      const div = document.createElement("div");
+      div.className = "list-item";
+      div.innerHTML = `<strong>Q${idx + 1}. ${q}</strong><span>A. ${a}</span>`;
+      faqListEl.appendChild(div);
+    });
+
+    // Policy Tabs
+    const POLICIES = {
+      terms: `<strong>이용약관 요약</strong><br/><br/>
+        제1조 (목적) 본 안내는 HK Nexus 스마트 글래스 정보 제공 및 관련 기능 이용 조건을 정합니다.<br/>
+        제2조 (서비스 이용) 이용자는 관련 법령과 본 약관을 준수하여 서비스를 이용해야 하며, 타인의 권리를 침해하거나 시스템 안정성을 해치는 행위를 해서는 안 됩니다.<br/>
+        제3조 (할인 및 프로모션) Pi 10% 할인 계산기는 안내용 시뮬레이션을 제공하며, 실제 적용 조건은 결제 시점의 정책에 따릅니다.`,
+      privacy: `<strong>개인정보처리방침 요약</strong><br/><br/>
+        1. 수집 항목: 이용자가 직접 입력하는 건강·피로도 수치, 문의 시 제공하는 연락처 및 기기 정보.<br/>
+        2. 이용 목적: 맞춤형 컨디션 요약 제공, 고객지원 및 A/S 응대, 서비스 품질 개선.<br/>
+        3. 보호 조치: 암호화 및 최소 권한 원칙을 적용하며, 법령에 따른 경우 외에는 이용자 동의 없이 제3자에게 제공하지 않습니다.`,
+      aml: `<strong>자금세탁방지(AML) 정책 안내</strong><br/><br/>
+        HK Nexus 결제 및 관련 금융 연계 환경에서는 자금세탁 및 불법 행위 방지를 위한 내부 통제 기준을 준수합니다.<br/>
+        이상 거래 또는 비정상적 결제 패턴이 탐지될 경우 추가 확인 절차가 진행되거나 거래가 제한될 수 있습니다.`
+    };
+
+    const policyContent = document.getElementById("policyContent");
+    const tabBtns = document.querySelectorAll(".tab-btn");
+
+    function renderPolicy(key) {
+      policyContent.innerHTML = POLICIES[key] || POLICIES.terms;
+      tabBtns.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.policy === key);
+      });
     }
 
-    startCamBtn.addEventListener("click", enableCamera);
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => renderPolicy(btn.dataset.policy));
+    });
+    renderPolicy("terms");
 
-    captureFaceBtn.addEventListener("click", async () => {
-      if (!cameraStream) {
-        await enableCamera();
+    // Pi 10% Discount Calculator
+    document.getElementById("calcPiBtn").addEventListener("click", () => {
+      const amount = Math.max(0, Number(document.getElementById("orderAmount").value) || 0);
+      const piPrice = Math.max(1, Number(document.getElementById("piPrice").value) || 1);
+      const discount = Math.round(amount * 0.1);
+      const finalVal = amount - discount;
+      const piNeeded = (finalVal / piPrice).toFixed(2);
+
+      document.getElementById("discountAmt").textContent = discount.toLocaleString("ko-KR") + "원";
+      document.getElementById("finalAmt").textContent = finalVal.toLocaleString("ko-KR") + "원";
+      document.getElementById("neededPi").textContent = Number(piNeeded).toLocaleString("ko-KR", { minimumFractionDigits: 2 }) + " Pi";
+    });
+
+    // Health & Fatigue Input Handler
+    document.getElementById("saveHealthBtn").addEventListener("click", () => {
+      const glucose = document.getElementById("bloodGlucose").value || "-";
+      const hb = document.getElementById("hemoglobin").value || "-";
+      const fatigue = Number(document.getElementById("fatigueScore").value || 4);
+
+      let statusText = "양호";
+      let advice = "현재 컨디션이 안정적입니다. 수분 섭취를 유지해 주세요.";
+      if (fatigue >= 7) {
+        statusText = "휴식 권장";
+        advice = "피로도가 높게 측정되었습니다. 화면과 렌즈 사용을 잠시 멈추고 휴식을 취하세요.";
+      } else if (fatigue >= 4) {
+        statusText = "보통";
+        advice = "무난한 상태입니다. 1시간마다 눈 휴식과 스트레칭을 권장합니다.";
       }
-      if (!faceVideo.videoWidth) return;
-      faceCanvas.width = faceVideo.videoWidth;
-      faceCanvas.height = faceVideo.videoHeight;
-      const ctx = faceCanvas.getContext("2d");
-      ctx.drawImage(faceVideo, 0, 0, faceCanvas.width, faceCanvas.height);
-      const dataUrl = faceCanvas.toDataURL("image/png");
-      facePreview.src = dataUrl;
-      facePreview.style.display = "block";
-      faceVideo.style.display = "none";
-      faceStatus.textContent = "보안용 얼굴 사진이 촬영·등록되었습니다.";
+
+      document.getElementById("healthSummary").textContent = `${statusText} · 피로도 ${fatigue}/10 (혈당 ${glucose} / 혈색소 ${hb})`;
+      document.getElementById("healthAdvice").textContent = advice;
     });
 
-    const idFileInput = document.getElementById("idFileInput");
-    const idPreview = document.getElementById("idPreview");
-    const idPlaceholder = document.getElementById("idPlaceholder");
-    const idStatus = document.getElementById("idStatus");
-    const clearIdBtn = document.getElementById("clearIdBtn");
-
-    idFileInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        idPreview.src = ev.target.result;
-        idPreview.style.display = "block";
-        idPlaceholder.style.display = "none";
-        idStatus.textContent = `신분증 사진(${file.name})이 등록되었습니다.`;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    clearIdBtn.addEventListener("click", () => {
-      idFileInput.value = "";
-      idPreview.src = "";
-      idPreview.style.display = "none";
-      idPlaceholder.style.display = "block";
-      idStatus.textContent = "";
-    });
-
-    // 3. 햄버거 메뉴에서 선택 시 문서 출력 (백서 50선 / FAQ 20선 / 이용약관 / 개인정보처리방침 / AML)
-    function loadPolicy(type) {
-      closeDrawer();
-      const viewer = document.getElementById("policy-viewer");
-      viewer.scrollIntoView({ behavior: "smooth" });
-
-      const titleEl = document.getElementById("policyTitle");
-      const descEl = document.getElementById("policyDesc");
-      const contentEl = document.getElementById("policyContent");
-
-      if (type === "whitepaper") {
-        titleEl.textContent = "백서 50선";
-        descEl.textContent = "HK 넥서스 핵심 기술 및 비전 50가지 항목";
-        let html = '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px;">';
-        for (let i = 1; i <= 50; i++) {
-          const num = String(i).padStart(2, "0");
-          html += `<div style="background:#171b24; padding:10px 12px; border-radius:6px; border:1px solid rgba(243,198,105,0.16);"><strong style="color:var(--gold-main); margin-right:6px;">백서 ${num}.</strong> HK 넥서스 핵심 기술 주제 #${num}</div>`;
-        }
-        html += "</div>";
-        contentEl.innerHTML = html;
-      } else if (type === "faq") {
-        titleEl.textContent = "FAQ 20선";
-        descEl.textContent = "자주 묻는 질문 20가지";
-        let html = '<div style="display:flex; flex-direction:column; gap:10px;">';
-        for (let i = 1; i <= 20; i++) {
-          const num = String(i).padStart(2, "0");
-          html += `<div style="background:#171b24; padding:12px; border-radius:6px; border:1px solid rgba(243,198,105,0.16);">
-            <div style="font-weight:700; color:var(--gold-main); margin-bottom:4px;">Q${num}. HK 넥서스 이용 및 보안 관련 질문 #${num}</div>
-            <div style="color:var(--text-main);">A. PI 결제 10% 할인, 30g 초경량 사양, 분실 시 얼굴·신분증 인증 및 AS 센터(support@hkwb.world) 안내가 제공됩니다.</div>
-          </div>`;
-        }
-        html += "</div>";
-        contentEl.innerHTML = html;
-      } else if (type === "terms") {
-        titleEl.textContent = "이용약관";
-        descEl.textContent = "서비스 이용 기본 규정";
-        contentEl.innerHTML = `<div class="policy-text-block"><strong>제1조 (목적)</strong>
-본 약관은 HK 넥서스(HK NEXUS)가 제공하는 서비스의 이용 조건과 절차, 이용자와 운영자 간의 권리·의무 및 책임사항을 규정합니다.
-
-<strong>제2조 (보안 및 분실 보호)</strong>
-안경 분실 시 이용자 데이터 보호를 위해 본인 인증(얼굴 사진, 신분증 확인 등) 및 기기 보호 절차를 운영할 수 있습니다.</div>`;
-      } else if (type === "privacy") {
-        titleEl.textContent = "개인정보처리방침";
-        descEl.textContent = "개인정보 보호 및 처리 기준";
-        contentEl.innerHTML = `<div class="policy-text-block"><strong>제1조 (개인정보의 처리 목적)</strong>
-본인 확인, 보안 인증, 고객 상담 및 A/S 지원을 위해 필요한 범위 내에서만 개인정보를 처리합니다.
-
-<strong>제2조 (보유 및 파기)</strong>
-처리 목적이 달성되거나 이용자 요청·법령 기간이 경과하면 지체 없이 파기합니다.</div>`;
-      } else if (type === "aml") {
-        titleEl.textContent = "AML (자금세탁방지 준수)";
-        descEl.textContent = "자금세탁방지 및 리스크 관리 기준";
-        contentEl.innerHTML = `<div class="policy-text-block"><strong>제1조 (준수 원칙)</strong>
-HK 넥서스(HK NEXUS)는 자금세탁행위 및 불법 자금 유입 방지를 위해 관련 법령과 내부 통제 기준을 준수합니다.
-
-<strong>제2조 (모니터링 및 협조)</strong>
-의심스러운 거래나 비정상 접근이 감지될 경우 추가 확인 및 제한 조치를 시행할 수 있습니다.</div>`;
-      }
-    }
-
-    // 4. 햄버거 메뉴 제어
-    const hamburgerBtn = document.getElementById("hamburgerBtn");
-    const drawerMenu = document.getElementById("drawerMenu");
+    // Drawer Controls
+    const drawer = document.getElementById("drawer");
     const drawerBackdrop = document.getElementById("drawerBackdrop");
-    const drawerCloseBtn = document.getElementById("drawerCloseBtn");
 
     function openDrawer() {
-      drawerMenu.classList.add("open");
+      drawer.classList.add("open");
       drawerBackdrop.classList.add("open");
     }
 
     function closeDrawer() {
-      drawerMenu.classList.remove("open");
+      drawer.classList.remove("open");
       drawerBackdrop.classList.remove("open");
     }
 
-    hamburgerBtn.addEventListener("click", openDrawer);
-    drawerCloseBtn.addEventListener("click", closeDrawer);
+    document.getElementById("menuOpenBtn").addEventListener("click", openDrawer);
+    document.getElementById("menuCloseBtn").addEventListener("click", closeDrawer);
     drawerBackdrop.addEventListener("click", closeDrawer);
 
-    // 5. AS 센터 질문 등록 및 답변
-    const asQaForm = document.getElementById("asQaForm");
-    const asQaInput = document.getElementById("asQaInput");
-    const asQaThread = document.getElementById("asQaThread");
-
-    asQaForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const questionText = asQaInput.value.trim();
-      if (!questionText) return;
-
-      const entry = document.createElement("div");
-      entry.className = "qa-entry";
-      entry.innerHTML = `
-        <div class="qa-q">Q. ${questionText}</div>
-        <div class="qa-a">A. 질문이 접수되었습니다. 상세 기술 및 A/S 안내는 support@hkwb.world를 통해서도 확인하실 수 있습니다.</div>
-      `;
-      asQaThread.prepend(entry);
-      asQaInput.value = "";
+    // Support Modal Controls
+    const supportModalBackdrop = document.getElementById("supportModalBackdrop");
+    document.getElementById("supportOpenBtn").addEventListener("click", () => {
+      supportModalBackdrop.classList.add("open");
+    });
+    document.getElementById("supportCloseBtn").addEventListener("click", () => {
+      supportModalBackdrop.classList.remove("open");
+    });
+    supportModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === supportModalBackdrop) {
+        supportModalBackdrop.classList.remove("open");
+      }
     });
 
-    function setActiveNav(el) {
-      document.querySelectorAll(".bottom-nav-item").forEach((item) => item.classList.remove("active"));
-      el.classList.add("active");
+    // Bottom 4-Tab Navigation
+    function handleBottomNav(tab) {
+      document.querySelectorAll(".bottom-btn").forEach(b => b.classList.remove("active"));
+      if (tab === "home") {
+        document.getElementById("navHome").classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (tab === "pi") {
+        document.getElementById("navPi").classList.add("active");
+        document.getElementById("sec-pi-pay").scrollIntoView({ behavior: "smooth" });
+      } else if (tab === "health") {
+        document.getElementById("navHealth").classList.add("active");
+        document.getElementById("sec-health").scrollIntoView({ behavior: "smooth" });
+      } else if (tab === "all") {
+        document.getElementById("navAll").classList.add("active");
+        openDrawer();
+      }
     }
   </script>
 </body>
