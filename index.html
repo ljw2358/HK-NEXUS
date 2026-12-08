@@ -9,10 +9,10 @@
       --bg-navy: #091733;
       --bg-panel: #10244d;
       --bg-card: #152e61;
-      --bg-hover: #1d3c7a;
+      --bg-hover: #1e4082;
       --text-main: #ffffff;
-      --text-sub: #c9d7f2;
-      --text-muted: #96add8;
+      --text-sub: #cbd9f3;
+      --text-muted: #95add8;
       --accent: #4f8cff;
       --border: rgba(255, 255, 255, 0.16);
     }
@@ -57,11 +57,12 @@
       gap: 14px;
     }
 
+    /* 넥서스 로고를 안쪽으로 당기고 좌측에 햄버거 삼선 배치 */
     .header-left {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding-left: 4px;
+      padding-left: 8px;
     }
 
     .hamburger-btn {
@@ -119,7 +120,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.62);
       z-index: 200;
     }
 
@@ -195,7 +196,7 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, rgba(21, 46, 97, 0.9), rgba(16, 36, 77, 0.95));
+      background: linear-gradient(135deg, rgba(21, 46, 97, 0.92), rgba(16, 36, 77, 0.96));
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 28px 24px;
@@ -206,8 +207,8 @@
       display: inline-block;
       font-size: 12px;
       font-weight: 700;
-      color: #9ec0ff;
-      background: rgba(79, 140, 255, 0.18);
+      color: #a6c5ff;
+      background: rgba(79, 140, 255, 0.2);
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
@@ -348,11 +349,10 @@
     }
 
     .faq-answer {
-      padding: 0 16px 14px;
+      padding: 12px 16px 14px;
       font-size: 14px;
       color: var(--text-sub);
       border-top: 1px dashed rgba(255, 255, 255, 0.12);
-      padding-top: 12px;
     }
 
     /* 정책 박스(이용약관 / 개인정보처리방침 / AML) */
