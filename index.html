@@ -6,15 +6,17 @@
   <title>HK 넥서스 (HK NEXUS)</title>
   <style>
     :root {
-      --bg-navy: #091733;
-      --bg-panel: #10244d;
-      --bg-card: #152e61;
-      --bg-hover: #1e4082;
-      --text-main: #ffffff;
-      --text-sub: #cbd9f3;
-      --text-muted: #95add8;
-      --accent: #4f8cff;
-      --border: rgba(255, 255, 255, 0.16);
+      /* 나무색 그라데이션 바탕 및 어두운 톤 글씨 팔레트 */
+      --wood-grad-main: linear-gradient(160deg, #caa472 0%, #b58952 45%, #966b38 100%);
+      --wood-grad-card: linear-gradient(145deg, #d5b282 0%, #bc905a 55%, #9e733f 100%);
+      --wood-grad-panel: linear-gradient(180deg, #cfa976 0%, #b2854d 100%);
+      --wood-grad-header: linear-gradient(90deg, #b88c56 0%, #c8a270 50%, #a87b45 100%);
+      --wood-grad-footer: linear-gradient(180deg, #a87c47 0%, #896030 100%);
+      --ink-dark: #221409;
+      --ink-mid: #3b2412;
+      --ink-soft: #54351c;
+      --border-wood: rgba(48, 28, 12, 0.28);
+      --shadow-wood: 0 8px 22px rgba(42, 23, 8, 0.18);
     }
 
     * {
@@ -29,22 +31,22 @@
 
     body {
       font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-navy);
-      color: var(--text-main);
+      background: var(--wood-grad-main);
+      color: var(--ink-dark);
       line-height: 1.6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* 상단 헤더 */
+    /* 상단 헤더: 좌측 햄버거 삼선 + 안쪽 넥서스 로고 + 우측 60개국 언어 선택 */
     .header {
       position: sticky;
       top: 0;
       z-index: 120;
-      background: rgba(9, 23, 51, 0.96);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(8px);
+      background: var(--wood-grad-header);
+      border-bottom: 1px solid var(--border-wood);
+      box-shadow: 0 4px 14px rgba(38, 20, 7, 0.16);
     }
 
     .header-inner {
@@ -57,22 +59,22 @@
       gap: 14px;
     }
 
-    /* 넥서스 로고를 안쪽으로 당기고 좌측에 햄버거 삼선 배치 */
     .header-left {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding-left: 8px;
+      padding-left: 12px;
     }
 
     .hamburger-btn {
       width: 42px;
       height: 42px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-main);
+      border: 1px solid var(--border-wood);
+      background: var(--wood-grad-card);
+      color: var(--ink-dark);
       font-size: 20px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -81,14 +83,14 @@
     }
 
     .hamburger-btn:hover {
-      background: var(--bg-hover);
+      filter: brightness(1.05);
     }
 
     .brand-logo {
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.3px;
-      color: var(--text-main);
+      color: var(--ink-dark);
       white-space: nowrap;
     }
 
@@ -100,27 +102,29 @@
 
     .lang-label {
       font-size: 13px;
-      color: var(--text-sub);
+      font-weight: 700;
+      color: var(--ink-mid);
       white-space: nowrap;
     }
 
     .lang-select {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
+      background: var(--wood-grad-card);
+      color: var(--ink-dark);
+      border: 1px solid var(--border-wood);
       border-radius: 8px;
       padding: 8px 12px;
       font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
       max-width: 210px;
     }
 
-    /* 햄버거 서랍 메뉴 */
+    /* 햄버거 드로어 메뉴 */
     .drawer-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.62);
+      background: rgba(25, 13, 4, 0.55);
       z-index: 200;
     }
 
@@ -135,8 +139,8 @@
       width: 320px;
       max-width: 88vw;
       height: 100%;
-      background: #0d2044;
-      border-right: 1px solid var(--border);
+      background: var(--wood-grad-panel);
+      border-right: 1px solid var(--border-wood);
       padding: 22px 18px;
       transition: left 0.25s ease;
       z-index: 210;
@@ -156,16 +160,18 @@
       justify-content: space-between;
       padding-bottom: 14px;
       margin-bottom: 6px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-wood);
+      color: var(--ink-dark);
     }
 
     .drawer-close {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
+      background: var(--wood-grad-card);
+      color: var(--ink-dark);
+      border: 1px solid var(--border-wood);
       border-radius: 6px;
       padding: 5px 10px;
       font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -175,15 +181,16 @@
       justify-content: space-between;
       padding: 12px 14px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-main);
+      background: rgba(34, 20, 9, 0.08);
+      border: 1px solid var(--border-wood);
+      color: var(--ink-dark);
       text-decoration: none;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .drawer-link:hover {
-      background: var(--bg-hover);
+      background: rgba(34, 20, 9, 0.16);
     }
 
     /* 메인 레이아웃 */
@@ -191,24 +198,26 @@
       max-width: 1160px;
       width: 100%;
       margin: 0 auto;
-      padding: 36px 20px 64px;
+      padding: 36px 20px 48px;
       flex: 1;
     }
 
     .hero {
-      background: linear-gradient(135deg, rgba(21, 46, 97, 0.92), rgba(16, 36, 77, 0.96));
-      border: 1px solid var(--border);
+      background: var(--wood-grad-card);
+      border: 1px solid var(--border-wood);
       border-radius: 16px;
       padding: 28px 24px;
       margin-bottom: 36px;
+      box-shadow: var(--shadow-wood);
     }
 
     .hero-tag {
       display: inline-block;
       font-size: 12px;
-      font-weight: 700;
-      color: #a6c5ff;
-      background: rgba(79, 140, 255, 0.2);
+      font-weight: 800;
+      color: var(--ink-dark);
+      background: rgba(34, 20, 9, 0.12);
+      border: 1px solid var(--border-wood);
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
@@ -217,12 +226,14 @@
     .hero h1 {
       font-size: 28px;
       font-weight: 800;
+      color: var(--ink-dark);
       margin-bottom: 8px;
     }
 
     .hero p {
       font-size: 16px;
-      color: var(--text-sub);
+      font-weight: 600;
+      color: var(--ink-mid);
     }
 
     .section {
@@ -237,39 +248,43 @@
       gap: 12px;
       margin-bottom: 18px;
       padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-wood);
     }
 
     .section-title {
       font-size: 22px;
       font-weight: 800;
+      color: var(--ink-dark);
     }
 
     .section-desc {
       font-size: 13px;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--ink-mid);
     }
 
-    /* 핵심 4대 기능 카드 */
-    .grid-4 {
+    /* 넥서스 6대 핵심 기능 (2x3 그리드) */
+    .grid-6 {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: var(--wood-grad-card);
+      border: 1px solid var(--border-wood);
       border-radius: 12px;
       padding: 20px;
+      box-shadow: var(--shadow-wood);
     }
 
     .card-num {
       display: inline-block;
       font-size: 12px;
-      font-weight: 700;
-      color: #a8c7ff;
-      background: rgba(79, 140, 255, 0.2);
+      font-weight: 800;
+      color: var(--ink-dark);
+      background: rgba(34, 20, 9, 0.12);
+      border: 1px solid var(--border-wood);
       padding: 2px 8px;
       border-radius: 6px;
       margin-bottom: 10px;
@@ -277,12 +292,15 @@
 
     .card h3 {
       font-size: 17px;
+      font-weight: 800;
+      color: var(--ink-dark);
       margin-bottom: 8px;
     }
 
     .card p {
       font-size: 14px;
-      color: var(--text-sub);
+      font-weight: 500;
+      color: var(--ink-mid);
     }
 
     /* 백서 50선 그리드 */
@@ -293,16 +311,17 @@
     }
 
     .wp-item {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
+      background: var(--wood-grad-panel);
+      border: 1px solid var(--border-wood);
       border-radius: 10px;
       padding: 12px 14px;
       font-size: 14px;
-      color: var(--text-sub);
+      color: var(--ink-mid);
+      box-shadow: 0 4px 12px rgba(42, 23, 8, 0.1);
     }
 
     .wp-item strong {
-      color: var(--text-main);
+      color: var(--ink-dark);
       margin-right: 6px;
     }
 
@@ -314,10 +333,11 @@
     }
 
     .faq-item {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
+      background: var(--wood-grad-panel);
+      border: 1px solid var(--border-wood);
       border-radius: 10px;
       overflow: hidden;
+      box-shadow: 0 4px 12px rgba(42, 23, 8, 0.1);
     }
 
     .faq-item summary {
@@ -326,7 +346,7 @@
       padding: 14px 16px;
       font-weight: 700;
       font-size: 15px;
-      color: var(--text-main);
+      color: var(--ink-dark);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -340,7 +360,8 @@
     .faq-item summary::after {
       content: "+";
       font-size: 18px;
-      color: #9ec0ff;
+      font-weight: 800;
+      color: var(--ink-dark);
       flex-shrink: 0;
     }
 
@@ -351,26 +372,29 @@
     .faq-answer {
       padding: 12px 16px 14px;
       font-size: 14px;
-      color: var(--text-sub);
-      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      font-weight: 500;
+      color: var(--ink-mid);
+      border-top: 1px dashed var(--border-wood);
     }
 
     /* 정책 박스(이용약관 / 개인정보처리방침 / AML) */
     .policy-box {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
+      background: var(--wood-grad-panel);
+      border: 1px solid var(--border-wood);
       border-radius: 12px;
       padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 12px;
       font-size: 14px;
-      color: var(--text-sub);
+      color: var(--ink-mid);
+      box-shadow: var(--shadow-wood);
     }
 
     .policy-box h3 {
       font-size: 16px;
-      color: var(--text-main);
+      font-weight: 800;
+      color: var(--ink-dark);
       margin-top: 4px;
     }
 
@@ -383,37 +407,84 @@
 
     /* 하단 푸터 */
     .footer {
-      background: #061024;
-      border-top: 1px solid var(--border);
-      padding: 24px 20px;
+      background: var(--wood-grad-footer);
+      border-top: 1px solid var(--border-wood);
+      padding: 28px 20px;
       margin-top: 40px;
+      color: var(--ink-dark);
     }
 
     .footer-inner {
       max-width: 1160px;
       margin: 0 auto;
       display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* AS 센터를 크게 하나의 독립된 란으로 배치 */
+    .as-center-box {
+      width: 100%;
+      background: var(--wood-grad-card);
+      border: 1px solid var(--border-wood);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-wood);
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 12px;
+    }
+
+    .as-center-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+    }
+
+    .as-center-desc {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-mid);
+    }
+
+    .as-center-badge {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(34, 20, 9, 0.12);
+      border: 1px solid var(--border-wood);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    /* 하단 행: 좌하단 문의 이메일 + 유튜브/틱톡 반반 구분선 영역 */
+    .footer-bottom-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
     .footer-left {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
 
     .footer-contact-label {
       font-size: 12px;
-      color: var(--text-muted);
+      font-weight: 700;
+      color: var(--ink-mid);
     }
 
     .footer-email {
       font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
+      font-weight: 800;
+      color: var(--ink-dark);
       text-decoration: none;
     }
 
@@ -421,48 +492,46 @@
       text-decoration: underline;
     }
 
-    /* AS 센터 | 유튜브 | 틱톡 수직 구분선 레이아웃 */
-    .footer-right {
+    /* 유튜브와 틱톡을 하나의 선으로 반 갈라 배치 */
+    .social-split-bar {
+      display: flex;
+      width: 360px;
+      max-width: 100%;
+      min-height: 44px;
+      background: var(--wood-grad-card);
+      border: 1px solid var(--border-wood);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .social-half {
+      flex: 1;
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .footer-link {
-      position: relative;
-      color: var(--text-main);
-      text-decoration: none;
+      justify-content: center;
       font-size: 14px;
-      font-weight: 600;
-      padding: 4px 16px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      text-decoration: none;
+      padding: 10px 14px;
     }
 
-    .footer-link:first-child {
-      padding-left: 0;
+    .social-half + .social-half {
+      border-left: 1px solid var(--border-wood);
     }
 
-    .footer-link:last-child {
-      padding-right: 0;
+    .social-half:hover {
+      background: rgba(34, 20, 9, 0.12);
     }
 
-    .footer-link + .footer-link::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 1px;
-      height: 15px;
-      background: var(--border);
-    }
-
-    .footer-link:hover {
-      color: #9ec0ff;
-      text-decoration: underline;
+    @media (max-width: 960px) {
+      .grid-6 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 780px) {
-      .grid-4,
+      .grid-6,
       .list-50 {
         grid-template-columns: 1fr;
       }
@@ -473,6 +542,10 @@
 
       .brand-logo {
         font-size: 18px;
+      }
+
+      .social-split-bar {
+        width: 100%;
       }
     }
   </style>
@@ -515,32 +588,42 @@
       <p>세상의 모든 가치를 담은 초연결 넥서스</p>
     </section>
 
-    <!-- 핵심 기능 -->
-    <section class="section" aria-label="핵심 기능">
+    <!-- 넥서스 6대 핵심 기능 -->
+    <section id="core-6" class="section" aria-label="넥서스 핵심 6개 기능">
       <div class="section-head">
-        <h2 class="section-title">핵심 기능</h2>
-        <span class="section-desc">초연결 · 다국어 · 정책 투명성</span>
+        <h2 class="section-title">넥서스 핵심 6개 기능</h2>
+        <span class="section-desc">6대 핵심 사양 및 혜택</span>
       </div>
-      <div class="grid-4">
+      <div class="grid-6">
         <article class="card">
           <span class="card-num">01</span>
-          <h3>60개국 언어 지원</h3>
-          <p>전 세계 60개 언어를 선택할 수 있도록 구성하여 글로벌 소통과 안내 접근성을 높였습니다.</p>
+          <h3>파이 결제 10% 할인</h3>
+          <p>파이(Pi) 결제 이용 시 10% 할인 혜택이 적용되는 결제 지원 구성입니다.</p>
         </article>
         <article class="card">
           <span class="card-num">02</span>
-          <h3>백서 50선 &amp; FAQ 20선</h3>
-          <p>플랫폼 비전, 기술 구조, 운영 기준을 담은 백서 50선과 자주 묻는 질문 20선을 한곳에서 확인할 수 있습니다.</p>
+          <h3>총 무게 30g</h3>
+          <p>장시간 착용 부담을 줄인 30g 초경량 스마트 글라스 설계 기준입니다.</p>
         </article>
         <article class="card">
           <span class="card-num">03</span>
-          <h3>이용약관 &amp; 개인정보처리방침</h3>
-          <p>서비스 이용 기준과 개인정보 보호 원칙을 명확히 명시하여 안전한 이용 환경을 제공합니다.</p>
+          <h3>3인칭 사진·동영상</h3>
+          <p>3인칭 시점의 사진 촬영과 동영상 기록을 지원하는 영상 기능입니다.</p>
         </article>
         <article class="card">
           <span class="card-num">04</span>
-          <h3>AML 준수 체계</h3>
-          <p>자금세탁방지(AML) 및 이상거래 모니터링 기준을 준수하여 건전하고 투명한 운영을 지향합니다.</p>
+          <h3>1TB 저장 용량</h3>
+          <p>고용량 사진·동영상 및 데이터 보관을 위한 1TB 메모리 구성입니다.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">05</span>
+          <h3>태양광 36시간</h3>
+          <p>태양광 충전 보조와 함께 최대 36시간 운용을 목표로 하는 전력 설계입니다.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">06</span>
+          <h3>다초점 렌즈</h3>
+          <p>근거리와 원거리를 아우르는 다초점 광학 렌즈 적용 사양입니다.</p>
         </article>
       </div>
     </section>
@@ -616,19 +699,28 @@
     </section>
   </main>
 
-  <!-- 하단 푸터: 좌하단 문의 이메일, 구분선 및 AS 센터 / 유튜브 / 틱톡 -->
+  <!-- 하단 푸터: AS 센터 큰 독립 란 + 좌하단 문의 이메일 + 유튜브/틱톡 반반 구분선 -->
   <footer id="as-center" class="footer">
     <div class="footer-inner">
-      <div class="footer-left">
-        <span class="footer-contact-label">문의 이메일</span>
-        <a href="mailto:support@hkwb.world" class="footer-email">support@hkwb.world</a>
+      <div class="as-center-box">
+        <div>
+          <div class="as-center-title">AS 센터</div>
+          <p class="as-center-desc">HK 넥서스 제품 점검·수리 및 고객 지원 안내 전용 영역입니다.</p>
+        </div>
+        <span class="as-center-badge">OFFICIAL SUPPORT &amp; A/S</span>
       </div>
 
-      <nav class="footer-right" aria-label="AS 센터 및 공식 채널">
-        <a href="#as-center" class="footer-link">AS 센터</a>
-        <a id="youtube" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="footer-link">유튜브</a>
-        <a id="tiktok" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="footer-link">틱톡</a>
-      </nav>
+      <div class="footer-bottom-row">
+        <div class="footer-left">
+          <span class="footer-contact-label">문의 이메일</span>
+          <a href="mailto:support@hkwb.world" class="footer-email">support@hkwb.world</a>
+        </div>
+
+        <div class="social-split-bar" aria-label="유튜브 및 틱톡 채널">
+          <a id="youtube" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="social-half">유튜브</a>
+          <a id="tiktok" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="social-half">틱톡</a>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -653,11 +745,11 @@
 
     // 2. 백서 50선 데이터 생성
     const whitepaperTopics = [
-      "HK 넥서스 비전과 초연결 철학", "글로벌 60개 언어 확장 로드맵", "초경량 착용형 디바이스 설계 방향", "배터리 효율 및 전력 관리 구조", "태양광 보조 충전 개념 설계",
-      "다초점 및 변색 광학 렌즈 개요", "온디바이스·클라우드 하이브리드 처리", "고용량 데이터 저장 아키텍처", "생체 및 피로도 모니터링 개념", "1인칭·3인칭 영상 기록 시나리오",
+      "HK 넥서스 비전과 초연결 철학", "글로벌 60개 언어 확장 로드맵", "초경량 30g 착용형 디바이스 설계", "배터리 효율 및 전력 관리 구조", "태양광 36시간 운용 개념 설계",
+      "다초점 광학 렌즈 적용 개요", "파이 결제 10% 할인 혜택 구조", "1TB 고용량 저장 아키텍처", "3인칭 사진·동영상 기록 시나리오", "1인칭·3인칭 영상 병행 활용",
       "독립형 메시징 및 커뮤니케이션 구조", "실시간 통·번역 인터페이스 설계", "직관적 제스처 및 음성 상호작용", "보안 부팅 및 하드웨어 암호화", "개인정보 최소 수집 및 비식별화",
       "자금세탁방지(AML) 컴플라이언스 체계", "글로벌 규제 대응 및 투명성 원칙", "분산형 네트워크 연동 구조", "스마트 계약 및 자동화 정산 개념", "결제 편의성과 수수료 투명성",
-      "사용자 보호 및 분쟁 조정 기준", "오픈 파트너십 및 생태계 확장", "개발자 문서 및 API 표준화", "품질 보증 및 내구성 테스트 기준", "전국 AS 센터 연계 및 수리 정책",
+      "사용자 보호 및 분쟁 조정 기준", "오픈 파트너십 및 생태계 확장", "개발자 문서 및 API 표준화", "품질 보증 및 내구성 테스트 기준", "전용 AS 센터 연계 및 수리 정책",
       "부품 공급망 안정화 전략", "친환경 소재 및 재활용 정책", "접근성(고령층·시각 편의) 설계", "저조도 및 야외 시인성 최적화", "열 방출 억제 및 착용 쾌적성",
       "지연 시간 단축을 위한 통신 최적화", "오프라인 모드 및 캐시 동작 방식", "계정 복구 및 다중 인증 체계", "비정상 접근 탐지 및 계정 보호", "데이터 백업 및 마이그레이션 절차",
       "글로벌 커뮤니티 거버넌스 방향", "공익 연계 및 사회적 가치 창출", "교육·산업 현장 활용 시나리오", "헬스케어 연계 확장 가능성", "모빌리티·스마트홈 연동 시나리오",
@@ -676,7 +768,7 @@
 
     // 3. FAQ 20선 데이터 생성
     const faqItems = [
-      ["HK 넥서스(HK NEXUS)는 어떤 플랫폼인가요?", "초연결 경험, 다국어 지원, 투명한 정책 안내를 통합 제공하는 플랫폼입니다."],
+      ["HK 넥서스(HK NEXUS) 핵심 6개 기능은 무엇인가요?", "파이 결제 10% 할인, 총 무게 30g, 3인칭 사진·동영상, 1TB 저장 용량, 태양광 36시간, 다초점 렌즈로 구성되어 있습니다."],
       ["상단 메뉴에서 어떤 항목을 바로 볼 수 있나요?", "왼쪽 상단 햄버거 삼선 메뉴를 열면 백서 50선, FAQ 20선, 이용약관, 개인정보처리방침, AML 항목으로 바로 이동할 수 있습니다."],
       ["언어는 몇 개국까지 선택할 수 있나요?", "상단 언어 선택 메뉴에서 총 60개 언어를 선택하실 수 있습니다."],
       ["백서 50선은 어디서 확인할 수 있나요?", "메뉴의 '백서 50선'을 누르거나 본문 '백서 50선' 섹션에서 1번부터 50번까지 확인하실 수 있습니다."],
@@ -685,10 +777,10 @@
       ["개인정보처리방침은 어떻게 운영되나요?", "수집 목적에 따른 최소 처리, 안전한 보관 및 파기 절차를 원칙으로 운영합니다."],
       ["AML(자금세탁방지) 항목은 왜 포함되어 있나요?", "건전하고 투명한 서비스 운영과 관련 기준 준수를 명확히 안내하기 위함입니다."],
       ["문의 이메일은 어디로 보내면 되나요?", "하단 왼쪽에 안내된 support@hkwb.world로 문의하실 수 있습니다."],
-      ["AS 센터 안내는 어디에 있나요?", "하단 오른쪽 영역의 'AS 센터' 항목에서 확인하실 수 있습니다."],
-      ["공식 유튜브와 틱톡 채널은 어디서 연결되나요?", "하단 오른쪽 'AS 센터' 옆 구분선 뒤에 '유튜브'와 '틱톡' 링크가 배치되어 있습니다."],
+      ["AS 센터는 어떻게 배치되어 있나요?", "하단 영역에 독립된 큰 란으로 배치되어 점검·수리 및 고객 지원 안내를 확인할 수 있습니다."],
+      ["공식 유튜브와 틱톡 채널은 어떻게 배치되어 있나요?", "하단 영역에서 하나의 구분선으로 반반 나뉘어 유튜브와 틱톡 링크가 연결됩니다."],
       ["모바일 화면에서도 레이아웃이 깨지지 않나요?", "반응형 그리드로 구성되어 모바일과 PC 화면 모두에 맞춰 자동 정렬됩니다."],
-      ["햄버거 삼선 버튼 위치는 어디인가요?", "상단 헤더 왼쪽에서 넥서스 로고와 함께 안쪽으로 배치되어 있습니다."],
+      ["햄버거 삼선 버튼과 로고 위치는 어디인가요?", "상단 헤더 왼쪽에서 안쪽으로 당긴 위치에 햄버거 삼선 버튼과 넥서스 로고가 함께 배치되어 있습니다."],
       ["언어 선택 창은 어디에 위치하나요?", "상단 헤더 오른쪽에 배치되어 언제든 언어를 선택할 수 있습니다."],
       ["정책 문서는 추후 업데이트되나요?", "서비스 및 관련 기준 변경 시 최신 내용으로 갱신하여 안내합니다."],
       ["개인정보 열람이나 삭제 요청이 가능한가요?", "개인정보처리방침에 안내된 절차에 따라 문의 채널을 통해 요청하실 수 있습니다."],
