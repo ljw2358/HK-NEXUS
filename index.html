@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB · HK-NEXUS 안경폰 통합 플랫폼</title>
+  <title>HKWB · HK-NEXUS 통합 플랫폼</title>
   <style>
     :root {
-      --bg-main: #060913;
-      --bg-card: #0e1629;
-      --bg-card-2: #15203b;
-      --border: rgba(110, 158, 255, 0.22);
-      --text-main: #f5f8ff;
-      --text-sub: #9fb0d4;
-      --accent: #4aa3ff;
-      --accent-2: #22d3ee;
-      --success: #22c55e;
-      --warn: #f59e0b;
+      --bg: #050711;
+      --surface: #0e1326;
+      --surface-2: #161e38;
+      --border: #2c3a66;
+      --text: #f4f7ff;
+      --muted: #a5b4dc;
+      --cyan: #22d3ee;
+      --pink: #f472b6;
+      --gold: #facc15;
+      --emerald: #34d399;
+      --violet: #a78bfa;
     }
 
     * {
@@ -25,177 +26,407 @@
     }
 
     body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(244, 114, 182, 0.22), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.24), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(167, 139, 250, 0.16), transparent 48%),
+        var(--bg);
+      color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: radial-gradient(circle at top, #152347 0%, var(--bg-main) 62%);
-      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 96px;
       min-height: 100vh;
-      padding-bottom: 92px;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 30;
+      background: rgba(7, 10, 22, 0.88);
       backdrop-filter: blur(14px);
-      background: rgba(6, 9, 19, 0.88);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
+      border-bottom: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .hamburger-btn {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      font-size: 1.15rem;
-      font-weight: 800;
-      border-radius: 10px;
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      cursor: pointer;
-    }
-
-    .brand-badge {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #041022;
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 5px 9px;
-      border-radius: 8px;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .brand-title {
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 1.18rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--cyan), var(--pink), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .brand-sub {
-      font-size: 0.75rem;
-      color: var(--text-sub);
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
-    .header-actions {
+    .header-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
+    .badge-greet {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(34, 211, 238, 0.18));
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.2);
+    }
+
     select, button, input {
-      background: var(--bg-card-2);
-      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    select {
+      background: var(--surface-2);
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    button.primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #041022;
-      font-weight: 700;
-      border: none;
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 15, 0.72);
-      z-index: 50;
-      display: none;
-    }
-
-    .drawer-backdrop.open {
-      display: block;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: min(340px, 88vw);
-      background: #0b1222;
-      border-right: 1px solid var(--border);
-      z-index: 55;
-      transform: translateX(-100%);
-      transition: transform 0.22s ease;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      overflow-y: auto;
-    }
-
-    .drawer.open {
-      transform: translateX(0);
-    }
-
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .drawer-item {
-      width: 100%;
-      text-align: left;
-      padding: 11px 12px;
-      border-radius: 10px;
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .drawer-detail {
-      background: rgba(9, 15, 30, 0.95);
-      border: 1px dashed rgba(74, 163, 255, 0.4);
-      border-radius: 11px;
-      padding: 12px;
-      font-size: 0.83rem;
-      line-height: 1.55;
-      color: var(--text-main);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
     }
 
     main {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 16px;
-      display: grid;
-      gap: 14px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
     }
 
-    .banner {
-      background: linear-gradient(135deg, rgba(74, 163, 255, 0.16), rgba(34, 211, 238, 0.12));
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    .hero-poem {
+      background: linear-gradient(125deg, rgba(34, 211, 238, 0.16), rgba(244, 114, 182, 0.16), rgba(250, 204, 21, 0.12));
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-poem .kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .hero-poem h1 {
+      font-size: 1.48rem;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffffff, var(--cyan), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-poem p {
+      max-width: 780px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .section-card {
+      background: linear-gradient(180deg, rgba(22, 30, 56, 0.92), rgba(14, 19, 38, 0.96));
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .section-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .feat-card {
+      background: linear-gradient(145deg, rgba(28, 39, 74, 0.9), rgba(16, 22, 44, 0.95));
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 15px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .feat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+      box-shadow: 0 8px 20px rgba(34, 211, 238, 0.2);
+    }
+
+    .feat-card:nth-child(2n) .feat-num {
+      color: var(--pink);
+    }
+
+    .feat-card:nth-child(3n) .feat-num {
+      color: var(--gold);
+    }
+
+    .feat-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .feat-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .feat-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .grid-10 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .node-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 13px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .node-btn:hover, .node-btn.selected {
+      border-color: var(--emerald);
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.18), rgba(34, 211, 238, 0.12));
+    }
+
+    .node-index {
+      font-size: 0.72rem;
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    .node-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .node-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .auth-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .pose-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .pose-status {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: #080c18;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--pink), var(--gold));
+      transition: width 0.2s linear;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      color: #041019;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .form-row label {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    input[type="text"], input[type="number"], input[type="file"] {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .result-box {
+      margin-top: 14px;
+      background: var(--surface-2);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .metric-val {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .chat-log {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      max-width: 88%;
+    }
+
+    .msg.bot {
+      background: rgba(34, 211, 238, 0.16);
+      border: 1px solid rgba(34, 211, 238, 0.38);
+      align-self: flex-start;
+    }
+
+    .msg.user {
+      background: rgba(244, 114, 182, 0.18);
+      border: 1px solid rgba(244, 114, 182, 0.42);
+      align-self: flex-end;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* 최하단 유튜브 및 틱톡 직통 링크 영역 */
+    .social-bottom-box {
+      background: linear-gradient(120deg, rgba(244, 114, 182, 0.16), rgba(34, 211, 238, 0.16));
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      border-radius: 16px;
+      padding: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -203,1001 +434,644 @@
       flex-wrap: wrap;
     }
 
-    .compact-face-bar {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
+    .social-links {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .compact-face-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.84rem;
-    }
-
-    .pill {
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(74, 163, 255, 0.16);
-      color: var(--accent-2);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      white-space: nowrap;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px;
-      display: grid;
-      gap: 11px;
-    }
-
-    .card h2 {
-      font-size: 0.98rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .spec-val {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--accent-2);
-    }
-
-    .muted {
-      color: var(--text-sub);
-      font-size: 0.84rem;
-      line-height: 1.45;
-    }
-
-    .status-box {
-      background: rgba(9, 15, 30, 0.92);
-      border: 1px dashed rgba(74, 163, 255, 0.38);
-      border-radius: 11px;
-      padding: 11px 12px;
-      font-size: 0.85rem;
-      line-height: 1.5;
-    }
-
-    label {
-      display: grid;
-      gap: 5px;
-      font-size: 0.8rem;
-      color: var(--text-sub);
-    }
-
-    input {
-      width: 100%;
-    }
-
-    .row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .social-row {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      width: 100%;
-    }
-
-    .social-btn {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: 10px;
+    .social-link {
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.86rem;
-      color: #fff;
-    }
-
-    .yt-btn {
-      background: #ff0000;
-      border: none;
-    }
-
-    .tt-btn {
-      background: #000000;
-      border: 1px solid #25f4ee;
-      box-shadow: 2px 2px 0px #fe2c55;
-    }
-
-    .photo-thumb {
-      width: 100%;
-      height: 104px;
-      object-fit: cover;
+      padding: 9px 16px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
+    .social-link:hover {
+      transform: translateY(-2px);
     }
 
-    th, td {
-      border-bottom: 1px solid var(--border);
-      padding: 9px 8px;
-      text-align: left;
+    .link-yt {
+      background: linear-gradient(90deg, #ef4444, #f97316);
+      color: #ffffff;
     }
 
-    th {
-      color: var(--text-sub);
+    .link-tt {
+      background: linear-gradient(90deg, #22d3ee, #f472b6);
+      color: #070b17;
     }
 
-    .bottom-nav {
+    nav.bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 40;
-      background: rgba(6, 9, 19, 0.95);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
+      background: rgba(9, 13, 28, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(167, 139, 250, 0.4);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 8px 10px;
+      padding: 8px 6px;
       gap: 6px;
     }
 
-    .nav-btn {
-      border-radius: 11px;
-      padding: 7px 6px;
-      font-size: 0.82rem;
-      font-weight: 700;
+    .nav-tab {
       background: transparent;
       border: 1px solid transparent;
-      display: grid;
-      place-items: center;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 8px 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       gap: 2px;
     }
 
-    .nav-btn.active {
-      background: rgba(74, 163, 255, 0.16);
-      border-color: rgba(74, 163, 255, 0.45);
-      color: var(--accent-2);
+    .nav-tab.active {
+      color: var(--text);
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.22), rgba(244, 114, 182, 0.18));
+      border-color: var(--cyan);
     }
 
-    .coming-sub {
-      font-size: 0.64rem;
-      color: var(--warn);
+    .pill-soon {
+      font-size: 0.68rem;
+      color: var(--gold);
+      font-weight: 800;
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 15, 0.85);
-      z-index: 60;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-
-    .modal-backdrop.open {
+    .meta-footer {
+      font-size: 0.8rem;
+      color: var(--muted);
       display: flex;
-    }
-
-    .modal-content {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      max-width: 640px;
-      width: 100%;
-      display: grid;
-      gap: 12px;
-    }
-
-    .modal-content img {
-      width: 100%;
-      max-height: 70vh;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-
-    .hidden {
-      display: none !important;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
     }
   </style>
 </head>
 <body>
-  <!-- 햄버거 슬라이드 드로어 -->
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="drawer" id="menuDrawer" aria-label="메뉴">
-    <div class="drawer-head">
-      <strong id="drawerMenuHeaderTitle">HKWB · HK-NEXUS 메뉴</strong>
-      <button type="button" id="closeDrawerBtn">닫기</button>
-    </div>
-
-    <button type="button" class="drawer-item" data-menu="wp50">
-      <span id="lblDrawerWp50">백서 50선</span>
-      <span class="pill">50</span>
-    </button>
-    <button type="button" class="drawer-item" data-menu="faq20">
-      <span id="lblDrawerFaq20">FAQ 20선</span>
-      <span class="pill">20</span>
-    </button>
-    <button type="button" class="drawer-item" data-menu="terms">
-      <span id="lblDrawerTerms">이용약관</span>
-      <span class="pill" id="badgeTerms">약관</span>
-    </button>
-    <button type="button" class="drawer-item" data-menu="privacy">
-      <span id="lblDrawerPrivacy">개인정보 처리방침</span>
-      <span class="pill" id="badgePrivacy">보호</span>
-    </button>
-    <button type="button" class="drawer-item" data-menu="aml">
-      <span id="lblDrawerAml">AML 정책</span>
-      <span class="pill" id="badgeAml">준수</span>
-    </button>
-
-    <div class="drawer-detail" id="drawerDetail">
-      메뉴 항목을 선택하면 세부 내용이 표시됩니다.
-    </div>
-  </aside>
-
   <header>
     <div class="brand">
-      <button type="button" class="hamburger-btn" id="openDrawerBtn" aria-label="메뉴 열기">☰</button>
-      <span class="brand-badge">HKWB · NEXUS</span>
-      <div>
-        <div class="brand-title">HK-NEXUS 안경폰 통합 플랫폼</div>
-        <div class="brand-sub" id="headerSubText">추천인: ljw2358 · 문의: support@hkwb.world</div>
-      </div>
+      <div class="brand-title">HKWB · HK-NEXUS</div>
+      <div class="brand-sub">추천인 ljw2358 · 문의 support@hkwb.world</div>
     </div>
-
-    <div class="header-actions">
-      <select id="langSelect" aria-label="60개국어 선택">
-        <option value="ko">한국어 (KO)</option>
+    <div class="header-controls">
+      <div id="userGreeting" class="badge-greet">방문자님 어서오세요</div>
+      <select id="langSelect" aria-label="언어 선택">
+        <option value="ko" selected>한국어 (KO)</option>
         <option value="en">English (EN)</option>
-        <option value="ja">日本語 (JA)</option>
         <option value="zh">中文 (ZH)</option>
+        <option value="ja">日本語 (JA)</option>
         <option value="es">Español (ES)</option>
         <option value="fr">Français (FR)</option>
-        <option value="de">Deutsch (DE)</option>
-        <option value="ru">Русский (RU)</option>
         <option value="ar">العربية (AR)</option>
-        <option value="hi">हिन्दी (HI)</option>
-        <option value="pt">Português (PT)</option>
-        <option value="it">Italiano (IT)</option>
-        <option value="nl">Nederlands (NL)</option>
-        <option value="tr">Türkçe (TR)</option>
-        <option value="id">Bahasa Indonesia (ID)</option>
-        <option value="vi">Tiếng Việt (VI)</option>
-        <option value="th">ไทย (TH)</option>
-        <option value="sv">Svenska (SV)</option>
-        <option value="pl">Polski (PL)</option>
-        <option value="uk">Українська (UK)</option>
-        <option value="ro">Română (RO)</option>
-        <option value="el">Ελληνικά (EL)</option>
-        <option value="cs">Čeština (CS)</option>
-        <option value="hu">Magyar (HU)</option>
-        <option value="da">Dansk (DA)</option>
-        <option value="fi">Suomi (FI)</option>
-        <option value="no">Norsk (NO)</option>
-        <option value="he">עברית (HE)</option>
-        <option value="fa">فارسی (FA)</option>
-        <option value="ms">Bahasa Melayu (MS)</option>
-        <option value="bn">বাংলা (BN)</option>
-        <option value="pa">ਪੰਜਾਬੀ (PA)</option>
-        <option value="gu">ગુજરાતી (GU)</option>
-        <option value="kn">ಕನ್ನಡ (KN)</option>
-        <option value="mr">मराठी (MR)</option>
-        <option value="ta">தமிழ் (TA)</option>
-        <option value="te">తెలుగు (TE)</option>
-        <option value="ml">മലയാളം (ML)</option>
-        <option value="sw">Kiswahili (SW)</option>
-        <option value="tl">Tagalog (TL)</option>
-        <option value="bg">Български (BG)</option>
-        <option value="hr">Hrvatski (HR)</option>
-        <option value="sr">Српски (SR)</option>
-        <option value="sk">Slovenčina (SK)</option>
-        <option value="lt">Lietuvių (LT)</option>
-        <option value="lv">Latviešu (LV)</option>
-        <option value="et">Eesti (ET)</option>
-        <option value="is">Íslenska (IS)</option>
-        <option value="ga">Gaeilge (GA)</option>
-        <option value="mt">Malti (MT)</option>
-        <option value="sq">Shqip (SQ)</option>
-        <option value="mk">Македонски (MK)</option>
-        <option value="hy">Հայերեն (HY)</option>
-        <option value="ka">ქართული (KA)</option>
-        <option value="az">Azərbaycan (AZ)</option>
-        <option value="kk">Қазақша (KK)</option>
-        <option value="uz">O'zbekcha (UZ)</option>
-        <option value="ur">اردو (UR)</option>
-        <option value="ne">नेपाली (NE)</option>
-        <option value="si">සිංහල (SI)</option>
-        <option value="my">မြန်မာဘာသာ (MY)</option>
-        <option value="km">ភាសាខ្មែរ (KM)</option>
-        <option value="lo">ລາວ (LO)</option>
-        <option value="am">አማርኛ (AM)</option>
       </select>
-      <button type="button" id="resetBtn">초기화</button>
     </div>
   </header>
 
   <main>
-    <!-- 환영 인사 배너 -->
-    <div class="banner">
-      <div>
-        <strong id="greetingText">환영합니다! 신분증 등록 후 성함으로 맞춤 인사드립니다.</strong>
-        <div class="muted" id="bannerSubText">초기 진입 장벽 없이 바로 탐색 가능하며, 본인 확인 및 데이터 보안을 위해 얼굴 인식과 신분증 등록 절차를 지원합니다.</div>
-      </div>
-      <span class="pill" id="failBadge">실패 0 / 10</span>
-    </div>
-
-    <!-- 6단계 얼굴 인식 바 -->
-    <div class="compact-face-bar">
-      <div class="compact-face-info">
-        <span class="pill" id="faceBadge">6단계 대기</span>
-        <span id="faceInlineText">정면·오른쪽·왼쪽·위·아래·미소(각 3초) 원클릭 자동 진행</span>
-      </div>
-      <div class="row">
-        <button type="button" class="primary" id="startFaceBtn">6단계 얼굴 인식 시작</button>
-        <button type="button" id="failTestBtn">실패 +1</button>
-      </div>
-    </div>
-
-    <!-- TAB 1: 홈 -->
-    <section id="tab-home" class="tab-panel" style="display:grid; gap:14px;">
-      <!-- 본문 한 줄 유튜브 / 틱톡 소셜 바로가기 -->
-      <div class="card" style="padding:12px 15px;">
-        <div class="social-row">
-          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn yt-btn" id="btnYoutube">
-            ▶ YouTube 채널
-          </a>
-          <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="social-btn tt-btn" id="btnTiktok">
-            🎵 TikTok 공식
-          </a>
-        </div>
+    <!-- 1. 홈 탭 -->
+    <section id="view-home" class="view active">
+      <div class="hero-poem">
+        <span class="kicker">HK-NEXUS · SMART GLASSES &amp; DIGITAL BANK</span>
+        <h1 id="sloganTitle">빛을 품은 렌즈 위에서 건강과 가치와 세상의 언어가 하나로 흐르다</h1>
+        <p id="sloganBody">
+          눈썹 끝에 머무는 지혜가 심장의 박동을 읽고, 태양의 온기를 모아 밤을 밝히며,
+          3인칭의 시선과 실시간 통역으로 오늘의 걸음을 내일의 자유로 이어줍니다.
+        </p>
       </div>
 
-      <!-- 핵심 하드웨어 스펙 & 파이코인 10% 할인 -->
-      <div class="grid-3">
-        <div class="card">
-          <h2 id="titleCardWeight">30g 초경량 프레임 <span class="pill">&le; 30g</span></h2>
-          <div class="spec-val" id="valCardWeight">30g 이하</div>
-          <div class="muted" id="descCardWeight">외부 배터리 팩 없이 다초점·시광 변색 렌즈가 통합된 초경량 설계</div>
+      <!-- 상단 6대 핵심 기능 (AR 내비게이션 제외, 3인칭 시점 기능 반영) -->
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">핵심 6대 기능</h2>
+          <span class="section-note">상단 6개 핵심 모듈</span>
         </div>
-        <div class="card">
-          <h2 id="titleCardSolar">태양광 &amp; 36시간 <span class="pill" id="badgeSolar">상시 충전</span></h2>
-          <div class="spec-val" id="solarVal">36h · +14.2mW</div>
-          <div class="muted" id="descCardSolar">초박막 태양광 셀 상시 미세 충전으로 36시간 연속 구동 지원</div>
-          <button type="button" id="solarBtn">태양광 충전 시뮬레이션</button>
-        </div>
-        <div class="card">
-          <h2 id="titleCardPi">1TB 메모리 &amp; 파이코인 <span class="pill" id="badgePi">10% 할인</span></h2>
-          <div class="spec-val" id="piVal">1 TB · 10% 할인</div>
-          <div class="muted" id="descCardPi">1테라바이트 저장소 · 구독 및 요금 파이코인 결제 시 10% 디스카운트</div>
-          <button type="button" class="primary" id="piDiscountBtn">파이코인 10% 할인 계산</button>
+        <div class="grid-6">
+          <div class="feat-card">
+            <span class="feat-num">01</span>
+            <div class="feat-name">채혈 건강검진</div>
+            <div class="feat-desc">바이오 마커 기반 혈액 건강검진 연계 및 생체 지표 모니터링</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-num">02</span>
+            <div class="feat-name">PI 결제 10% 할인</div>
+            <div class="feat-desc">PI 토큰 결제 시 적용되는 10% 즉시 할인 혜택</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-num">03</span>
+            <div class="feat-name">태양광 충전</div>
+            <div class="feat-desc">외부 보조배터리 없이 일광 에너지를 수확하는 자가 충전 구조</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-num">04</span>
+            <div class="feat-name">1TB 스토리지</div>
+            <div class="feat-desc">고해상도 영상·건강 기록·개인 데이터를 저장하는 1TB 메모리</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-num">05</span>
+            <div class="feat-name">실시간 번역</div>
+            <div class="feat-desc">대화 및 시야 속 텍스트를 즉시 번역하는 다국어 통역 기능</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-num">06</span>
+            <div class="feat-name">3인칭 시점 기능</div>
+            <div class="feat-desc">시야 밖 공간과 입체 구도로 촬영·관찰하는 3인칭 뷰 기능</div>
+          </div>
         </div>
       </div>
 
-      <!-- 안경폰 핵심 기능 제어 콘솔 -->
-      <div class="card">
-        <h2 id="titleConsole">안경폰 핵심 기능 제어 콘솔 <span class="pill" id="badgeConsole">내비·번역·프롬프트·채혈</span></h2>
-        <div class="muted" id="descConsole">30g 프레임, 태양광 충전, 1TB 메모리 기반의 내비게이션·실시간 번역·AI 프롬프트·채혈 건강검진 기능을 실행합니다.</div>
-        <div class="grid-2">
-          <label id="lblNavInput">
-            AR 내비게이션 목적지
-            <input type="text" id="navInput" value="대구 안경산업단지" />
-          </label>
-          <label id="lblPromptInput">
-            실시간 번역 및 AI 프롬프트 입력
-            <input type="text" id="promptInput" placeholder="번역할 문장이나 AI 명령어를 입력하세요" />
-          </label>
+      <!-- 10대 분산 연동망 -->
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">10대 분산 연동망</h2>
+          <span class="section-note">항목을 누르면 다음 단계(6자세 얼굴인식 및 신분증 등록)로 연결됩니다</span>
         </div>
-        <div class="row">
-          <button type="button" class="primary" id="navBtn">AR 내비게이션 실행</button>
-          <button type="button" class="primary" id="trBtn">다국어 실시간 번역</button>
-          <button type="button" id="promptBtn">AI 프롬프트 전송</button>
-          <button type="button" id="bloodBtn">채혈 건강검진 스캔</button>
+        <div id="nodeGrid" class="grid-10"></div>
+        <div id="nodeStatus" class="section-note" style="margin-top: 12px;">
+          선택된 연동망: 없음 · 유동성 풀 7 : 예치 3 비율 기준
         </div>
-        <div class="status-box" id="toolOutput">기능 실행 결과가 여기에 표시됩니다.</div>
       </div>
 
-      <!-- 신분증 등록 & 집 배경 포함 3인칭 시점 갤러리 -->
-      <div class="grid-2">
-        <div class="card">
-          <h2 id="titleIdSection">신분증 등록 (운전면허증 / 주민등록증) <span class="pill" id="badgeIdSection">맞춤 인사</span></h2>
-          <label id="lblIdTypeSelect">
-            신분증 종류 (운전면허증 우선, 미보유 시 주민등록증)
-            <select id="idTypeSelect">
-              <option value="운전면허증" id="optIdDriver">운전면허증</option>
-              <option value="주민등록증" id="optIdCard">주민등록증</option>
+      <!-- 6자세 얼굴인식(각 3초) & 신분증 이름 기억 -->
+      <div id="authSection" class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">생체 인증(6자세 각 3초) &amp; 신분증 성함 등록</h2>
+          <span class="section-note">정면·우측·좌측·위·아래·미소 각 3초 후 신분증 성함으로 인사합니다</span>
+        </div>
+        <div class="auth-grid">
+          <div>
+            <button id="startFaceBtn" class="btn">6자세 얼굴인식 시작 (각 3초)</button>
+            <button id="resetFaceBtn" class="btn secondary">초기화</button>
+            <div class="pose-box">
+              <div id="poseTitle" class="pose-status">대기 중 · 10대 분산 연동망을 터치하거나 시작을 누르세요</div>
+              <div id="poseTimer" class="section-note">진행: 0 / 6 자세 (0.0s / 3.0s)</div>
+              <div class="progress-track">
+                <div id="poseBar" class="progress-bar"></div>
+              </div>
+              <div id="poseLog" class="section-note">
+                순서: 1. 정면(3초) → 2. 오른쪽(3초) → 3. 왼쪽(3초) → 4. 머리 위로(3초) → 5. 아래로(3초) → 6. 웃음(3초)
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="form-row">
+              <label for="idNameInput">신분증(운전면허증 또는 주민등록증) 성함</label>
+              <input id="idNameInput" type="text" placeholder="예: 이재완" />
+            </div>
+            <div class="form-row">
+              <label for="idFileInput">신분증 이미지 등록 (선택)</label>
+              <input id="idFileInput" type="file" accept="image/*" />
+            </div>
+            <button id="saveIdBtn" class="btn">신분증 등록 및 환영 인사 적용</button>
+            <div id="idSaveMsg" class="section-note" style="margin-top: 8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 가변 예치 이율 계산기 (기본 이율 기준) -->
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">가변 예치 이율 계산기 (기본 기준)</h2>
+          <span class="section-note">ASI 삐니가 시간마다 이율을 수정 고시합니다 · 중도해지 이율 2%</span>
+        </div>
+        <div class="calc-grid">
+          <div class="form-row">
+            <label for="depositAmount">예치 원금 (PI / KRW)</label>
+            <input id="depositAmount" type="number" value="10000" min="100" step="100" />
+          </div>
+          <div class="form-row">
+            <label for="depositTerm">예치 기간 및 기본 가변 이율 구간</label>
+            <select id="depositTerm">
+              <option value="0.5|4|7">6개월 (연 4% ~ 7%)</option>
+              <option value="1|6|10" selected>1년 (연 6% ~ 10%)</option>
+              <option value="2|8|14">2년 (연 8% ~ 14%)</option>
+              <option value="3|10|18">3년 (연 10% ~ 18%)</option>
+              <option value="5|15|23">5년 (연 15% ~ 23%)</option>
             </select>
-          </label>
-          <label id="lblNameInput">
-            성함 입력
-            <input type="text" id="nameInput" placeholder="성함을 입력하세요" />
-          </label>
-          <label id="lblIdFileInput">
-            신분증 이미지 첨부 (선택)
-            <input type="file" id="idFileInput" accept="image/*" />
-          </label>
-          <button type="button" class="primary" id="saveIdBtn">신분증 등록 및 이름 적용</button>
-          <div class="status-box" id="idStatus">등록된 신분증 정보가 없습니다.</div>
+          </div>
+          <div class="form-row">
+            <button id="calcBtn" class="btn">예상 이자 계산</button>
+          </div>
         </div>
+        <div class="result-box">
+          <div>
+            <div class="metric-label">현재 고시 가변 이율</div>
+            <div id="currentRateVal" class="metric-val">8.0%</div>
+          </div>
+          <div>
+            <div class="metric-label">만기 예상 이자 (구간 기준)</div>
+            <div id="expectedInterestVal" class="metric-val">800</div>
+          </div>
+          <div>
+            <div class="metric-label">중도해지 시 예상 이자 (2%)</div>
+            <div id="earlyExitVal" class="metric-val">200</div>
+          </div>
+        </div>
+      </div>
 
-        <div class="card">
-          <h2 id="titleGallerySection">3인칭 시점 갤러리 (집 배경 포함) <span class="pill" id="badgeGallerySection">전체 화면</span></h2>
-          <div class="muted" id="descGallerySection">집 안(거실, 방 안) 배경과 주변 환경이 생생하게 기록된 3인칭 시점 캡처입니다. 터치 시 전체 화면으로 확대됩니다.</div>
-          <div class="grid-3" id="galleryGrid"></div>
-          <button type="button" id="addPhotoBtn">집 배경 3인칭 스냅샷 추가</button>
+      <!-- ASI 고객센터 삐니 -->
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">ASI 고객센터 삐니</h2>
+          <span class="section-note">기본 가변 이율 고시, 6대 핵심 기능, 10대 분산 연동망 안내</span>
+        </div>
+        <div id="chatLog" class="chat-log">
+          <div class="msg bot">
+            안녕하세요, 혜공 형님. ASI 고객센터 삐니입니다. 기본 예치 이율(6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%, 중도해지 2%), PI 결제 10% 할인, 채혈 건강검진, 3인칭 시점 기능이나 실시간 번역 등 궁금한 점을 물어보세요.
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input id="chatInput" type="text" placeholder="삐니에게 질문하기..." />
+          <button id="chatSendBtn" class="btn">전송</button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: 이율 -->
-    <section id="tab-rates" class="tab-panel hidden" style="display:grid; gap:14px;">
-      <div class="card">
-        <h2 id="titleRatesSection">가변 예치 이율표 <span class="pill" id="badgeRatesSection">변동 고시</span></h2>
-        <div class="muted" id="descRatesSection">기간별 가변 예치 이율 및 중도 해지 이율(2%) 기준입니다.</div>
-        <table>
-          <thead>
-            <tr>
-              <th id="thPeriod">예치 기간</th>
-              <th id="thRate">가변 이율</th>
-              <th id="thCancel">중도 해지 이율</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td id="tdP1">6개월</td><td>4% ~ 7%</td><td>2%</td></tr>
-            <tr><td id="tdP2">1년</td><td>6% ~ 10%</td><td>2%</td></tr>
-            <tr><td id="tdP3">2년</td><td>8% ~ 14%</td><td>2%</td></tr>
-            <tr><td id="tdP4">3년</td><td>10% ~ 18%</td><td>2%</td></tr>
-            <tr><td id="tdP5">5년</td><td>15% ~ 23%</td><td>2%</td></tr>
-          </tbody>
-        </table>
+    <!-- 2. PI 결제 탭 -->
+    <section id="view-pi-pay" class="view">
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">PI 결제 · 10% 할인 적용</h2>
+          <span class="section-note">PI 결제 수단 선택 시 결제 금액의 10% 할인</span>
+        </div>
+        <div class="calc-grid">
+          <div class="form-row">
+            <label for="payPrice">결제 금액 (PI)</label>
+            <input id="payPrice" type="number" value="1000" min="1" />
+          </div>
+          <div class="form-row">
+            <button id="payCalcBtn" class="btn">10% 할인 금액 확인</button>
+          </div>
+        </div>
+        <div id="payResult" class="section-note" style="margin-top: 12px;">
+          원래 금액: 1,000 PI → 할인 금액: 100 PI → 최종 결제 금액: 900 PI
+        </div>
       </div>
     </section>
 
-    <!-- TAB 3: 은행 (COMING SOON) -->
-    <section id="tab-bank" class="tab-panel hidden" style="display:grid; gap:14px;">
-      <div class="card">
-        <h2 id="titleBankSection">HKWB 인터넷 은행 · HK-BANK <span class="pill">COMING SOON</span></h2>
-        <div class="spec-val">COMING SOON</div>
-        <div class="muted" id="descBankSection">HKWB 생태계와 연계된 인터넷 은행 서비스가 준비 중입니다.</div>
+    <!-- 3. 건강 탭 -->
+    <section id="view-health" class="view">
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">채혈 건강검진 &amp; 생체 리포트</h2>
+          <span class="section-note">혈액 검사 항목 및 HK-NEXUS 피로도·생체 데이터 연동</span>
+        </div>
+        <div class="grid-6">
+          <div class="feat-card">
+            <span class="feat-num">검진 01</span>
+            <div class="feat-name">전혈구 및 면역 지표</div>
+            <div class="feat-desc">백혈구·적혈구·혈소판 수치 추이 기록</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-num">검진 02</span>
+            <div class="feat-name">혈당 및 대사 균형</div>
+            <div class="feat-desc">공복 혈당·당화혈색소·지질 대사 체크</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-num">검진 03</span>
+            <div class="feat-name">간·신장 기능 검사</div>
+            <div class="feat-desc">해독 및 여과 지표 정기 추적 관리</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-num">검진 04</span>
+            <div class="feat-name">염증 및 피로 마커</div>
+            <div class="feat-desc">일상 피로도와 회복 패턴 분석</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-num">검진 05</span>
+            <div class="feat-name">비타민·미네랄 밸런스</div>
+            <div class="feat-desc">영양 불균형 보완 가이드 제공</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-num">검진 06</span>
+            <div class="feat-name">1TB 검진 아카이브</div>
+            <div class="feat-desc">과거 채혈 리포트와 추세 비교 보관</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- TAB 4: 안경폰 (COMING SOON) -->
-    <section id="tab-glasses" class="tab-panel hidden" style="display:grid; gap:14px;">
-      <div class="card">
-        <h2 id="titleGlassesSection">HK-NEXUS 안경폰 전용 포털 <span class="pill">COMING SOON</span></h2>
-        <div class="spec-val">COMING SOON</div>
-        <div class="muted" id="descGlassesSection">30g 초경량, 36시간 구동, 태양광 상시 충전, 1TB 메모리, 다초점·변색 렌즈, 집 배경 3인칭 촬영, 채혈 건강검진 사양을 통합 제공할 예정입니다.</div>
+    <!-- 4. 전체 탭 -->
+    <section id="view-all" class="view">
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">전체 메뉴 및 서비스 현황</h2>
+          <span class="section-note">홈 · PI 결제 · 건강 · 전체 통합 요약</span>
+        </div>
+        <div class="grid-6">
+          <div class="feat-card">
+            <span class="feat-num">은행 트랙</span>
+            <div class="feat-name">HK-BANK <span class="pill-soon">COMING SOON</span></div>
+            <div class="feat-desc">ljw2358.github.io/HK-BANK 연동 준비</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-num">안경폰 트랙</span>
+            <div class="feat-name">HK-NEXUS <span class="pill-soon">COMING SOON</span></div>
+            <div class="feat-desc">30g 이하·태양광 충전·1TB·3인칭 시점·실시간 번역</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-num">분산 네트워크</span>
+            <div class="feat-name">10대 분산 연동망</div>
+            <div class="feat-desc">지갑연결·송금·결재·예치·보상·기본소득·스왑·DEX스왑·LP스테이킹·PI수량</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-num">수익 배분 구조</span>
+            <div class="feat-name">UBI · 경영비 · HK 사회재단</div>
+            <div class="feat-desc">30% UBI · 30% 회사 경영비 · 30% HK 사회재단</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-num">인증 절차</span>
+            <div class="feat-name">6자세 얼굴인식 + 신분증</div>
+            <div class="feat-desc">정면·우·좌·상·하·미소 각 3초 후 성함 인사</div>
+          </div>
+          <div class="feat-card">
+            <span class="feat-num">고객 지원</span>
+            <div class="feat-name">ASI 고객센터 삐니</div>
+            <div class="feat-desc">support@hkwb.world · 추천인 ljw2358</div>
+          </div>
+        </div>
       </div>
     </section>
+
+    <!-- 최하단 유튜브 및 틱톡 직통 링크 -->
+    <div class="social-bottom-box">
+      <div>
+        <div class="section-title" style="font-size: 0.98rem;">공식 채널 바로가기</div>
+        <div class="section-note">유튜브 및 틱톡 직통 이동</div>
+      </div>
+      <div class="social-links">
+        <a class="social-link link-yt" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">
+          유튜브 바로가기
+        </a>
+        <a class="social-link link-tt" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">
+          틱톡 바로가기
+        </a>
+      </div>
+    </div>
+
+    <footer class="meta-footer">
+      <span>HKWB · 추천인 ljw2358</span>
+      <span>문의: support@hkwb.world</span>
+      <span>하단 탭: 홈 · PI 결제 · 건강 · 전체</span>
+    </footer>
   </main>
 
-  <!-- 하단 4탭 고정 내비게이션 -->
-  <nav class="bottom-nav" aria-label="하단 내비게이션">
-    <button type="button" class="nav-btn active" data-tab="tab-home">
-      <span id="navHome">홈</span>
+  <!-- 하단 네비게이션: 홈, PI 결제, 건강, 전체 -->
+  <nav class="bottom-nav" aria-label="하단 네비게이션">
+    <button class="nav-tab active" data-target="view-home">
+      <span>홈</span>
     </button>
-    <button type="button" class="nav-btn" data-tab="tab-rates">
-      <span id="navRates">이율</span>
+    <button class="nav-tab" data-target="view-pi-pay">
+      <span>PI 결제</span>
+      <span class="pill-soon">10% 할인</span>
     </button>
-    <button type="button" class="nav-btn" data-tab="tab-bank">
-      <span id="navBank">은행</span>
-      <span class="coming-sub">COMING SOON</span>
+    <button class="nav-tab" data-target="view-health">
+      <span>건강</span>
+      <span class="pill-soon">채혈검진</span>
     </button>
-    <button type="button" class="nav-btn" data-tab="tab-glasses">
-      <span id="navGlasses">안경폰</span>
-      <span class="coming-sub">COMING SOON</span>
+    <button class="nav-tab" data-target="view-all">
+      <span>전체</span>
+      <span class="pill-soon">은행/안경폰</span>
     </button>
   </nav>
 
-  <!-- 전체 화면 이미지 모달 -->
-  <div class="modal-backdrop" id="imgModal" role="dialog" aria-modal="true">
-    <div class="modal-content">
-      <div class="row" style="justify-content:space-between;">
-        <strong id="modalTitle">전체 화면 보기</strong>
-        <button type="button" id="closeModalBtn">닫기</button>
-      </div>
-      <img id="modalImg" src="" alt="전체 화면 이미지" />
-    </div>
-  </div>
-
   <script>
-    // 60개국 완전 번역 사전
-    const i18n = {
-      ko: {
-        resetBtn: "초기화",
-        subText: "추천인: ljw2358 · 문의: support@hkwb.world",
-        welcomeBanner: "환영합니다! 신분증 등록 후 성함으로 맞춤 인사드립니다.",
-        welcomeBannerSub: "초기 진입 장벽 없이 바로 탐색 가능하며, 본인 확인 및 데이터 보안을 위해 얼굴 인식과 신분증 등록 절차를 지원합니다.",
-        failBadge: "실패 {0} / 10",
-        faceBadgeReady: "6단계 대기",
-        faceInlineTextReady: "정면·오른쪽·왼쪽·위·아래·미소(각 3초) 원클릭 자동 진행",
-        startFaceBtn: "6단계 얼굴 인식 시작",
-        failTestBtn: "실패 +1",
-        btnYoutube: "▶ YouTube 채널",
-        btnTiktok: "🎵 TikTok 공식",
-        titleWeight: "30g 초경량 프레임",
-        valWeight: "30g 이하",
-        descWeight: "외부 배터리 팩 없이 다초점·시광 변색 렌즈가 통합된 초경량 설계",
-        titleSolar: "태양광 & 36시간",
-        badgeSolar: "상시 충전",
-        descSolar: "초박막 태양광 셀 상시 미세 충전으로 36시간 연속 구동 지원",
-        btnSolarSim: "태양광 충전 시뮬레이션",
-        titlePi: "1TB 메모리 & 파이코인",
-        badgePi: "10% 할인",
-        descPi: "1테라바이트 저장소 · 구독 및 요금 파이코인 결제 시 10% 디스카운트",
-        btnPiDiscount: "파이코인 10% 할인 계산",
-        titleConsole: "안경폰 핵심 기능 제어 콘솔",
-        badgeConsole: "내비·번역·프롬프트·채혈",
-        descConsole: "30g 프레임, 태양광 충전, 1TB 메모리 기반의 내비게이션·실시간 번역·AI 프롬프트·채혈 건강검진 기능을 실행합니다.",
-        lblNavInput: "AR 내비게이션 목적지",
-        lblPromptInput: "실시간 번역 및 AI 프롬프트 입력",
-        promptPlaceholder: "번역할 문장이나 AI 명령어를 입력하세요",
-        navBtn: "AR 내비게이션 실행",
-        trBtn: "다국어 실시간 번역",
-        promptBtn: "AI 프롬프트 전송",
-        bloodBtn: "채혈 건강검진 스캔",
-        toolOutputDefault: "기능 실행 결과가 여기에 표시됩니다.",
-        titleId: "신분증 등록 (운전면허증 / 주민등록증)",
-        badgeId: "맞춤 인사",
-        lblIdType: "신분증 종류 (운전면허증 우선, 미보유 시 주민등록증)",
-        optDriver: "운전면허증",
-        optCard: "주민등록증",
-        lblName: "성함 입력",
-        namePlaceholder: "성함을 입력하세요",
-        lblFile: "신분증 이미지 첨부 (선택)",
-        saveIdBtn: "신분증 등록 및 이름 적용",
-        idStatusNone: "등록된 신분증 정보가 없습니다.",
-        titleGallery: "3인칭 시점 갤러리 (집 배경 포함)",
-        badgeGallery: "전체 화면",
-        descGallery: "집 안(거실, 방 안) 배경과 주변 환경이 생생하게 기록된 3인칭 시점 캡처입니다. 터치 시 전체 화면으로 확대됩니다.",
-        addPhotoBtn: "집 배경 3인칭 스냅샷 추가",
-        titleRates: "가변 예치 이율표",
-        badgeRates: "변동 고시",
-        descRates: "기간별 가변 예치 이율 및 중도 해지 이율(2%) 기준입니다.",
-        thPeriod: "예치 기간", thRate: "가변 이율", thCancel: "중도 해지 이율",
-        p6m: "6개월", p1y: "1년", p2y: "2년", p3y: "3년", p5y: "5년",
-        titleBank: "HKWB 인터넷 은행 · HK-BANK",
-        descBank: "HKWB 생태계와 연계된 인터넷 은행 서비스가 준비 중입니다.",
-        titleGlasses: "HK-NEXUS 안경폰 전용 포털",
-        descGlasses: "30g 초경량, 36시간 구동, 태양광 상시 충전, 1TB 메모리, 다초점·변색 렌즈, 집 배경 3인칭 촬영, 채혈 건강검진 사양을 통합 제공할 예정입니다.",
-        navHome: "홈", navRates: "이율", navBank: "은행", navGlasses: "안경폰",
-        drawerMenuHeader: "HKWB · HK-NEXUS 메뉴",
-        drawerWp50: "백서 50선", drawerFaq20: "FAQ 20선", drawerTerms: "이용약관", drawerPrivacy: "개인정보 처리방침", drawerAml: "AML 정책",
-        badgeTerms: "약관", badgePrivacy: "보호", badgeAml: "준수",
-        drawerDefaultText: "메뉴 항목을 선택하면 백서 50선, FAQ 20선, 이용약관, 개인정보 처리방침, AML 정책 내용이 표시됩니다.",
-        closeBtn: "닫기", modalTitle: "전체 화면 보기",
-        greetingWithName: "{0}님 어서오세요! HKWB · HK-NEXUS에 오신 것을 환영합니다."
-      },
-      en: {
-        resetBtn: "Reset",
-        subText: "Referral: ljw2358 · Support: support@hkwb.world",
-        welcomeBanner: "Welcome! Register your ID for a personalized greeting.",
-        welcomeBannerSub: "Explore freely without barriers. Face verification & ID registration ensure your security.",
-        failBadge: "Fails {0} / 10",
-        faceBadgeReady: "6-Step Standby",
-        faceInlineTextReady: "Front, Right, Left, Up, Down, Smile (3s each) 1-Click Auto Scan",
-        startFaceBtn: "Start 6-Step Face ID",
-        failTestBtn: "Fail +1",
-        btnYoutube: "▶ YouTube Channel",
-        btnTiktok: "🎵 TikTok Official",
-        titleWeight: "30g Ultra-Light Frame",
-        valWeight: "≤ 30g",
-        descWeight: "Integrated multi-focal & photochromic lenses without external battery pack",
-        titleSolar: "Solar & 36h Runtime",
-        badgeSolar: "Continuous Solar Charge",
-        descSolar: "Thin-film solar cell micro-charging supports 36 hours of continuous operation",
-        btnSolarSim: "Solar Charging Sim",
-        titlePi: "1TB Storage & Pi Coin",
-        badgePi: "10% Discount",
-        descPi: "1TB internal memory · Get 10% discount when paying subscriptions in Pi Coin",
-        btnPiDiscount: "Calculate 10% Pi Discount",
-        titleConsole: "Smart Glasses Control Console",
-        badgeConsole: "Nav · Trans · Prompt · Blood Test",
-        descConsole: "Control AR Navigation, Real-Time Translation, AI Prompts, and Blood Health Scans.",
-        lblNavInput: "AR Navigation Destination",
-        lblPromptInput: "Translation & AI Prompt Input",
-        promptPlaceholder: "Enter text to translate or AI command",
-        navBtn: "Run AR Navigation",
-        trBtn: "Real-Time Translation",
-        promptBtn: "Send AI Prompt",
-        bloodBtn: "Scan Blood Health",
-        toolOutputDefault: "Execution results will appear here.",
-        titleId: "ID Registration (Driver License / National ID)",
-        badgeId: "Personal Greeting",
-        lblIdType: "ID Document Type (Driver License Preferred)",
-        optDriver: "Driver License",
-        optCard: "National ID Card",
-        lblName: "Full Name",
-        namePlaceholder: "Enter your full name",
-        lblFile: "Attach ID Image (Optional)",
-        saveIdBtn: "Register ID & Apply Name",
-        idStatusNone: "No ID registered.",
-        titleGallery: "3rd-Person Gallery (Home Background)",
-        badgeGallery: "Full Screen",
-        descGallery: "Captures 3rd-person perspectives showing your home (living room, room) environment.",
-        addPhotoBtn: "Add Home-View Snapshot",
-        titleRates: "Variable Deposit Interest Rates",
-        badgeRates: "Updated Rates",
-        descRates: "Variable deposit interest rates & early cancellation penalty (2%).",
-        thPeriod: "Deposit Term", thRate: "Variable Rate", thCancel: "Early Cancellation",
-        p6m: "6 Months", p1y: "1 Year", p2y: "2 Years", p3y: "3 Years", p5y: "5 Years",
-        titleBank: "HKWB Internet Banking · HK-BANK",
-        descBank: "Internet banking services connected to HKWB ecosystem coming soon.",
-        titleGlasses: "HK-NEXUS Smart Glasses Portal",
-        descGlasses: "30g frame, 36h solar charging, 1TB memory, 3rd-person capture, and blood health scans coming soon.",
-        navHome: "Home", navRates: "Rates", navBank: "Bank", navGlasses: "Glasses Phone",
-        drawerMenuHeader: "HKWB · HK-NEXUS Menu",
-        drawerWp50: "50 White Papers", drawerFaq20: "20 FAQs", drawerTerms: "Terms of Service", drawerPrivacy: "Privacy Policy", drawerAml: "AML Policy",
-        badgeTerms: "Terms", badgePrivacy: "Privacy", badgeAml: "Compliance",
-        drawerDefaultText: "Select a menu item to view 50 White Papers, 20 FAQs, Terms, Privacy Policy, and AML rules.",
-        closeBtn: "Close", modalTitle: "Full Screen View",
-        greetingWithName: "Welcome, {0}! Welcome to HKWB · HK-NEXUS."
-      }
-    };
+    const navTabs = document.querySelectorAll(".nav-tab");
+    const views = document.querySelectorAll(".view");
 
-    // 60개국 전체 언어 코드 가이드 (기본 언어 미정의 시 영어/기본 템플릿 대체)
-    const LANG_CODES = [
-      "ko","en","ja","zh","es","fr","de","ru","ar","hi",
-      "pt","it","nl","tr","id","vi","th","sv","pl","uk",
-      "ro","el","cs","hu","da","fi","no","he","fa","ms",
-      "bn","pa","gu","kn","mr","ta","te","ml","sw","tl",
-      "bg","hr","sr","sk","lt","lv","et","is","ga","mt",
-      "sq","mk","hy","ka","az","kk","uz","ur","ne","si"
-    ];
-
-    const MENU_DOCS = {
-      wp50: "[백서 50선 / White Paper 50] 30g 초경량 프레임, 36시간 태양광 상시 충전, 1TB 스토리지, 다초점·시광 변색 렌즈, 집 배경 3인칭 촬영, 채혈 건강검진, 파이코인 10% 할인 및 글로벌 60개국어 확장 로드맵 50개 핵심 항목.",
-      faq20: "[FAQ 20선 / FAQ 20] 원클릭 6단계 얼굴 인식(정면·우·좌·상·하·미소 각 3초), 신분증 성함 맞춤 인사, 파이코인 10% 할인 결제, 유튜브·틱톡 공식 연동 관련 자주 묻는 질문 20선.",
-      terms: "[이용약관 / Terms of Service] HKWB 및 HK-NEXUS 플랫폼 이용 조건, 추천인 코드(ljw2358), 서비스 이용 규정 및 책임을 안내합니다. (문의: support@hkwb.world)",
-      privacy: "[개인정보 처리방침 / Privacy Policy] 성함, 신분증(운전면허증·주민등록증) 정보, 6단계 얼굴 인식 및 건강·기기 이용 기록의 수집 목적, 안전 보관 및 보호 기준을 규정합니다.",
-      aml: "[자금세탁방지 / AML Policy] 본인확인(KYC), 비정상 거래 탐지 및 관련 법령·내부 통제 절차에 따른 자금세탁 및 불법 행위 예방 정책을 준수합니다."
-    };
-
-    const STEPS_6 = [
-      "정면 (3초)", "오른쪽 (3초)", "왼쪽 (3초)",
-      "위 (3초)", "아래 (3초)", "미소 (3초)"
-    ];
-
-    const state = {
-      lang: "ko",
-      name: "",
-      idType: "운전면허증",
-      fails: 0,
-      maxFails: 10,
-      solarMw: 14.2,
-      photos: [
-        { title: "3인칭 시점 #1 · 집 거실 배경 촬영", c1: "#1d4ed8", c2: "#06b6d4" },
-        { title: "3인칭 시점 #2 · 서재 & 태양광 필드", c1: "#0f766e", c2: "#38bdf8" },
-        { title: "3인칭 시점 #3 · 실내 다초점 렌즈 뷰", c1: "#4338ca", c2: "#a855f7" }
-      ]
-    };
-
-    let timer = null;
-
-    function getText(key, ...args) {
-      const dict = i18n[state.lang] || i18n["en"];
-      let str = dict[key] || i18n["ko"][key] || key;
-      args.forEach((val, idx) => {
-        str = str.replace(`{${idx}}`, val);
+    navTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const targetId = tab.getAttribute("data-target");
+        navTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        views.forEach((v) => v.classList.toggle("active", v.id === targetId));
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
-      return str;
-    }
+    });
 
-    function applyLanguageUI() {
-      document.getElementById("resetBtn").textContent = getText("resetBtn");
-      document.getElementById("headerSubText").textContent = getText("subText");
-      document.getElementById("greetingText").textContent = state.name
-        ? getText("greetingWithName", state.name)
-        : getText("welcomeBanner");
-      document.getElementById("bannerSubText").textContent = getText("welcomeBannerSub");
-      document.getElementById("failBadge").textContent = getText("failBadge", state.fails);
-      document.getElementById("faceBadge").textContent = getText("faceBadgeReady");
-      document.getElementById("faceInlineText").textContent = getText("faceInlineTextReady");
-      document.getElementById("startFaceBtn").textContent = getText("startFaceBtn");
-      document.getElementById("failTestBtn").textContent = getText("failTestBtn");
-      document.getElementById("btnYoutube").textContent = getText("btnYoutube");
-      document.getElementById("btnTiktok").textContent = getText("btnTiktok");
+    const distributedNodes = [
+      { name: "지갑연결", desc: "Web3 지갑 연결" },
+      { name: "송금", desc: "글로벌 즉시 송금" },
+      { name: "결재", desc: "온·오프라인 결제" },
+      { name: "예치", desc: "가변 이율 예치" },
+      { name: "보상", desc: "네트워크 참여 보상" },
+      { name: "기본소득", desc: "UBI 분배 모듈" },
+      { name: "스왑", desc: "자산 간 스왑" },
+      { name: "DEX스왑", desc: "분산형 거래소 스왑" },
+      { name: "LP스테이킹", desc: "유동성 풀 스테이킹" },
+      { name: "PI수량", desc: "보유·연동 PI 수량" }
+    ];
 
-      document.getElementById("titleCardWeight").childNodes[0].nodeValue = getText("titleWeight") + " ";
-      document.getElementById("valCardWeight").textContent = getText("valWeight");
-      document.getElementById("descCardWeight").textContent = getText("descWeight");
+    const nodeGrid = document.getElementById("nodeGrid");
+    const nodeStatus = document.getElementById("nodeStatus");
 
-      document.getElementById("titleCardSolar").childNodes[0].nodeValue = getText("titleSolar") + " ";
-      document.getElementById("badgeSolar").textContent = getText("badgeSolar");
-      document.getElementById("descCardSolar").textContent = getText("descCardSolar");
-      document.getElementById("solarBtn").textContent = getText("btnSolarSim");
+    distributedNodes.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "node-btn";
+      btn.innerHTML = `
+        <span class="node-index">연동망 ${String(idx + 1).padStart(2, "0")}</span>
+        <span class="node-label">${item.name}</span>
+        <span class="node-sub">${item.desc}</span>
+      `;
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".node-btn").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        nodeStatus.textContent = `선택된 연동망: ${item.name} (${item.desc}) → 6자세 얼굴인식 및 신분증 등록 단계를 진행하세요.`;
+        document.getElementById("authSection").scrollIntoView({ behavior: "smooth" });
+        startSixPoseScan();
+      });
+      nodeGrid.appendChild(btn);
+    });
 
-      document.getElementById("titleCardPi").childNodes[0].nodeValue = getText("titlePi") + " ";
-      document.getElementById("badgePi").textContent = getText("badgePi");
-      document.getElementById("descCardPi").textContent = getText("descCardPi");
-      document.getElementById("piDiscountBtn").textContent = getText("btnPiDiscount");
+    const poses = [
+      "1단계: 정면 응시 (3초)",
+      "2단계: 오른쪽 보기 (3초)",
+      "3단계: 왼쪽 보기 (3초)",
+      "4단계: 머리 위로 (3초)",
+      "5단계: 아래로 (3초)",
+      "6단계: 웃음 표정 (3초)"
+    ];
 
-      document.getElementById("titleConsole").childNodes[0].nodeValue = getText("titleConsole") + " ";
-      document.getElementById("badgeConsole").textContent = getText("badgeConsole");
-      document.getElementById("descConsole").textContent = getText("descConsole");
+    let scanTimer = null;
+    let currentPoseIdx = 0;
+    let elapsedInPose = 0;
 
-      document.getElementById("lblNavInput").childNodes[0].nodeValue = getText("lblNavInput");
-      document.getElementById("lblPromptInput").childNodes[0].nodeValue = getText("lblPromptInput");
-      document.getElementById("promptInput").placeholder = getText("promptPlaceholder");
+    const poseTitle = document.getElementById("poseTitle");
+    const poseTimer = document.getElementById("poseTimer");
+    const poseBar = document.getElementById("poseBar");
+    const startFaceBtn = document.getElementById("startFaceBtn");
+    const resetFaceBtn = document.getElementById("resetFaceBtn");
 
-      document.getElementById("navBtn").textContent = getText("navBtn");
-      document.getElementById("trBtn").textContent = getText("trBtn");
-      document.getElementById("promptBtn").textContent = getText("promptBtn");
-      document.getElementById("bloodBtn").textContent = getText("bloodBtn");
-      document.getElementById("toolOutput").textContent = getText("toolOutputDefault");
-
-      document.getElementById("titleIdSection").childNodes[0].nodeValue = getText("titleId") + " ";
-      document.getElementById("badgeIdSection").textContent = getText("badgeId");
-      document.getElementById("lblIdTypeSelect").childNodes[0].nodeValue = getText("lblIdType");
-      document.getElementById("optIdDriver").textContent = getText("optDriver");
-      document.getElementById("optIdCard").textContent = getText("optCard");
-      document.getElementById("lblNameInput").childNodes[0].nodeValue = getText("lblName");
-      document.getElementById("nameInput").placeholder = getText("namePlaceholder");
-      document.getElementById("lblIdFileInput").childNodes[0].nodeValue = getText("lblFile");
-      document.getElementById("saveIdBtn").textContent = getText("saveIdBtn");
-
-      document.getElementById("titleGallerySection").childNodes[0].nodeValue = getText("titleGallery") + " ";
-      document.getElementById("badgeGallerySection").textContent = getText("badgeGallery");
-      document.getElementById("descGallerySection").textContent = getText("descGallery");
-      document.getElementById("addPhotoBtn").textContent = getText("addPhotoBtn");
-
-      document.getElementById("titleRatesSection").childNodes[0].nodeValue = getText("titleRates") + " ";
-      document.getElementById("badgeRatesSection").textContent = getText("badgeRates");
-      document.getElementById("descRatesSection").textContent = getText("descRates");
-      document.getElementById("thPeriod").textContent = getText("thPeriod");
-      document.getElementById("thRate").textContent = getText("thRate");
-      document.getElementById("thCancel").textContent = getText("thCancel");
-      document.getElementById("tdP1").textContent = getText("p6m");
-      document.getElementById("tdP2").textContent = getText("p1y");
-      document.getElementById("tdP3").textContent = getText("p2y");
-      document.getElementById("tdP4").textContent = getText("p3y");
-      document.getElementById("tdP5").textContent = getText("p5y");
-
-      document.getElementById("titleBankSection").childNodes[0].nodeValue = getText("titleBank") + " ";
-      document.getElementById("descBankSection").textContent = getText("descBank");
-
-      document.getElementById("titleGlassesSection").childNodes[0].nodeValue = getText("titleGlasses") + " ";
-      document.getElementById("descGlassesSection").textContent = getText("descGlasses");
-
-      document.getElementById("navHome").textContent = getText("navHome");
-      document.getElementById("navRates").textContent = getText("navRates");
-      document.getElementById("navBank").textContent = getText("navBank");
-      document.getElementById("navGlasses").textContent = getText("navGlasses");
-
-      document.getElementById("drawerMenuHeaderTitle").textContent = getText("drawerMenuHeader");
-      document.getElementById("lblDrawerWp50").textContent = getText("drawerWp50");
-      document.getElementById("lblDrawerFaq20").textContent = getText("drawerFaq20");
-      document.getElementById("lblDrawerTerms").textContent = getText("drawerTerms");
-      document.getElementById("lblDrawerPrivacy").textContent = getText("drawerPrivacy");
-      document.getElementById("lblDrawerAml").textContent = getText("drawerAml");
-      document.getElementById("badgeTerms").textContent = getText("badgeTerms");
-      document.getElementById("badgePrivacy").textContent = getText("badgePrivacy");
-      document.getElementById("badgeAml").textContent = getText("badgeAml");
-      document.getElementById("drawerDetail").textContent = getText("drawerDefaultText");
-      document.getElementById("closeDrawerBtn").textContent = getText("closeBtn");
-      document.getElementById("modalTitle").textContent = getText("modalTitle");
-      document.getElementById("closeModalBtn").textContent = getText("closeBtn");
-    }
-
-    function openDrawer() {
-      document.getElementById("menuDrawer").classList.add("open");
-      document.getElementById("drawerBackdrop").classList.add("open");
-    }
-
-    function closeDrawer() {
-      document.getElementById("menuDrawer").classList.remove("open");
-      document.getElementById("drawerBackdrop").classList.remove("open");
-    }
-
-    function makeSvg(label, c1, c2) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>
-        </linearGradient></defs>
-        <rect width="640" height="360" fill="url(#g)"/>
-        <text x="320" y="188" font-size="24" font-family="sans-serif" fill="#fff" text-anchor="middle">${label}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
-
-    function runSixSteps(source = "원클릭 시작") {
-      if (state.fails >= state.maxFails) {
-        document.getElementById("faceInlineText").textContent = "인증 실패 10회 도달로 잠금되었습니다.";
-        return;
+    function stopScan() {
+      if (scanTimer) {
+        clearInterval(scanTimer);
+        scanTimer = null;
       }
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-      let idx = 0;
-      const btn = document.getElementById("startFaceBtn");
-      const badge = document.getElementById("faceBadge");
-      const text = document.getElementById("faceInlineText");
-      btn.disabled = true;
+      startFaceBtn.disabled = false;
+    }
 
-      const tick = () => {
-        if (idx < STEPS_6.length) {
-          badge.textContent = `${idx + 1}/6`;
-          text.textContent = `[${source}] ${STEPS_6[idx]}...`;
-          idx += 1;
-        } else {
-          clearInterval(timer);
-          timer = null;
-          btn.disabled = false;
-          badge.textContent = "6/6 완료";
-          text.textContent = state.name
-            ? `얼굴 인식 완료 · ${state.name}님 어서오세요!`
-            : "얼굴 인식 완료 · 신분증 성함을 등록해 주세요.";
+    function startSixPoseScan() {
+      stopScan();
+      currentPoseIdx = 0;
+      elapsedInPose = 0;
+      startFaceBtn.disabled = true;
+
+      scanTimer = setInterval(() => {
+        elapsedInPose += 0.1;
+        const posePct = Math.min(100, (elapsedInPose / 3.0) * 100);
+        const totalPct = ((currentPoseIdx + elapsedInPose / 3.0) / poses.length) * 100;
+
+        poseTitle.textContent = poses[currentPoseIdx];
+        poseTimer.textContent = `진행: ${currentPoseIdx + 1} / ${poses.length} 자세 (${elapsedInPose.toFixed(1)}s / 3.0s) · 현재 자세 ${posePct.toFixed(0)}%`;
+        poseBar.style.width = `${Math.min(100, totalPct)}%`;
+
+        if (elapsedInPose >= 3.0) {
+          elapsedInPose = 0;
+          currentPoseIdx += 1;
+          if (currentPoseIdx >= poses.length) {
+            stopScan();
+            poseBar.style.width = "100%";
+            poseTitle.textContent = "6자세 얼굴인식 완료 · 신분증 성함을 등록해 주세요";
+            poseTimer.textContent = "진행: 6 / 6 자세 완료 (각 3.0s)";
+          }
         }
-      };
-
-      tick();
-      timer = setInterval(tick, 3000);
+      }, 100);
     }
 
-    function renderGallery() {
-      const grid = document.getElementById("galleryGrid");
-      grid.innerHTML = "";
-      state.photos.forEach((p) => {
-        const img = document.createElement("img");
-        img.className = "photo-thumb";
-        img.src = makeSvg(p.title, p.c1, p.c2);
-        img.alt = p.title;
-        img.addEventListener("click", () => {
-          document.getElementById("modalTitle").textContent = p.title;
-          document.getElementById("modalImg").src = img.src;
-          document.getElementById("imgModal").classList.add("open");
-        });
-        grid.appendChild(img);
-      });
+    startFaceBtn.addEventListener("click", startSixPoseScan);
+    resetFaceBtn.addEventListener("click", () => {
+      stopScan();
+      currentPoseIdx = 0;
+      elapsedInPose = 0;
+      poseBar.style.width = "0%";
+      poseTitle.textContent = "대기 중 · 10대 분산 연동망을 터치하거나 시작을 누르세요";
+      poseTimer.textContent = "진행: 0 / 6 자세 (0.0s / 3.0s)";
+    });
+
+    const idNameInput = document.getElementById("idNameInput");
+    const saveIdBtn = document.getElementById("saveIdBtn");
+    const idSaveMsg = document.getElementById("idSaveMsg");
+    const userGreeting = document.getElementById("userGreeting");
+
+    function applyGreeting(name) {
+      const cleanName = (name || "").trim();
+      if (!cleanName) return;
+      localStorage.setItem("hkwb_member_name", cleanName);
+      userGreeting.textContent = `${cleanName}님 어서오세요`;
+      idSaveMsg.textContent = `등록 완료: ${cleanName}님 성함이 저장되었습니다.`;
     }
 
-    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
-    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-    document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+    const savedName = localStorage.getItem("hkwb_member_name");
+    if (savedName) {
+      idNameInput.value = savedName;
+      userGreeting.textContent = `${savedName}님 어서오세요`;
+    }
 
-    document.querySelectorAll("[data-menu]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-menu");
-        document.getElementById("drawerDetail").textContent = MENU_DOCS[key] || "";
-      });
-    });
-
-    document.getElementById("langSelect").addEventListener("change", (e) => {
-      state.lang = e.target.value;
-      document.documentElement.lang = state.lang;
-      applyLanguageUI();
-    });
-
-    document.getElementById("startFaceBtn").addEventListener("click", () => runSixSteps("원클릭 시작"));
-
-    document.getElementById("failTestBtn").addEventListener("click", () => {
-      if (state.fails < state.maxFails) state.fails += 1;
-      applyLanguageUI();
-      document.getElementById("faceInlineText").textContent = `인증 실패 기록: ${state.fails}/${state.maxFails}회`;
-    });
-
-    document.getElementById("solarBtn").addEventListener("click", () => {
-      state.solarMw = Number((state.solarMw + 2.4).toFixed(1));
-      document.getElementById("solarVal").textContent = `36h · +${state.solarMw}mW`;
-    });
-
-    document.getElementById("piDiscountBtn").addEventListener("click", () => {
-      const base = 100;
-      const discounted = (base * 0.9).toFixed(2);
-      alert(`파이코인 결제 10% 할인 적용: 정가 ${base} π → 결제 ${discounted} π (10 π 할인)`);
-    });
-
-    document.getElementById("saveIdBtn").addEventListener("click", () => {
-      const idType = document.getElementById("idTypeSelect").value;
-      const name = document.getElementById("nameInput").value.trim();
-      const file = document.getElementById("idFileInput").files[0];
-      if (!name) {
-        document.getElementById("idStatus").textContent = "성함을 입력해 주세요.";
+    saveIdBtn.addEventListener("click", () => {
+      if (!idNameInput.value.trim()) {
+        idSaveMsg.textContent = "운전면허증 또는 주민등록증 성함을 입력해 주세요.";
         return;
       }
-      state.idType = idType;
-      state.name = name;
-      applyLanguageUI();
-      document.getElementById("idStatus").textContent =
-        `[${idType}] ${name}님 등록 완료 (${file ? file.name : "이미지 미첨부"}) — "${name}님 어서오세요" 적용됨.`;
+      applyGreeting(idNameInput.value);
     });
 
-    document.getElementById("addPhotoBtn").addEventListener("click", () => {
-      const n = state.photos.length + 1;
-      state.photos.push({ title: `3인칭 시점 #${n} · 집 안 실내 촬영`, c1: "#0284c7", c2: "#22c55e" });
-      renderGallery();
-    });
+    const depositAmount = document.getElementById("depositAmount");
+    const depositTerm = document.getElementById("depositTerm");
+    const calcBtn = document.getElementById("calcBtn");
+    const currentRateVal = document.getElementById("currentRateVal");
+    const expectedInterestVal = document.getElementById("expectedInterestVal");
+    const earlyExitVal = document.getElementById("earlyExitVal");
 
-    document.getElementById("navBtn").addEventListener("click", () => {
-      const dest = document.getElementById("navInput").value.trim() || "목적지";
-      document.getElementById("toolOutput").textContent = `[AR 내비게이션] "${dest}" 경로 안내를 시작합니다.`;
-    });
+    function calculateRate() {
+      const amount = Math.max(0, Number(depositAmount.value) || 0);
+      const [yearsStr, minStr, maxStr] = depositTerm.value.split("|");
+      const years = Number(yearsStr);
+      const minRate = Number(minStr);
+      const maxRate = Number(maxStr);
 
-    document.getElementById("trBtn").addEventListener("click", () => {
-      const txt = document.getElementById("promptInput").value.trim() || "안녕하세요";
-      document.getElementById("toolOutput").textContent = `[다국어 실시간 번역 (${state.lang.toUpperCase()})] "${txt}" 처리 완료.`;
-    });
+      const minuteTick = new Date().getMinutes() % 10;
+      const ratio = minuteTick / 9;
+      const variableRate = minRate + (maxRate - minRate) * ratio;
 
-    document.getElementById("promptBtn").addEventListener("click", () => {
-      const txt = document.getElementById("promptInput").value.trim() || "기본 명령";
-      document.getElementById("toolOutput").textContent = `[AI 프롬프트] "${txt}" 요청 처리 완료.`;
-    });
+      const interest = amount * (variableRate / 100) * years;
+      const earlyInterest = amount * 0.02;
 
-    document.getElementById("bloodBtn").addEventListener("click", () => {
-      document.getElementById("toolOutput").textContent =
-        "[채혈 건강검진 스캔] 미세 혈액 분석 완료 · 혈당·염증·피로 지표 정상 범위 (30g 프레임 센서 시뮬레이션).";
-    });
+      currentRateVal.textContent = `${variableRate.toFixed(1)}% (${minRate}~${maxRate}% 가변)`;
+      expectedInterestVal.textContent = `${Math.round(interest).toLocaleString("ko-KR")}`;
+      earlyExitVal.textContent = `${Math.round(earlyInterest).toLocaleString("ko-KR")}`;
+    }
 
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const target = btn.getAttribute("data-tab");
-        document.querySelectorAll(".tab-panel").forEach((p) => {
-          p.classList.toggle("hidden", p.id !== target);
-        });
-      });
-    });
+    calcBtn.addEventListener("click", calculateRate);
+    depositTerm.addEventListener("change", calculateRate);
+    depositAmount.addEventListener("input", calculateRate);
+    calculateRate();
 
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      document.getElementById("imgModal").classList.remove("open");
-    });
+    const payPrice = document.getElementById("payPrice");
+    const payCalcBtn = document.getElementById("payCalcBtn");
+    const payResult = document.getElementById("payResult");
 
-    document.getElementById("imgModal").addEventListener("click", (e) => {
-      if (e.target.id === "imgModal") e.currentTarget.classList.remove("open");
-    });
+    function updatePiDiscount() {
+      const base = Math.max(0, Number(payPrice.value) || 0);
+      const discount = base * 0.1;
+      const finalAmt = base - discount;
+      payResult.textContent = `원래 금액: ${base.toLocaleString("ko-KR")} PI → 10% 할인: ${discount.toLocaleString("ko-KR")} PI → 최종 결제 금액: ${finalAmt.toLocaleString("ko-KR")} PI`;
+    }
 
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
+    payCalcBtn.addEventListener("click", updatePiDiscount);
+    payPrice.addEventListener("input", updatePiDiscount);
+
+    const chatLog = document.getElementById("chatLog");
+    const chatInput = document.getElementById("chatInput");
+    const chatSendBtn = document.getElementById("chatSendBtn");
+
+    function appendChat(text, sender) {
+      const div = document.createElement("div");
+      div.className = `msg ${sender}`;
+      div.textContent = text;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function replyFromBbini(question) {
+      const q = question.trim();
+      if (!q) return;
+      appendChat(q, "user");
+
+      let answer = "ASI 고객센터 삐니입니다. 채혈 건강검진, PI 결제 10% 할인, 태양광 충전, 1TB 스토리지, 실시간 번역, 3인칭 시점 기능 및 기본 가변 예치 이율(6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%, 중도해지 2%)을 안내해 드립니다.";
+      if (q.includes("이율") || q.includes("예치") || q.includes("해지")) {
+        answer = "예치 기간별 기본 가변 이율은 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%이며, ASI 삐니가 시간마다 고시하고 중도해지 이율은 2%입니다.";
+      } else if (q.includes("할인") || q.includes("pi") || q.includes("PI") || q.includes("결제")) {
+        answer = "PI 결제 선택 시 결제 금액의 10% 할인이 적용됩니다. 하단 'PI 결제' 탭에서 바로 계산하실 수 있습니다.";
+      } else if (q.includes("3인칭") || q.includes("검진") || q.includes("건강") || q.includes("번역") || q.includes("1tb") || q.includes("1TB")) {
+        answer = "6대 핵심 기능에는 채혈 건강검진, PI 결제 10% 할인, 태양광 충전, 1TB 스토리지, 실시간 번역, 3인칭 시점 기능이 포함되어 있습니다.";
       }
-      state.name = "";
-      state.fails = 0;
-      state.solarMw = 14.2;
-      document.getElementById("startFaceBtn").disabled = false;
-      document.getElementById("idStatus").textContent = "등록된 신분증 정보가 없습니다.";
-      document.getElementById("solarVal").textContent = `36h · +${state.solarMw}mW`;
-      applyLanguageUI();
+
+      setTimeout(() => appendChat(answer, "bot"), 180);
+    }
+
+    chatSendBtn.addEventListener("click", () => {
+      replyFromBbini(chatInput.value);
+      chatInput.value = "";
     });
 
-    renderGallery();
-    applyLanguageUI();
+    chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        replyFromBbini(chatInput.value);
+        chatInput.value = "";
+      }
+    });
   </script>
 </body>
 </html>
