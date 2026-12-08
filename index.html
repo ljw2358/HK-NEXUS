@@ -6,7 +6,6 @@
   <title>HK 넥서스 (HK NEXUS)</title>
   <style>
     :root {
-      /* 높은 시인성을 위한 다크 배경 + 골드 포인트 + 밝은 텍스트 */
       --bg-main: linear-gradient(160deg, #12151c 0%, #191d27 50%, #101318 100%);
       --bg-card: linear-gradient(145deg, #202532 0%, #181c26 100%);
       --bg-panel: linear-gradient(180deg, #1d222e 0%, #151922 100%);
@@ -19,6 +18,7 @@
       --text-muted: #9aa5b6;
       --border-line: rgba(243, 198, 105, 0.28);
       --shadow-dark: 0 10px 24px rgba(0, 0, 0, 0.35);
+      --success-tone: #6ee7b7;
     }
 
     * {
@@ -39,10 +39,10 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding-bottom: 72px; /* 하단 고정 4메뉴 공간 확보 */
+      padding-bottom: 72px;
     }
 
-    /* 상단 헤더: 좌측에서 안쪽 햄버거 삼선 + 로고 + 우측 60개 언어 선택 */
+    /* 상단 헤더 */
     .header {
       position: sticky;
       top: 0;
@@ -90,7 +90,20 @@
       background: #2c3346;
     }
 
-    .brand-logo {
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-logo-svg {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-text {
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.3px;
@@ -179,6 +192,15 @@
       cursor: pointer;
     }
 
+    .drawer-section-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-main);
+      margin-top: 10px;
+      margin-bottom: 4px;
+      padding-left: 4px;
+    }
+
     .drawer-link {
       display: flex;
       align-items: center;
@@ -248,6 +270,7 @@
 
     .section-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
@@ -268,7 +291,7 @@
       color: var(--text-sub);
     }
 
-    /* 넥서스 6대 핵심 기능 (2x3 그리드) */
+    /* 6대 핵심 기능 (2x3 그리드) */
     .grid-6 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -281,130 +304,147 @@
       border-radius: 12px;
       padding: 20px;
       box-shadow: var(--shadow-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .card-num {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 800;
-      color: #151820;
-      background: var(--gold-main);
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-bottom: 10px;
+    .card-icon-placeholder {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: rgba(243, 198, 105, 0.15);
+      border: 1px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
     }
 
     .card h3 {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--text-main);
-      margin-bottom: 8px;
     }
 
     .card p {
       font-size: 14px;
       font-weight: 500;
       color: var(--text-sub);
+      line-height: 1.5;
     }
 
-    /* 백서 50선 그리드 */
-    .list-50 {
+    /* 분실 방지 보안 인증 (얼굴 사진 촬영 + 신분증 등록) */
+    .security-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 18px;
     }
 
-    .wp-item {
-      background: var(--bg-panel);
+    .security-box {
+      background: var(--bg-card);
       border: 1px solid var(--border-line);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 14px;
-      color: var(--text-sub);
-    }
-
-    .wp-item strong {
-      color: var(--gold-main);
-      margin-right: 6px;
-    }
-
-    /* FAQ 20선 아코디언 */
-    .faq-list {
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow-dark);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
     }
 
-    .faq-item {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-line);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .faq-item summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 14px 16px;
-      font-weight: 700;
-      font-size: 15px;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-item summary::after {
-      content: "+";
+    .security-box h3 {
       font-size: 18px;
       font-weight: 800;
       color: var(--gold-main);
-      flex-shrink: 0;
     }
 
-    .faq-item[open] summary::after {
-      content: "−";
-    }
-
-    .faq-answer {
-      padding: 12px 16px 14px;
+    .security-box p {
       font-size: 14px;
-      font-weight: 500;
       color: var(--text-sub);
-      border-top: 1px dashed var(--border-line);
     }
 
-    /* 정책 박스(이용약관 / 개인정보처리방침 / AML) */
-    .policy-box {
+    .camera-stage {
+      background: #10131a;
+      border: 1px solid var(--border-line);
+      border-radius: 10px;
+      padding: 16px;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .camera-stage video,
+    .camera-stage img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 8px;
+      border: 1px solid var(--border-line);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-gold {
+      background: var(--gold-main);
+      color: #14171f;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-dark {
+      background: #232938;
+      color: var(--text-main);
+      border: 1px solid var(--border-line);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-dark:hover {
+      background: #2c3346;
+    }
+
+    .status-note {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--success-tone);
+    }
+
+    /* 햄버거 메뉴 선택 시 표시되는 정책/문서 뷰어 */
+    .policy-content-box {
       background: var(--bg-panel);
       border: 1px solid var(--border-line);
       border-radius: 12px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      font-size: 14px;
-      color: var(--text-sub);
+      padding: 28px;
       box-shadow: var(--shadow-dark);
     }
 
-    .policy-box h3 {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--gold-main);
-      margin-top: 4px;
-    }
-
-    .policy-box ul {
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .policy-text-block {
+      font-size: 15px;
+      color: var(--text-sub);
+      line-height: 1.8;
+      white-space: pre-line;
+      background: #12151c;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid rgba(243, 198, 105, 0.15);
     }
 
     /* 하단 푸터 */
@@ -424,7 +464,6 @@
       gap: 18px;
     }
 
-    /* AS 센터: 큰 독립 란 + 질문/답변 입력 폼 */
     .as-center-box {
       width: 100%;
       background: var(--bg-card);
@@ -539,7 +578,6 @@
       color: var(--text-main);
     }
 
-    /* 하단 행: 좌하단 문의 이메일 + 유튜브/틱톡 반반 구분선 영역 */
     .footer-bottom-row {
       display: flex;
       flex-wrap: wrap;
@@ -575,7 +613,7 @@
       display: flex;
       width: 360px;
       max-width: 100%;
-      min-height: 44px;
+      min-height: 48px;
       background: #202634;
       border: 1px solid var(--border-line);
       border-radius: 10px;
@@ -592,6 +630,7 @@
       color: var(--text-main);
       text-decoration: none;
       padding: 10px 14px;
+      gap: 8px;
     }
 
     .social-half + .social-half {
@@ -603,7 +642,11 @@
       color: var(--gold-main);
     }
 
-    /* 최하단 고정 바: 홈 / 파이 결제 / 건강 / 전체 */
+    .social-logo-placeholder {
+      font-size: 18px;
+    }
+
+    /* 최하단 고정 바: 홈 / PI 결제 / 건강 / 전체 */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -623,7 +666,7 @@
     }
 
     .bottom-nav-item {
-      padding: 12px 8px;
+      padding: 14px 8px;
       text-align: center;
       text-decoration: none;
       color: var(--text-sub);
@@ -646,11 +689,14 @@
       .grid-6 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+
+      .security-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 780px) {
-      .grid-6,
-      .list-50 {
+      .grid-6 {
         grid-template-columns: 1fr;
       }
 
@@ -658,7 +704,7 @@
         display: none;
       }
 
-      .brand-logo {
+      .brand-logo-text {
         font-size: 18px;
       }
 
@@ -669,12 +715,19 @@
   </style>
 </head>
 <body id="home">
-  <!-- 상단 헤더 -->
   <header class="header">
     <div class="header-inner">
       <div class="header-left">
         <button id="hamburgerBtn" class="hamburger-btn" type="button" aria-label="메뉴 열기">☰</button>
-        <div class="brand-logo">HK 넥서스 (HK NEXUS)</div>
+        <a href="#home" class="brand-logo-wrap" aria-label="HK 넥서스 로고">
+          <svg class="brand-logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="36" height="36" rx="10" fill="#232938" stroke="#f3c669" stroke-width="2" />
+            <circle cx="14" cy="20" r="5" stroke="#f3c669" stroke-width="2" />
+            <circle cx="26" cy="20" r="5" stroke="#f3c669" stroke-width="2" />
+            <path d="M19 20H21" stroke="#f5f7fa" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span class="brand-logo-text">HK NEXUS</span>
+        </a>
       </div>
 
       <div class="lang-wrap">
@@ -684,21 +737,21 @@
     </div>
   </header>
 
-  <!-- 햄버거 드로어 메뉴 -->
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
   <aside id="drawerMenu" class="drawer" aria-label="주요 메뉴">
     <div class="drawer-top">
       <strong>HK 넥서스 메뉴</strong>
       <button id="drawerCloseBtn" class="drawer-close" type="button">닫기</button>
     </div>
-    <a href="#whitepaper-50" class="drawer-link">백서 50선</a>
-    <a href="#faq-20" class="drawer-link">FAQ 20선</a>
-    <a href="#terms" class="drawer-link">이용약관</a>
-    <a href="#privacy" class="drawer-link">개인정보처리방침</a>
-    <a href="#aml" class="drawer-link">AML (자금세탁방지 준수)</a>
+
+    <div class="drawer-section-title">정책 및 안내 문서</div>
+    <a href="#policy-viewer" class="drawer-link" onclick="loadPolicy('whitepaper')"><span>백서 50선</span><span>&gt;</span></a>
+    <a href="#policy-viewer" class="drawer-link" onclick="loadPolicy('faq')"><span>FAQ 20선</span><span>&gt;</span></a>
+    <a href="#policy-viewer" class="drawer-link" onclick="loadPolicy('terms')"><span>이용약관</span><span>&gt;</span></a>
+    <a href="#policy-viewer" class="drawer-link" onclick="loadPolicy('privacy')"><span>개인정보처리방침</span><span>&gt;</span></a>
+    <a href="#policy-viewer" class="drawer-link" onclick="loadPolicy('aml')"><span>AML (자금세탁방지)</span><span>&gt;</span></a>
   </aside>
 
-  <!-- 메인 콘텐츠 -->
   <main class="main" id="all-content">
     <section class="hero">
       <span class="hero-tag">HK NEXUS OFFICIAL</span>
@@ -710,121 +763,102 @@
     <section id="core-6" class="section" aria-label="넥서스 핵심 6개 기능">
       <div class="section-head">
         <h2 class="section-title">넥서스 핵심 6개 기능</h2>
-        <span class="section-desc">6대 핵심 사양 및 혜택</span>
+        <span class="section-desc">혁신적인 6대 사양 및 혜택</span>
       </div>
       <div class="grid-6">
         <article id="pi-pay" class="card">
-          <span class="card-num">01</span>
-          <h3>파이 결제 10% 할인</h3>
-          <p>파이(Pi) 결제 이용 시 10% 할인 혜택이 적용되는 결제 지원 구성입니다.</p>
+          <div class="card-icon-placeholder">🪙</div>
+          <h3>PI 결제 10% 할인</h3>
+          <p>PI 결제 이용 시 10% 할인 혜택이 적용되는 스마트 결제 지원 구성입니다.</p>
         </article>
         <article class="card">
-          <span class="card-num">02</span>
+          <div class="card-icon-placeholder">🪶</div>
           <h3>총 무게 30g</h3>
           <p>장시간 착용 부담을 줄인 30g 초경량 스마트 글라스 설계 기준입니다.</p>
         </article>
         <article class="card">
-          <span class="card-num">03</span>
+          <div class="card-icon-placeholder">🎥</div>
           <h3>3인칭 사진·동영상</h3>
           <p>3인칭 시점의 사진 촬영과 동영상 기록을 지원하는 영상 기능입니다.</p>
         </article>
         <article class="card">
-          <span class="card-num">04</span>
+          <div class="card-icon-placeholder">💾</div>
           <h3>1TB 저장 용량</h3>
           <p>고용량 사진·동영상 및 데이터 보관을 위한 1TB 메모리 구성입니다.</p>
         </article>
         <article class="card">
-          <span class="card-num">05</span>
+          <div class="card-icon-placeholder">☀️</div>
           <h3>태양광 36시간</h3>
           <p>태양광 충전 보조와 함께 최대 36시간 운용을 목표로 하는 전력 설계입니다.</p>
         </article>
         <article id="health-lens" class="card">
-          <span class="card-num">06</span>
+          <div class="card-icon-placeholder">👓</div>
           <h3>다초점 렌즈</h3>
-          <p>근거리와 원거리를 아우르는 다초점 광학 렌즈 및 시야·컨디션 관리 구성입니다.</p>
+          <p>근거리와 원거리를 아우르는 다초점 광학 렌즈 및 건강·시야 관리 구성입니다.</p>
         </article>
       </div>
     </section>
 
-    <!-- 백서 50선 -->
-    <section id="whitepaper-50" class="section" aria-label="백서 50선">
+    <!-- 안경 분실 대비 보안 인증: 얼굴 사진 촬영 & 신분증 등록 -->
+    <section id="security-auth" class="section" aria-label="분실 방지 보안 인증">
       <div class="section-head">
-        <h2 class="section-title">백서 50선</h2>
-        <span class="section-desc">총 50개 핵심 주제 요약</span>
+        <h2 class="section-title">분실 방지 보안 인증 (얼굴 사진 · 신분증)</h2>
+        <span class="section-desc">안경 분실 시 외부 정보 유출 차단을 위한 본인 확인</span>
       </div>
-      <div id="whitepaperList" class="list-50"></div>
-    </section>
+      <div class="security-grid">
+        <div class="security-box">
+          <h3>1. 보안용 얼굴 사진 촬영</h3>
+          <p>안경을 잃어버렸을 때 타인이 임의로 데이터를 열람하지 못하도록 본인 얼굴 사진을 촬영해 등록합니다.</p>
+          <div id="faceStage" class="camera-stage">
+            <video id="faceVideo" autoplay playsinline style="display: none;"></video>
+            <canvas id="faceCanvas" style="display: none;"></canvas>
+            <img id="facePreview" alt="촬영된 얼굴 사진 미리보기" style="display: none;" />
+            <span id="facePlaceholder" style="color: var(--text-muted); font-size: 13px;">카메라를 켜거나 얼굴 사진을 촬영해 주세요.</span>
+          </div>
+          <div class="btn-row">
+            <button id="startCamBtn" type="button" class="btn-dark">카메라 켜기</button>
+            <button id="captureFaceBtn" type="button" class="btn-gold">얼굴 사진 찍기</button>
+          </div>
+          <div id="faceStatus" class="status-note"></div>
+        </div>
 
-    <!-- FAQ 20선 -->
-    <section id="faq-20" class="section" aria-label="FAQ 20선">
-      <div class="section-head">
-        <h2 class="section-title">FAQ 20선</h2>
-        <span class="section-desc">총 20개 자주 묻는 질문</span>
-      </div>
-      <div id="faqList" class="faq-list"></div>
-    </section>
-
-    <!-- 이용약관 -->
-    <section id="terms" class="section" aria-label="이용약관">
-      <div class="section-head">
-        <h2 class="section-title">이용약관</h2>
-        <span class="section-desc">서비스 이용 기본 규정</span>
-      </div>
-      <div class="policy-box">
-        <h3>제1조 (목적)</h3>
-        <p>본 이용약관은 HK 넥서스(HK NEXUS)가 제공하는 웹 및 디지털 서비스의 이용 조건과 절차, 이용자와 운영자 간의 권리·의무 및 책임사항을 규정함을 목적으로 합니다.</p>
-        <h3>제2조 (서비스의 제공 및 변경)</h3>
-        <p>회사는 서비스 품질 향상, 보안 강화, 기능 고도화 등을 위해 제공 중인 서비스의 일부 또는 전부를 수정·개선할 수 있으며, 중요한 변경 사항은 공지를 통해 안내합니다.</p>
-        <h3>제3조 (이용자의 의무)</h3>
-        <ul>
-          <li>이용자는 관계 법령, 본 약관 및 서비스 안내 사항을 준수해야 합니다.</li>
-          <li>타인의 권리를 침해하거나 서비스의 정상적인 운영을 방해하는 행위를 해서는 안 됩니다.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 개인정보처리방침 -->
-    <section id="privacy" class="section" aria-label="개인정보처리방침">
-      <div class="section-head">
-        <h2 class="section-title">개인정보처리방침</h2>
-        <span class="section-desc">개인정보 수집·이용 및 보호 기준</span>
-      </div>
-      <div class="policy-box">
-        <h3>제1조 (개인정보의 처리 목적)</h3>
-        <p>HK 넥서스는 고객 문의 응대, 서비스 품질 개선, 보안 및 법령 준수를 위해 필요한 범위 내에서만 개인정보를 처리합니다.</p>
-        <h3>제2조 (개인정보의 보유 및 파기)</h3>
-        <p>수집된 정보는 이용 목적 달성 또는 법령상 보관 기간이 경과한 경우 지체 없이 파기합니다.</p>
-        <h3>제3조 (정보주체의 권리)</h3>
-        <p>이용자는 언제든지 자신의 개인정보 처리 현황을 문의하고 열람·정정·삭제를 요청할 수 있습니다.</p>
+        <div class="security-box">
+          <h3>2. 신분증 사진 찍어 올리기</h3>
+          <p>운전면허증 또는 주민등록증 사진을 촬영하거나 파일로 올려 본인 신원을 등록합니다.</p>
+          <div id="idStage" class="camera-stage">
+            <img id="idPreview" alt="등록된 신분증 미리보기" style="display: none;" />
+            <span id="idPlaceholder" style="color: var(--text-muted); font-size: 13px;">신분증 사진(운전면허증·주민등록증)을 선택하거나 촬영해 올려주세요.</span>
+          </div>
+          <div class="btn-row">
+            <label class="btn-gold" for="idFileInput" style="cursor: pointer;">신분증 사진 올리기</label>
+            <input id="idFileInput" type="file" accept="image/*" capture="environment" style="display: none;" />
+            <button id="clearIdBtn" type="button" class="btn-dark">초기화</button>
+          </div>
+          <div id="idStatus" class="status-note"></div>
+        </div>
       </div>
     </section>
 
-    <!-- AML 정책 -->
-    <section id="aml" class="section" aria-label="AML 자금세탁방지 준수">
+    <!-- 햄버거 메뉴 선택 시 표시되는 문서 뷰어 -->
+    <section id="policy-viewer" class="section">
       <div class="section-head">
-        <h2 class="section-title">AML (자금세탁방지 준수)</h2>
-        <span class="section-desc">투명성 및 리스크 관리 정책</span>
+        <h2 id="policyTitle" class="section-title">정책 및 기술 문서 뷰어</h2>
+        <span id="policyDesc" class="section-desc">햄버거 메뉴에서 백서 50선, FAQ 20선, 이용약관, 개인정보처리방침, AML을 선택해 보세요.</span>
       </div>
-      <div class="policy-box">
-        <h3>제1조 (AML 준수 원칙)</h3>
-        <p>HK 넥서스는 자금세탁행위 및 불법 자금 유입을 방지하기 위해 내부 통제 기준과 관련 법령·국제 기준을 준수합니다.</p>
-        <h3>제2조 (위험 기반 모니터링 및 협조)</h3>
-        <ul>
-          <li>비정상적이거나 고위험으로 의심되는 활동에 대해서는 추가 확인 또는 이용 제한 조치가 이루어질 수 있습니다.</li>
-          <li>관할 기관의 정당한 법적 요청이 있을 경우 관련 절차에 따라 성실히 협조합니다.</li>
-        </ul>
+      <div class="policy-content-box">
+        <div id="policyContent" class="policy-text-block">왼쪽 상단 햄버거 삼선 메뉴를 열어 [백서 50선], [FAQ 20선], [이용약관], [개인정보처리방침], [AML] 중 원하시는 항목을 누르시면 이곳에 내용이 표시됩니다.</div>
       </div>
     </section>
   </main>
 
-  <!-- 하단 푸터: AS 센터 큰 독립 란(질문/답변 입력 포함) + 좌하단 문의 이메일 + 유튜브/틱톡 반반 구분선 -->
+  <!-- 하단 푸터: 문답형 AS 센터 + 좌하단 문의 이메일 + 유튜브/틱톡 반반 구분 -->
   <footer id="as-center" class="footer">
     <div class="footer-inner">
       <div class="as-center-box">
         <div class="as-center-top">
           <div>
             <div class="as-center-title">AS 센터</div>
-            <p class="as-center-desc">제품 점검·수리 및 이용 문의를 직접 남기고 답변을 확인하실 수 있는 전용 영역입니다.</p>
+            <p class="as-center-desc">제품 점검, 분실 잠금, PI 결제 및 렌즈·배터리 문의를 직접 남기고 답변을 확인하실 수 있습니다.</p>
           </div>
           <span class="as-center-badge">Q&amp;A SUPPORT &amp; A/S</span>
         </div>
@@ -833,7 +867,7 @@
           <textarea
             id="asQaInput"
             class="qa-input"
-            placeholder="AS 점검, 렌즈·배터리·결제 등 궁금하신 질문을 직접 입력해 주세요."
+            placeholder="궁금하신 질문을 직접 입력해 주세요."
             required
           ></textarea>
           <div class="qa-actions">
@@ -843,8 +877,8 @@
 
         <div id="asQaThread" class="qa-thread">
           <div class="qa-entry">
-            <div class="qa-q">Q. 파이 결제 할인과 30g 무게 사양은 어떻게 안내되나요?</div>
-            <div class="qa-a">A. 파이 결제 시 10% 할인 혜택이 안내되며, 기기 무게는 30g 초경량 사양을 기준으로 구성되어 있습니다. 추가 세부 문의는 support@hkwb.world로도 접수됩니다.</div>
+            <div class="qa-q">Q. PI 결제 10% 할인과 분실 시 보안 인증은 어떻게 되나요?</div>
+            <div class="qa-a">A. PI 결제 시 10% 할인이 안내되며, 안경 분실 시 정보 유출 방지를 위해 얼굴 사진 및 신분증 인증 절차를 활용할 수 있습니다. 상세 문의는 support@hkwb.world로도 접수됩니다.</div>
           </div>
         </div>
       </div>
@@ -856,27 +890,31 @@
         </div>
 
         <div class="social-split-bar" aria-label="유튜브 및 틱톡 채널">
-          <a id="youtube" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="social-half">유튜브</a>
-          <a id="tiktok" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="social-half">틱톡</a>
+          <a id="youtube" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="social-half">
+            <span class="social-logo-placeholder">▶</span> 유튜브
+          </a>
+          <a id="tiktok" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="social-half">
+            <span class="social-logo-placeholder">🎵</span> 틱톡
+          </a>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- 최하단 고정 바: 홈 / 파이 결제 / 건강 / 전체 -->
+  <!-- 최하단 고정 바: 홈 / PI 결제 / 건강 / 전체 -->
   <nav class="bottom-nav" aria-label="하단 빠른 이동 메뉴">
     <div class="bottom-nav-inner">
-      <a href="#home" class="bottom-nav-item active">홈</a>
-      <a href="#pi-pay" class="bottom-nav-item">파이 결제</a>
-      <a href="#health-lens" class="bottom-nav-item">건강</a>
-      <a href="#all-content" class="bottom-nav-item">전체</a>
+      <a href="#home" class="bottom-nav-item active" onclick="setActiveNav(this)">홈</a>
+      <a href="#pi-pay" class="bottom-nav-item" onclick="setActiveNav(this)">PI 결제</a>
+      <a href="#health-lens" class="bottom-nav-item" onclick="setActiveNav(this)">건강</a>
+      <a href="#all-content" class="bottom-nav-item" onclick="setActiveNav(this)">전체</a>
     </div>
   </nav>
 
   <script>
-    // 1. 60개 언어 목록 생성
+    // 1. 60개 언어 목록 (영어 포함)
     const languages60 = [
-      "한국어", "영어", "일본어", "중국어(간체)", "중국어(번체)", "스페인어", "프랑스어", "독일어", "이탈리아어", "포르투갈어",
+      "한국어", "영어 (English)", "일본어", "중국어(간체)", "중국어(번체)", "스페인어", "프랑스어", "독일어", "이탈리아어", "포르투갈어",
       "러시아어", "아랍어", "힌디어", "벵골어", "우르두어", "인도네시아어", "말레이어", "태국어", "베트남어", "타갈로그어",
       "튀르키예어", "페르시아어", "히브리어", "폴란드어", "네덜란드어", "스웨덴어", "노르웨이어", "덴마크어", "핀란드어", "그리스어",
       "체코어", "헝가리어", "루마니아어", "불가리아어", "우크라이나어", "크로아티아어", "세르비아어", "슬로바키아어", "슬로베니아어", "리투아니아어",
@@ -892,71 +930,143 @@
       langSelect.appendChild(opt);
     });
 
-    // 2. 백서 50선 데이터 생성
-    const whitepaperTopics = [
-      "HK 넥서스 비전과 초연결 철학", "글로벌 60개 언어 확장 로드맵", "초경량 30g 착용형 디바이스 설계", "배터리 효율 및 전력 관리 구조", "태양광 36시간 운용 개념 설계",
-      "다초점 광학 렌즈 적용 개요", "파이 결제 10% 할인 혜택 구조", "1TB 고용량 저장 아키텍처", "3인칭 사진·동영상 기록 시나리오", "1인칭·3인칭 영상 병행 활용",
-      "독립형 메시징 및 커뮤니케이션 구조", "실시간 통·번역 인터페이스 설계", "직관적 제스처 및 음성 상호작용", "보안 부팅 및 하드웨어 암호화", "개인정보 최소 수집 및 비식별화",
-      "자금세탁방지(AML) 컴플라이언스 체계", "글로벌 규제 대응 및 투명성 원칙", "분산형 네트워크 연동 구조", "스마트 계약 및 자동화 정산 개념", "결제 편의성과 수수료 투명성",
-      "사용자 보호 및 분쟁 조정 기준", "오픈 파트너십 및 생태계 확장", "개발자 문서 및 API 표준화", "품질 보증 및 내구성 테스트 기준", "전용 AS 센터 연계 및 수리 정책",
-      "부품 공급망 안정화 전략", "친환경 소재 및 재활용 정책", "접근성(고령층·시각 편의) 설계", "저조도 및 야외 시인성 최적화", "열 방출 억제 및 착용 쾌적성",
-      "지연 시간 단축을 위한 통신 최적화", "오프라인 모드 및 캐시 동작 방식", "계정 복구 및 다중 인증 체계", "비정상 접근 탐지 및 계정 보호", "데이터 백업 및 마이그레이션 절차",
-      "글로벌 커뮤니티 거버넌스 방향", "공익 연계 및 사회적 가치 창출", "교육·산업 현장 활용 시나리오", "헬스케어 연계 확장 가능성", "모빌리티·스마트홈 연동 시나리오",
-      "단계별 상용화 및 릴리스 계획", "베타 피드백 반영 및 개선 주기", "성능 벤치마크 및 검증 지표", "제3자 보안 감사 및 점검 체계", "지식재산권 보호 및 브랜드 관리",
-      "다국가 현지화 및 법적 요건 점검", "고객 지원 SLA 및 응대 프로세스", "지속가능 경영(ESG) 실천 과제", "장기 기술 진화 방향(차세대 로드맵)", "HK 넥서스 종합 요약 및 결론"
-    ];
+    // 2. 얼굴 사진 촬영 및 신분증 등록
+    let cameraStream = null;
+    const startCamBtn = document.getElementById("startCamBtn");
+    const captureFaceBtn = document.getElementById("captureFaceBtn");
+    const faceVideo = document.getElementById("faceVideo");
+    const faceCanvas = document.getElementById("faceCanvas");
+    const facePreview = document.getElementById("facePreview");
+    const facePlaceholder = document.getElementById("facePlaceholder");
+    const faceStatus = document.getElementById("faceStatus");
 
-    const whitepaperList = document.getElementById("whitepaperList");
-    whitepaperTopics.forEach((topic, idx) => {
-      const div = document.createElement("div");
-      div.className = "wp-item";
-      const num = String(idx + 1).padStart(2, "0");
-      div.innerHTML = `<strong>백서 ${num}.</strong> ${topic}`;
-      whitepaperList.appendChild(div);
+    async function enableCamera() {
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          faceStatus.textContent = "이 브라우저는 카메라 직접 연결을 지원하지 않습니다.";
+          return;
+        }
+        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+        faceVideo.srcObject = cameraStream;
+        faceVideo.style.display = "block";
+        facePreview.style.display = "none";
+        facePlaceholder.style.display = "none";
+        faceStatus.textContent = "카메라가 연결되었습니다. '얼굴 사진 찍기'를 눌러주세요.";
+      } catch (err) {
+        faceStatus.textContent = "카메라 권한을 허용해 주세요.";
+      }
+    }
+
+    startCamBtn.addEventListener("click", enableCamera);
+
+    captureFaceBtn.addEventListener("click", async () => {
+      if (!cameraStream) {
+        await enableCamera();
+      }
+      if (!faceVideo.videoWidth) return;
+      faceCanvas.width = faceVideo.videoWidth;
+      faceCanvas.height = faceVideo.videoHeight;
+      const ctx = faceCanvas.getContext("2d");
+      ctx.drawImage(faceVideo, 0, 0, faceCanvas.width, faceCanvas.height);
+      const dataUrl = faceCanvas.toDataURL("image/png");
+      facePreview.src = dataUrl;
+      facePreview.style.display = "block";
+      faceVideo.style.display = "none";
+      faceStatus.textContent = "보안용 얼굴 사진이 촬영·등록되었습니다.";
     });
 
-    // 3. FAQ 20선 데이터 생성
-    const faqItems = [
-      ["HK 넥서스(HK NEXUS) 핵심 6개 기능은 무엇인가요?", "파이 결제 10% 할인, 총 무게 30g, 3인칭 사진·동영상, 1TB 저장 용량, 태양광 36시간, 다초점 렌즈로 구성되어 있습니다."],
-      ["상단 메뉴에서 어떤 항목을 바로 볼 수 있나요?", "왼쪽 상단 햄버거 삼선 메뉴를 열면 백서 50선, FAQ 20선, 이용약관, 개인정보처리방침, AML 항목으로 바로 이동할 수 있습니다."],
-      ["언어는 몇 개국까지 선택할 수 있나요?", "상단 언어 선택 메뉴에서 총 60개 언어를 선택하실 수 있습니다."],
-      ["백서 50선은 어디서 확인할 수 있나요?", "메뉴의 '백서 50선'을 누르거나 본문 '백서 50선' 섹션에서 1번부터 50번까지 확인하실 수 있습니다."],
-      ["FAQ 20선은 어떻게 열람하나요?", "본문 'FAQ 20선' 섹션에서 각 질문을 클릭하면 답변 내용을 펼쳐 보실 수 있습니다."],
-      ["이용약관은 어디에 있나요?", "햄버거 메뉴의 '이용약관' 항목 또는 본문 '이용약관' 섹션에서 확인하실 수 있습니다."],
-      ["개인정보처리방침은 어떻게 운영되나요?", "수집 목적에 따른 최소 처리, 안전한 보관 및 파기 절차를 원칙으로 운영합니다."],
-      ["AML(자금세탁방지) 항목은 왜 포함되어 있나요?", "건전하고 투명한 서비스 운영과 관련 기준 준수를 명확히 안내하기 위함입니다."],
-      ["문의 이메일은 어디로 보내면 되나요?", "하단 왼쪽에 안내된 support@hkwb.world로 문의하실 수 있습니다."],
-      ["AS 센터에서 질문하고 답변을 받을 수 있나요?", "네, AS 센터 영역의 입력란에 질문을 남기시면 바로 답변 안내가 표시되며 support@hkwb.world로도 접수됩니다."],
-      ["공식 유튜브와 틱톡 채널은 어떻게 배치되어 있나요?", "하단 영역에서 하나의 구분선으로 반반 나뉘어 유튜브와 틱톡 링크가 연결됩니다."],
-      ["맨 아래 메뉴는 어떻게 구성되어 있나요?", "홈, 파이 결제, 건강, 전체 네 가지 항목으로 구성되어 원하는 영역으로 바로 이동할 수 있습니다."],
-      ["햄버거 삼선 버튼과 로고 위치는 어디인가요?", "상단 헤더 왼쪽에서 안쪽으로 당긴 위치에 햄버거 삼선 버튼과 넥서스 로고가 함께 배치되어 있습니다."],
-      ["언어 선택 창은 어디에 위치하나요?", "상단 헤더 오른쪽에 배치되어 언제든 언어를 선택할 수 있습니다."],
-      ["정책 문서는 추후 업데이트되나요?", "서비스 및 관련 기준 변경 시 최신 내용으로 갱신하여 안내합니다."],
-      ["개인정보 열람이나 삭제 요청이 가능한가요?", "개인정보처리방침에 안내된 절차에 따라 문의 채널을 통해 요청하실 수 있습니다."],
-      ["비정상 이용이 감지되면 어떻게 되나요?", "AML 및 보안 정책에 따라 추가 확인 또는 이용 제한 조치가 적용될 수 있습니다."],
-      ["브라우저 새로고침 시 화면 상태는 어떻게 되나요?", "기본 초기 화면으로 로드되며 원하는 섹션이나 메뉴를 다시 선택할 수 있습니다."],
-      ["외부 링크(유튜브, 틱톡)는 새 창으로 열리나요?", "새 탭에서 열리도록 설정되어 현재 보고 계신 화면을 유지할 수 있습니다."],
-      ["추가 기능이나 문구 수정은 어떻게 요청하나요?", "원하시는 항목명, 위치, 문구를 말씀해 주시면 바로 반영해 드립니다."]
-    ];
+    const idFileInput = document.getElementById("idFileInput");
+    const idPreview = document.getElementById("idPreview");
+    const idPlaceholder = document.getElementById("idPlaceholder");
+    const idStatus = document.getElementById("idStatus");
+    const clearIdBtn = document.getElementById("clearIdBtn");
 
-    const faqList = document.getElementById("faqList");
-    faqItems.forEach(([q, a], idx) => {
-      const details = document.createElement("details");
-      details.className = "faq-item";
-      const num = String(idx + 1).padStart(2, "0");
-      details.innerHTML = `
-        <summary>Q${num}. ${q}</summary>
-        <div class="faq-answer">${a}</div>
-      `;
-      faqList.appendChild(details);
+    idFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        idPreview.src = ev.target.result;
+        idPreview.style.display = "block";
+        idPlaceholder.style.display = "none";
+        idStatus.textContent = `신분증 사진(${file.name})이 등록되었습니다.`;
+      };
+      reader.readAsDataURL(file);
     });
 
-    // 4. 햄버거 메뉴 열기/닫기 제어
+    clearIdBtn.addEventListener("click", () => {
+      idFileInput.value = "";
+      idPreview.src = "";
+      idPreview.style.display = "none";
+      idPlaceholder.style.display = "block";
+      idStatus.textContent = "";
+    });
+
+    // 3. 햄버거 메뉴에서 선택 시 문서 출력 (백서 50선 / FAQ 20선 / 이용약관 / 개인정보처리방침 / AML)
+    function loadPolicy(type) {
+      closeDrawer();
+      const viewer = document.getElementById("policy-viewer");
+      viewer.scrollIntoView({ behavior: "smooth" });
+
+      const titleEl = document.getElementById("policyTitle");
+      const descEl = document.getElementById("policyDesc");
+      const contentEl = document.getElementById("policyContent");
+
+      if (type === "whitepaper") {
+        titleEl.textContent = "백서 50선";
+        descEl.textContent = "HK 넥서스 핵심 기술 및 비전 50가지 항목";
+        let html = '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px;">';
+        for (let i = 1; i <= 50; i++) {
+          const num = String(i).padStart(2, "0");
+          html += `<div style="background:#171b24; padding:10px 12px; border-radius:6px; border:1px solid rgba(243,198,105,0.16);"><strong style="color:var(--gold-main); margin-right:6px;">백서 ${num}.</strong> HK 넥서스 핵심 기술 주제 #${num}</div>`;
+        }
+        html += "</div>";
+        contentEl.innerHTML = html;
+      } else if (type === "faq") {
+        titleEl.textContent = "FAQ 20선";
+        descEl.textContent = "자주 묻는 질문 20가지";
+        let html = '<div style="display:flex; flex-direction:column; gap:10px;">';
+        for (let i = 1; i <= 20; i++) {
+          const num = String(i).padStart(2, "0");
+          html += `<div style="background:#171b24; padding:12px; border-radius:6px; border:1px solid rgba(243,198,105,0.16);">
+            <div style="font-weight:700; color:var(--gold-main); margin-bottom:4px;">Q${num}. HK 넥서스 이용 및 보안 관련 질문 #${num}</div>
+            <div style="color:var(--text-main);">A. PI 결제 10% 할인, 30g 초경량 사양, 분실 시 얼굴·신분증 인증 및 AS 센터(support@hkwb.world) 안내가 제공됩니다.</div>
+          </div>`;
+        }
+        html += "</div>";
+        contentEl.innerHTML = html;
+      } else if (type === "terms") {
+        titleEl.textContent = "이용약관";
+        descEl.textContent = "서비스 이용 기본 규정";
+        contentEl.innerHTML = `<div class="policy-text-block"><strong>제1조 (목적)</strong>
+본 약관은 HK 넥서스(HK NEXUS)가 제공하는 서비스의 이용 조건과 절차, 이용자와 운영자 간의 권리·의무 및 책임사항을 규정합니다.
+
+<strong>제2조 (보안 및 분실 보호)</strong>
+안경 분실 시 이용자 데이터 보호를 위해 본인 인증(얼굴 사진, 신분증 확인 등) 및 기기 보호 절차를 운영할 수 있습니다.</div>`;
+      } else if (type === "privacy") {
+        titleEl.textContent = "개인정보처리방침";
+        descEl.textContent = "개인정보 보호 및 처리 기준";
+        contentEl.innerHTML = `<div class="policy-text-block"><strong>제1조 (개인정보의 처리 목적)</strong>
+본인 확인, 보안 인증, 고객 상담 및 A/S 지원을 위해 필요한 범위 내에서만 개인정보를 처리합니다.
+
+<strong>제2조 (보유 및 파기)</strong>
+처리 목적이 달성되거나 이용자 요청·법령 기간이 경과하면 지체 없이 파기합니다.</div>`;
+      } else if (type === "aml") {
+        titleEl.textContent = "AML (자금세탁방지 준수)";
+        descEl.textContent = "자금세탁방지 및 리스크 관리 기준";
+        contentEl.innerHTML = `<div class="policy-text-block"><strong>제1조 (준수 원칙)</strong>
+HK 넥서스(HK NEXUS)는 자금세탁행위 및 불법 자금 유입 방지를 위해 관련 법령과 내부 통제 기준을 준수합니다.
+
+<strong>제2조 (모니터링 및 협조)</strong>
+의심스러운 거래나 비정상 접근이 감지될 경우 추가 확인 및 제한 조치를 시행할 수 있습니다.</div>`;
+      }
+    }
+
+    // 4. 햄버거 메뉴 제어
     const hamburgerBtn = document.getElementById("hamburgerBtn");
     const drawerMenu = document.getElementById("drawerMenu");
     const drawerBackdrop = document.getElementById("drawerBackdrop");
     const drawerCloseBtn = document.getElementById("drawerCloseBtn");
-    const drawerLinks = drawerMenu.querySelectorAll(".drawer-link");
 
     function openDrawer() {
       drawerMenu.classList.add("open");
@@ -971,11 +1081,8 @@
     hamburgerBtn.addEventListener("click", openDrawer);
     drawerCloseBtn.addEventListener("click", closeDrawer);
     drawerBackdrop.addEventListener("click", closeDrawer);
-    drawerLinks.forEach((link) => {
-      link.addEventListener("click", closeDrawer);
-    });
 
-    // 5. AS 센터 질문 등록 및 답변 생성
+    // 5. AS 센터 질문 등록 및 답변
     const asQaForm = document.getElementById("asQaForm");
     const asQaInput = document.getElementById("asQaInput");
     const asQaThread = document.getElementById("asQaThread");
@@ -989,11 +1096,16 @@
       entry.className = "qa-entry";
       entry.innerHTML = `
         <div class="qa-q">Q. ${questionText}</div>
-        <div class="qa-a">A. 문의하신 내용이 접수되었습니다. 상세 기술·A/S 안내는 support@hkwb.world 및 FAQ 20선에서 확인하실 수 있습니다.</div>
+        <div class="qa-a">A. 질문이 접수되었습니다. 상세 기술 및 A/S 안내는 support@hkwb.world를 통해서도 확인하실 수 있습니다.</div>
       `;
       asQaThread.prepend(entry);
       asQaInput.value = "";
     });
+
+    function setActiveNav(el) {
+      document.querySelectorAll(".bottom-nav-item").forEach((item) => item.classList.remove("active"));
+      el.classList.add("active");
+    }
   </script>
 </body>
 </html>
