@@ -32,7 +32,7 @@
       overflow-x: hidden;
     }
 
-    /* 상단 고정 헤더: 넥서스 상단 이동·확대 및 언어 선택 메뉴와 분리 */
+    /* 상단 고정 헤더: 넥서스 상단 이동·확대 및 메뉴·언어 선택 인접 배치 */
     header {
       position: sticky;
       top: 0;
@@ -50,16 +50,18 @@
 
     .header-left {
       display: flex;
-      align-items: flex-start;
-      padding-top: 4px;
+      align-items: center;
+      gap: 6px;
+      padding-top: 10px;
       flex-shrink: 0;
     }
 
     .header-right {
       display: flex;
+      align-items: center;
       justify-content: flex-end;
-      align-items: flex-end;
-      padding-top: 20px;
+      gap: 6px;
+      padding-top: 10px;
       flex-shrink: 0;
     }
 
@@ -67,10 +69,10 @@
       background: var(--bg-panel);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 8px 11px;
+      padding: 7px 10px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
       transition: border-color 0.2s, color 0.2s;
@@ -121,7 +123,7 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      max-width: 108px;
+      max-width: 106px;
     }
 
     /* 좌측 드로어 메뉴 */
@@ -335,6 +337,128 @@
       font-size: 15px;
       color: var(--text-sub);
       line-height: 1.5;
+    }
+
+    /* 기본소득 아래 · 신원 사진 위 반반 분할(좌: 기본·해온·라온·누리온, 우: 입체 폰) */
+    .split-lineup-card {
+      min-height: 170px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .split-lineup-card {
+        min-height: 210px;
+        gap: 20px;
+      }
+    }
+
+    .lineup-left {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .lineup-left-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .lineup-four-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .lineup-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 8px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .lineup-right {
+      background: linear-gradient(145deg, #0d1629, #172540);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 700px;
+    }
+
+    .phone-3d {
+      width: 68px;
+      height: 122px;
+      border-radius: 14px;
+      background: linear-gradient(155deg, #273754 0%, #0d1424 100%);
+      border: 2px solid var(--accent);
+      box-shadow:
+        6px 10px 20px rgba(0, 0, 0, 0.65),
+        inset 0 0 12px rgba(0, 210, 255, 0.3);
+      transform: rotateX(14deg) rotateY(-22deg) rotateZ(4deg);
+      transition: transform 0.35s ease;
+      padding: 7px 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .lineup-right:hover .phone-3d {
+      transform: rotateX(6deg) rotateY(-8deg) rotateZ(0deg) scale(1.04);
+    }
+
+    .phone-notch {
+      width: 24px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.55);
+      margin: 0 auto;
+    }
+
+    .phone-screen-glow {
+      flex: 1;
+      margin: 6px 0;
+      border-radius: 8px;
+      background: linear-gradient(160deg, rgba(0, 210, 255, 0.28), rgba(245, 176, 65, 0.14));
+      border: 1px solid rgba(0, 210, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .phone-home-bar {
+      width: 22px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(240, 244, 248, 0.65);
+      margin: 0 auto;
+    }
+
+    .phone-3d-caption {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-gold);
     }
 
     /* 신원 안전 사진 촬영 인증 */
@@ -636,7 +760,7 @@
       </div>
     </section>
 
-    <!-- 4. 기본소득 섹션 (사회환원 바로 아래 · 신원 사진 촬영 위) -->
+    <!-- 4. 기본소득 섹션 (사회환원 바로 아래) -->
     <section id="basicIncomeSection" class="section-card">
       <div class="section-title">
         <span>🪙 기본소득 배분 시스템</span>
@@ -651,6 +775,27 @@
           <h4>참여형 활동 리워드 · Pi 정산</h4>
           <p>생태계 참여 및 인증 회원에게 정기 정산 주기에 따라 기본소득이 지급됩니다.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- 4-2. 기본소득 아래 · 신원 사진 위 반반 분할 (좌: 기본·해온·라온·누리온, 우: 입체 폰) -->
+    <section id="lineupSplitSection" class="section-card split-lineup-card">
+      <div class="lineup-left">
+        <div class="lineup-left-title">기본 · 해온 · 라온 · 누리온</div>
+        <div class="lineup-four-grid">
+          <div class="lineup-pill">기본</div>
+          <div class="lineup-pill">해온</div>
+          <div class="lineup-pill">라온</div>
+          <div class="lineup-pill">누리온</div>
+        </div>
+      </div>
+      <div class="lineup-right">
+        <div class="phone-3d" aria-hidden="true">
+          <div class="phone-notch"></div>
+          <div class="phone-screen-glow">NEXUS</div>
+          <div class="phone-home-bar"></div>
+        </div>
+        <div class="phone-3d-caption">3D 폰 뷰</div>
       </div>
     </section>
 
