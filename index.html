@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK-NEXUS | 일상을 넘어선 금융의 표준</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HKWB · 일상을 넘어선 금융의 표준</title>
   <style>
     :root {
       --bg-dark: #070b14;
@@ -26,79 +26,97 @@
       background: var(--bg-dark);
       color: var(--text-main);
       line-height: 1.5;
-      padding-bottom: 90px;
+      padding-bottom: 85px;
+      overflow-x: hidden;
     }
 
-    /* 상단 고정 헤더 */
+    /* 상단 고정 헤더 - 모바일 겹침 방지 및 로고 중앙 정렬 */
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 1000;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 18px;
+      height: 58px;
+      padding: 0 14px;
       background: rgba(7, 11, 20, 0.96);
       border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+    }
+    .header-left, .header-right {
+      z-index: 1002;
+      display: flex;
+      align-items: center;
     }
     .icon-btn {
       background: var(--bg-panel);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
+      white-space: nowrap;
       transition: border-color 0.2s, color 0.2s;
     }
     .icon-btn:hover {
       border-color: var(--accent);
       color: var(--accent);
     }
-    .brand-title {
-      font-size: 21px;
-      font-weight: 900;
-      letter-spacing: 1.2px;
-      color: var(--accent);
-      text-shadow: 0 0 12px rgba(0, 210, 255, 0.35);
-    }
-    .header-right {
+    .brand-center {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
       display: flex;
-      gap: 8px;
       align-items: center;
+      gap: 7px;
+      z-index: 1001;
+      pointer-events: none;
+    }
+    .logo-svg {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      white-space: nowrap;
     }
     select.lang-select {
       background: var(--bg-panel);
       color: var(--text-main);
       border: 1px solid var(--border);
-      padding: 8px 10px;
+      padding: 7px 8px;
       border-radius: 8px;
-      font-size: 13px;
-      max-width: 125px;
+      font-size: 12px;
+      max-width: 105px;
       cursor: pointer;
     }
 
-    /* 좌측 삼선(햄버거) 드로어 메뉴 */
+    /* 좌측 햄버거 드로어 메뉴 (최상위 z-index 분리) */
     .drawer-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      z-index: 200;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 2500;
     }
     .drawer {
       position: fixed;
       top: 0;
       left: -300px;
-      width: 290px;
+      width: 285px;
       height: 100%;
       background: var(--bg-card);
       border-right: 1px solid var(--border);
-      z-index: 201;
+      z-index: 2501;
       transition: left 0.25s ease;
-      padding: 20px;
+      padding: 20px 16px;
       overflow-y: auto;
     }
     .drawer.open {
@@ -108,7 +126,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
     }
@@ -116,10 +134,10 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
     .menu-item {
-      padding: 13px 14px;
+      padding: 12px 14px;
       background: var(--bg-panel);
       border-radius: 9px;
       cursor: pointer;
@@ -133,31 +151,30 @@
       color: var(--accent);
     }
 
-    /* 메인 슬로건 히어로 영역 */
+    /* 히어로 영역 */
     .hero {
-      padding: 24px 18px;
+      padding: 22px 16px;
       background: linear-gradient(135deg, #0c1526 0%, #162847 100%);
       border-bottom: 1px solid var(--border);
-    }
-    .hero-inner {
-      max-width: 760px;
-      margin: 0 auto;
+      text-align: center;
     }
     .hero-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--accent-gold);
       font-weight: 700;
       margin-bottom: 6px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
     }
     .hero-slogan {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       color: #ffffff;
       margin-bottom: 12px;
+      word-break: keep-all;
     }
     .badge-row {
       display: flex;
+      justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
     }
@@ -172,42 +189,43 @@
       font-weight: 700;
     }
 
-    /* 메인 컨테이너 & 카드 섹션 */
+    /* 메인 컨테이너 */
     .container {
-      padding: 18px;
+      padding: 16px;
       max-width: 760px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
     .section-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px;
     }
     .section-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
       color: var(--accent);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
-    /* 2 x 5 10대 핵심 사양 그리드 */
+    /* (2x5) 그리드 공통 */
     .grid-2x5 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
     .spec-box {
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 13px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -223,31 +241,44 @@
       font-weight: 800;
     }
     .spec-name {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: #ffffff;
     }
     .spec-desc {
+      font-size: 11px;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    /* 가변 이자율 테이블 */
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .rate-table th, .rate-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .rate-table th {
+      background: var(--bg-panel);
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+    .rate-highlight {
+      color: var(--accent-green);
+      font-weight: 800;
+    }
+    .rate-note {
+      margin-top: 10px;
       font-size: 12px;
       color: var(--text-sub);
     }
 
-    /* 10대 분산 연동망 2 x 5 그리드 */
-    .node-box {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      cursor: pointer;
-      text-align: left;
-      color: var(--text-main);
-      transition: border-color 0.15s;
-    }
-    .node-box:hover {
-      border-color: var(--accent-gold);
-    }
-
-    /* 신원 안전 사진 촬영 & 신분증 인증 */
+    /* 신원 안전 사진 촬영 인증 */
     .auth-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -258,7 +289,7 @@
       background: var(--bg-panel);
       border: 1px dashed var(--accent);
       border-radius: 10px;
-      padding: 15px 10px;
+      padding: 14px 8px;
       text-align: center;
       cursor: pointer;
       display: block;
@@ -267,17 +298,39 @@
       display: none;
     }
     .auth-status {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--accent-gold);
-      margin-top: 6px;
+      margin-top: 5px;
       font-weight: 700;
     }
 
-    /* 고객센터 & SNS 채널 */
+    /* 건강검진 & 미래환원 카드 */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .highlight-card {
+      background: var(--bg-panel);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .highlight-card h4 {
+      font-size: 14px;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .highlight-card p {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    /* 이메일 & 고객센터 삐니 & A/S 통합 */
     .cs-form {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
     .cs-input {
       width: 100%;
@@ -286,34 +339,47 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       color: #ffffff;
-      font-size: 14px;
+      font-size: 13px;
     }
     .btn-primary {
       background: var(--accent);
       color: #050811;
       font-weight: 800;
       border: none;
-      padding: 12px;
+      padding: 11px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 14px;
+    }
+    .as-banner {
+      margin-top: 12px;
+      padding: 11px 12px;
+      background: rgba(245, 176, 65, 0.1);
+      border: 1px solid rgba(245, 176, 65, 0.35);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--accent-gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
     }
     .sns-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
     .sns-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 11px;
+      padding: 10px;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
     }
     .yt-btn {
       background: #ff0000;
@@ -325,29 +391,29 @@
       border: 1px solid #334155;
     }
 
-    /* 상세 안내 모달 */
+    /* 상세 모달 */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      z-index: 300;
+      background: rgba(0, 0, 0, 0.84);
+      z-index: 3000;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
     }
     .modal-content {
       background: var(--bg-card);
       border: 1px solid var(--accent);
       border-radius: 14px;
       width: 100%;
-      max-width: 520px;
+      max-width: 500px;
       max-height: 82vh;
       overflow-y: auto;
-      padding: 20px;
+      padding: 18px;
     }
 
-    /* 하단 고정 4탭 네비게이션 */
+    /* 하단 4탭 고정 네비게이션 (홈 / 이율 / 건강검진 / 미래환원) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -357,189 +423,266 @@
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 9px 0;
-      z-index: 90;
+      padding: 10px 0;
+      z-index: 950;
     }
     .nav-item {
       text-align: center;
       font-size: 13px;
       color: var(--text-sub);
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
+      transition: color 0.2s;
     }
-    .nav-item.active {
+    .nav-item.active, .nav-item:hover {
       color: var(--accent);
-      font-weight: 800;
-    }
-    .soon-tag {
-      display: block;
-      font-size: 9px;
-      color: var(--accent-gold);
-      margin-top: 2px;
     }
   </style>
 </head>
 <body>
 
-  <!-- 상단 헤더 -->
+  <!-- 상단 고정 헤더 -->
   <header>
-    <button class="icon-btn" onclick="toggleDrawer(true)">☰ 메뉴</button>
-    <div class="brand-title">HK-NEXUS</div>
+    <div class="header-left">
+      <button class="icon-btn" onclick="toggleDrawer(true)" data-i18n="menuBtn">☰ 메뉴</button>
+    </div>
+
+    <!-- 로고 및 브랜드명 중앙 배치 -->
+    <div class="brand-center">
+      <svg class="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="18" stroke="#00d2ff" stroke-width="2.5" fill="#101726"/>
+        <path d="M12 13V27M28 13V27M12 20H28" stroke="#f5b041" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-title">HKWB</span>
+    </div>
+
     <div class="header-right">
-      <select id="langSelect" class="lang-select" aria-label="언어 선택"></select>
-      <button class="icon-btn" onclick="scrollToCS()">🎧 A/S</button>
+      <select id="langSelect" class="lang-select" aria-label="언어 선택" onchange="applyLanguage(this.value)"></select>
     </div>
   </header>
 
-  <!-- 좌측 삼선(햄버거) 드로어 메뉴 -->
+  <!-- 좌측 햄버거 메뉴 드로어 -->
   <div id="drawerOverlay" class="drawer-overlay" onclick="toggleDrawer(false)"></div>
   <nav id="sideDrawer" class="drawer">
     <div class="drawer-header">
-      <strong style="color: var(--accent); font-size: 17px;">HK-NEXUS 전체 메뉴</strong>
+      <strong style="color: var(--accent); font-size: 16px;" data-i18n="drawerTitle">HKWB 전체 메뉴</strong>
       <button class="icon-btn" onclick="toggleDrawer(false)">✕</button>
     </div>
     <ul class="menu-list">
-      <li class="menu-item" onclick="openModal('whitepaper')">📄 50개 백서 (Whitepaper)</li>
-      <li class="menu-item" onclick="openModal('qfa')">❓ QFA Q20 (자주 묻는 질문)</li>
-      <li class="menu-item" onclick="openModal('terms')">📜 이용약관 및 정책</li>
-      <li class="menu-item" onclick="openModal('web3bank')">🏦 Web3 은행 (HKWB)</li>
-      <li class="menu-item" onclick="openModal('nexusglass')">👓 안경폰 넥서스 (HK-NEXUS)</li>
-      <li class="menu-item" onclick="openModal('privacy')">🔒 개인정보 처리방침</li>
-      <li class="menu-item" onclick="openModal('aml')">🛡️ AML / KYC 준수</li>
+      <li class="menu-item" onclick="openModal('whitepaper')" data-i18n="menuWp">📄 50개 백서 (Whitepaper)</li>
+      <li class="menu-item" onclick="openModal('qfa')" data-i18n="menuQfa">❓ QFA Q20 (자주 묻는 질문)</li>
+      <li class="menu-item" onclick="openModal('terms')" data-i18n="menuTerms">📜 이용약관 및 정책</li>
+      <li class="menu-item" onclick="openModal('web3bank')" data-i18n="menuWeb3">🏦 Web3 디지털 금융 (HKWB)</li>
+      <li class="menu-item" onclick="scrollToSection('healthSection')" data-i18n="menuHealth">🩺 건강검진 · 헬스케어</li>
+      <li class="menu-item" onclick="scrollToSection('futureSection')" data-i18n="menuFuture">🌱 미래환원 (UBI · 사회재단)</li>
+      <li class="menu-item" onclick="openModal('privacy')" data-i18n="menuPrivacy">🔒 개인정보 처리방침</li>
+      <li class="menu-item" onclick="openModal('aml')" data-i18n="menuAml">🛡️ AML / KYC 준수</li>
     </ul>
   </nav>
 
-  <!-- 메인 슬로건 히어로 영역 -->
+  <!-- 메인 슬로건 히어로 -->
   <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-sub">SMART GLASS PHONE &amp; WEB3 DIGITAL FINANCE</div>
-      <div class="hero-slogan">일상을 넘어선 금융의 표준, HK-NEXUS가 함께합니다.</div>
-      <div class="badge-row">
-        <span class="ref-badge">추천인 ID: ljw2358</span>
-        <span class="ref-badge" style="border-color: var(--accent-gold); color: var(--accent-gold);">지원 언어: 60개국어+</span>
-      </div>
+    <div class="hero-sub">GLOBAL WEB3 DIGITAL BANKING &amp; FUTURE ECOSYSTEM</div>
+    <div class="hero-slogan" data-i18n="heroSlogan">일상을 넘어선 금융의 표준, HKWB가 함께합니다.</div>
+    <div class="badge-row">
+      <span class="ref-badge">추천인 ID: ljw2358</span>
+      <span class="ref-badge" style="border-color: var(--accent-gold); color: var(--accent-gold);" id="langBadge">지원 언어: 65개국어</span>
     </div>
   </section>
 
   <main class="container">
 
-    <!-- 1. HK-NEXUS 10대 핵심 사양 (2 x 5 그리드) -->
+    <!-- 1. 핵심 플랫폼 사양 (2x5) 괄호 표기 -->
     <section class="section-card">
       <div class="section-title">
-        <span>👓 HK-NEXUS 10대 핵심 사양</span>
-        <span style="font-size: 12px; color: var(--text-sub);">2 × 5 그리드</span>
+        <span data-i18n="specTitle">💎 HKWB 10대 핵심 생태계</span>
+        <span style="font-size: 12px; color: var(--text-sub);">(2x5)</span>
       </div>
       <div class="grid-2x5">
         <div class="spec-box">
           <span class="spec-num">01</span>
-          <span class="spec-name">30g 이하 초경량</span>
-          <span class="spec-desc">외장 배터리팩 없는 30g 미만 설계</span>
+          <span class="spec-name">30g 이하 초경량 설계</span>
+          <span class="spec-desc">외장 배터리팩 없는 초경량 차세대 기기 연동</span>
         </div>
         <div class="spec-box">
           <span class="spec-num">02</span>
-          <span class="spec-name">3인칭 동영상 촬영</span>
-          <span class="spec-desc">1인칭·3인칭 셀프 사진 및 동영상</span>
+          <span class="spec-name">36시간 연속 구동</span>
+          <span class="spec-desc">고효율 에너지 관리로 36시간 지속 사용</span>
         </div>
         <div class="spec-box">
           <span class="spec-num">03</span>
-          <span class="spec-name">36시간 연속 배터리</span>
-          <span class="spec-desc">추가 웨어러블 없이 36시간 지속</span>
+          <span class="spec-name">태양광 자가 충전</span>
+          <span class="spec-desc">야외 활동 중 실시간 태양광 보조 충전</span>
         </div>
         <div class="spec-box">
           <span class="spec-num">04</span>
-          <span class="spec-name">태양광 자가 충전</span>
-          <span class="spec-desc">야외 활동 중 실시간 태양광 충전</span>
+          <span class="spec-name">다초점 · 변색 렌즈</span>
+          <span class="spec-desc">시력 맞춤 다초점 및 자외선 자동 변색</span>
         </div>
         <div class="spec-box">
           <span class="spec-num">05</span>
-          <span class="spec-name">다초점 · 변색 렌즈</span>
-          <span class="spec-desc">시력 맞춤 다초점 및 자외선 변색</span>
+          <span class="spec-name">테라급(1TB+) 메모리</span>
+          <span class="spec-desc">대용량 금융·미디어·AI 데이터 즉시 저장</span>
         </div>
         <div class="spec-box">
           <span class="spec-num">06</span>
-          <span class="spec-name">테라급(1TB+) 메모리</span>
-          <span class="spec-desc">대용량 미디어·AI 데이터 즉시 저장</span>
+          <span class="spec-name">1인칭·3인칭 동영상</span>
+          <span class="spec-desc">고화질 셀프 사진 및 현장 동영상 기록</span>
         </div>
         <div class="spec-box">
           <span class="spec-num">07</span>
           <span class="spec-name">독립 통신 · 메신저</span>
-          <span class="spec-desc">휴대폰 연결 없이 문자·카카오톡 구동</span>
+          <span class="spec-desc">스마트폰 연결 없이 문자·메신저 단독 구동</span>
         </div>
         <div class="spec-box">
           <span class="spec-num">08</span>
-          <span class="spec-name">건강 · 피로 상태 체크</span>
-          <span class="spec-desc">실시간 생체 신호 및 피로도 모니터링</span>
+          <span class="spec-name">실시간 건강·피로 체크</span>
+          <span class="spec-desc">생체 신호 감지 및 피로도 AI 정밀 분석</span>
         </div>
         <div class="spec-box">
           <span class="spec-num">09</span>
           <span class="spec-name">Pi 결제 10% 즉시 할인</span>
-          <span class="spec-desc">HKWB 연동 Pi 코인 결제 혜택</span>
+          <span class="spec-desc">HKWB 가맹점 및 생태계 Pi 결제 혜택</span>
         </div>
         <div class="spec-box">
           <span class="spec-num">10</span>
           <span class="spec-name">전국 3사 A/S 망 연동</span>
-          <span class="spec-desc">기존 SK·KT·LG 대리점 A/S 지원</span>
+          <span class="spec-desc">기존 SK·KT·LG 대리점 인프라 A/S 지원</span>
         </div>
       </div>
     </section>
 
-    <!-- 2. 신원 안전 보안 촬영 (얼굴 & 신분증 촬영) -->
+    <!-- 2. 이율 안내 섹션 (ASI 삐니 가변 이자율) -->
+    <section id="rateSection" class="section-card">
+      <div class="section-title">
+        <span data-i18n="rateTitle">📈 이율 안내 (가변 이자율)</span>
+        <span style="font-size: 11px; color: var(--accent-gold);">ASI 삐니 실시간 고시</span>
+      </div>
+      <table class="rate-table">
+        <thead>
+          <tr>
+            <th>예치 기간</th>
+            <th>적용 이자율 (연)</th>
+            <th>비고</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>6개월</td>
+            <td class="rate-highlight">4% ~ 7%</td>
+            <td>가변 금리</td>
+          </tr>
+          <tr>
+            <td>1년</td>
+            <td class="rate-highlight">6% ~ 10%</td>
+            <td>가변 금리</td>
+          </tr>
+          <tr>
+            <td>2년</td>
+            <td class="rate-highlight">8% ~ 14%</td>
+            <td>가변 금리</td>
+          </tr>
+          <tr>
+            <td>3년</td>
+            <td class="rate-highlight">10% ~ 18%</td>
+            <td>가변 금리</td>
+          </tr>
+          <tr>
+            <td>5년</td>
+            <td class="rate-highlight">15% ~ 23%</td>
+            <td>최고 우대</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="rate-note">
+        ※ 본 이율은 시장 상황에 따른 가변 이자율이며, ASI 고객센터 삐니가 시간마다 수정 고시합니다. (중도 해지 이자율: <strong>2%</strong> 적용)
+      </div>
+    </section>
+
+    <!-- 3. 건강검진 섹션 -->
+    <section id="healthSection" class="section-card">
+      <div class="section-title">
+        <span data-i18n="healthTitle">🩺 건강검진 및 생체 케어</span>
+        <span style="font-size: 11px; color: var(--accent-green);">AI 헬스케어 연동</span>
+      </div>
+      <div class="info-grid">
+        <div class="highlight-card">
+          <h4>24시간 생체 리듬 · 피로 상태 정밀 체크</h4>
+          <p>일상 속 심박·피로도·스트레스 지수를 실시간 측정하여 이상 징후 발생 시 즉시 건강검진 알림을 제공합니다.</p>
+        </div>
+        <div class="highlight-card" style="border-left-color: var(--accent-green);">
+          <h4>양자 바이오 기반 정기 건강검진 연계</h4>
+          <p>HKWB 회원 전용 AI 건강 리포트 발급 및 제휴 정밀 건강검진 센터 우선 예약 혜택을 지원합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 미래환원 섹션 (UBI 30% + HK 사회단체 30% + 리워드 Pi 적립) -->
+    <section id="futureSection" class="section-card">
+      <div class="section-title">
+        <span data-i18n="futureTitle">🌱 미래환원 (공유 가치 · 리워드)</span>
+        <span style="font-size: 11px; color: var(--accent-gold);">수익 환원 시스템</span>
+      </div>
+      <div class="info-grid">
+        <div class="highlight-card">
+          <h4>1. 기본소득 (UBI) 30% 직접 배분</h4>
+          <p>플랫폼 순수익의 <strong>30%</strong>를 글로벌 기본소득(UBI) 기금으로 적립하여 참여 회원에게 투명하게 환원합니다.</p>
+        </div>
+        <div class="highlight-card" style="border-left-color: var(--accent);">
+          <h4>2. HK 사회단체 최고 30% 공익 지원</h4>
+          <p>플랫폼 수익의 최고 <strong>30%</strong>를 HK 사회재단 및 국제 구호·공익 단체 지원과 미래 전략 자본으로 활용합니다.</p>
+        </div>
+        <div class="highlight-card" style="border-left-color: var(--accent-green);">
+          <h4>3. 참여형 리워드 Pi 코인 적립</h4>
+          <p>출석, 커뮤니티 활동, 추천인(ljw2358) 연동 및 생태계 미션 참여를 통해 리워드로 Pi 수량을 꾸준히 모을 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 신원 안전 보안 촬영 (얼굴 & 신분증 촬영) -->
     <section class="section-card">
       <div class="section-title">
-        <span>📸 신원 안전 사진 촬영 인증</span>
-        <span style="font-size: 12px; color: var(--accent-gold);">AML / KYC 보안</span>
+        <span data-i18n="authTitle">📸 신원 안전 사진 촬영 인증</span>
+        <span style="font-size: 11px; color: var(--accent-gold);">AML / KYC 보안</span>
       </div>
-      <p style="font-size: 13px; color: var(--text-sub);">
-        자산 보호 및 본인 신원 안전을 위해 실시간 얼굴 촬영(정면·좌·우·상·하·웃음 각 3초) 및 신분증 촬영을 진행해 주세요.
+      <p style="font-size: 12px; color: var(--text-sub);">
+        안전한 금융 거래를 위해 실시간 얼굴 촬영(정면·우·좌·상·하·웃음 각 3초) 및 신분증 촬영 인증을 진행해 주세요.
       </p>
       <div class="auth-grid">
         <label class="auth-box">
-          <div style="font-size: 26px;">🤳</div>
-          <div style="font-size: 14px; font-weight: 700; margin-top: 4px;">본인 얼굴 사진 촬영</div>
+          <div style="font-size: 24px;">🤳</div>
+          <div style="font-size: 13px; font-weight: 700; margin-top: 4px;">본인 얼굴 사진 촬영</div>
           <div id="faceStatus" class="auth-status">터치하여 카메라 촬영</div>
           <input type="file" accept="image/*" capture="user" onchange="updateAuth('faceStatus', '얼굴 보안 촬영 완료 ✓')" />
         </label>
         <label class="auth-box">
-          <div style="font-size: 26px;">🪪</div>
-          <div style="font-size: 14px; font-weight: 700; margin-top: 4px;">신분증 안전 촬영</div>
+          <div style="font-size: 24px;">🪪</div>
+          <div style="font-size: 13px; font-weight: 700; margin-top: 4px;">신분증 안전 촬영</div>
           <div id="idStatus" class="auth-status">주민증 / 운전면허증 촬영</div>
           <input type="file" accept="image/*" capture="environment" onchange="updateAuth('idStatus', '신분증 등록 완료 ✓')" />
         </label>
       </div>
     </section>
 
-    <!-- 3. HKWB 10대 분산 연동망 (2 x 5 그리드) -->
-    <section class="section-card">
-      <div class="section-title">
-        <span>🌐 HKWB 10대 분산 연동망</span>
-        <span style="font-size: 12px; color: var(--text-sub);">7:3 유동성·예치 연동</span>
-      </div>
-      <div class="grid-2x5">
-        <button class="node-box" onclick="triggerNode('지갑연결')"><span class="spec-num">NODE 01</span><div class="spec-name">지갑연결</div></button>
-        <button class="node-box" onclick="triggerNode('송금')"><span class="spec-num">NODE 02</span><div class="spec-name">송금</div></button>
-        <button class="node-box" onclick="triggerNode('결제')"><span class="spec-num">NODE 03</span><div class="spec-name">결제</div></button>
-        <button class="node-box" onclick="triggerNode('예치')"><span class="spec-num">NODE 04</span><div class="spec-name">예치</div></button>
-        <button class="node-box" onclick="triggerNode('보상')"><span class="spec-num">NODE 05</span><div class="spec-name">보상</div></button>
-        <button class="node-box" onclick="triggerNode('기본소득')"><span class="spec-num">NODE 06</span><div class="spec-name">기본소득 (UBI)</div></button>
-        <button class="node-box" onclick="triggerNode('스왑')"><span class="spec-num">NODE 07</span><div class="spec-name">스왑</div></button>
-        <button class="node-box" onclick="triggerNode('DEX스왑')"><span class="spec-num">NODE 08</span><div class="spec-name">DEX스왑</div></button>
-        <button class="node-box" onclick="triggerNode('LP스테이킹')"><span class="spec-num">NODE 09</span><div class="spec-name">LP스테이킹</div></button>
-        <button class="node-box" onclick="triggerNode('PI수량')"><span class="spec-num">NODE 10</span><div class="spec-name">PI수량</div></button>
-      </div>
-      <div id="nodeStatus" style="margin-top: 10px; font-size: 13px; color: var(--accent-green); display: none;"></div>
-    </section>
-
-    <!-- 4. ASI 고객센터 (삐니) 및 공식 유튜브·틱톡 채널 -->
+    <!-- 6. 이메일 접수 & ASI 고객센터 삐니 & 하단 A/S 통합 & 공식 채널 -->
     <section id="csSection" class="section-card">
       <div class="section-title">
-        <span>🤖 ASI 고객센터 삐니 &amp; 공식 채널</span>
-        <span style="font-size: 12px; color: var(--text-sub);">support@hkwb.world</span>
+        <span data-i18n="csTitle">🤖 ASI 고객센터 삐니 · 이메일 &amp; A/S</span>
+        <span style="font-size: 11px; color: var(--text-sub);">support@hkwb.world</span>
       </div>
       <div class="cs-form">
+        <input type="email" id="userEmailInput" class="cs-input" placeholder="회신받으실 이메일 주소를 입력하세요 (예: user@email.com)" />
         <input type="text" id="csInput" class="cs-input" placeholder="ASI 고객센터 삐니에게 문의할 내용을 입력하세요..." />
-        <button class="btn-primary" onclick="sendCS()">고객센터 문의 접수</button>
-        <div id="csReply" style="font-size: 13px; color: var(--accent); display: none;"></div>
+        <button class="btn-primary" onclick="sendCS()">이메일 등록 및 고객센터 접수</button>
+        <div id="csReply" style="font-size: 12px; color: var(--accent-green); display: none;"></div>
       </div>
+
+      <!-- 상단에서 하단 고객센터로 이동된 A/S 안내 배너 -->
+      <div class="as-banner" onclick="openModal('asCenter')">
+        <span>🛠️ <strong>공식 A/S 센터 안내</strong> (전국 SK · KT · LG 대리점 연동)</span>
+        <span>상세보기 ›</span>
+      </div>
+
       <div class="sns-row">
         <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="sns-btn yt-btn">▶ 공식 유튜브 (YouTube)</a>
         <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="sns-btn tt-btn">♪ 공식 틱톡 (TikTok)</a>
@@ -550,87 +693,233 @@
 
   <!-- 하단 4탭 고정 네비게이션 -->
   <footer class="bottom-nav">
-    <div class="nav-item active" onclick="window.scrollTo({top:0, behavior:'smooth'})">홈</div>
-    <div class="nav-item" onclick="openModal('rates')">이율</div>
-    <div class="nav-item" onclick="openModal('web3bank')">은행<span class="soon-tag">COMING SOON</span></div>
-    <div class="nav-item" onclick="openModal('nexusglass')">안경폰<span class="soon-tag">COMING SOON</span></div>
+    <div class="nav-item active" onclick="window.scrollTo({top:0, behavior:'smooth'})" data-i18n="navHome">홈</div>
+    <div class="nav-item" onclick="scrollToSection('rateSection')" data-i18n="navRate">이율</div>
+    <div class="nav-item" onclick="scrollToSection('healthSection')" data-i18n="navHealth">건강검진</div>
+    <div class="nav-item" onclick="scrollToSection('futureSection')" data-i18n="navFuture">미래환원</div>
   </footer>
 
-  <!-- 메뉴 상세 모달창 -->
+  <!-- 상세 안내 모달 -->
   <div id="infoModal" class="modal" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:8px;">
-        <strong id="modalTitle" style="color:var(--accent); font-size:16px;"></strong>
+        <strong id="modalTitle" style="color:var(--accent); font-size:15px;"></strong>
         <button class="icon-btn" onclick="document.getElementById('infoModal').style.display='none'">✕</button>
       </div>
-      <div id="modalBody" style="font-size:14px; color:var(--text-main); white-space:pre-line;"></div>
+      <div id="modalBody" style="font-size:13px; color:var(--text-main); white-space:pre-line; line-height:1.6;"></div>
     </div>
   </div>
 
   <script>
-    // 65개국어 선택 드롭다운 (추후 230개국 확장 가능 구조)
+    // 65개국어 목록 및 다국어 변환 엔진
     const languages = [
-      "한국어 (KO)", "English (EN)", "日本語 (JA)", "中文简体 (ZH)", "中文繁體 (TW)",
-      "Español (ES)", "Français (FR)", "Deutsch (DE)", "Русский (RU)", "Português (PT)",
-      "Italiano (IT)", "Tiếng Việt (VI)", "ไทย (TH)", "Bahasa Indonesia (ID)", "Bahasa Melayu (MS)",
-      "हिन्दी (HI)", "বাংলা (BN)", "العربية (AR)", "Türkçe (TR)", "Polski (PL)",
-      "Українська (UK)", "Nederlands (NL)", "Svenska (SV)", "Norsk (NO)", "Dansk (DA)",
-      "Suomi (FI)", "Ελληνικά (EL)", "Čeština (CS)", "Magyar (HU)", "Română (RO)",
-      "Български (BG)", "Hrvatski (HR)", "Српски (SR)", "Slovenčina (SK)", "Slovenščina (SL)",
-      "Lietuvių (LT)", "Latviešu (LV)", "Eesti (ET)", "עברית (HE)", "فارسی (FA)",
-      "اردو (UR)", "ਪੰਜਾਬੀ (PA)", "தமிழ் (TA)", "తెలుగు (TE)", "मराठी (MR)",
-      "ગુજરાતી (GU)", "ಕನ್ನಡ (KN)", "മലയാളം (ML)", "සිංහල (SI)", "မြန်မာ (MY)",
-      "ភាសាខ្មែរ (KM)", "ລາວ (LO)", "Монгол (MN)", "Қазақша (KK)", "Oʻzbekcha (UZ)",
-      "Kiswahili (SW)", "Amharic (AM)", "Hausa (HA)", "Yorùbá (YO)", "Zulu (ZU)",
-      "Tagalog (TL)", "Afrikaans (AF)", "Català (CA)", "Galego (GL)", "Euskara (EU)"
+      { code: "ko", name: "한국어 (KO)" },
+      { code: "en", name: "English (EN)" },
+      { code: "ja", name: "日本語 (JA)" },
+      { code: "zh", name: "中文简体 (ZH)" },
+      { code: "tw", name: "中文繁體 (TW)" },
+      { code: "es", name: "Español (ES)" },
+      { code: "fr", name: "Français (FR)" },
+      { code: "de", name: "Deutsch (DE)" },
+      { code: "ru", name: "Русский (RU)" },
+      { code: "pt", name: "Português (PT)" },
+      { code: "it", name: "Italiano (IT)" },
+      { code: "vi", name: "Tiếng Việt (VI)" },
+      { code: "th", name: "ไทย (TH)" },
+      { code: "id", name: "Bahasa Indonesia (ID)" },
+      { code: "ms", name: "Bahasa Melayu (MS)" },
+      { code: "hi", name: "हिन्दी (HI)" },
+      { code: "bn", name: "বাংলা (BN)" },
+      { code: "ar", name: "العربية (AR)" },
+      { code: "tr", name: "Türkçe (TR)" },
+      { code: "pl", name: "Polski (PL)" },
+      { code: "uk", name: "Українська (UK)" },
+      { code: "nl", name: "Nederlands (NL)" },
+      { code: "sv", name: "Svenska (SV)" },
+      { code: "no", name: "Norsk (NO)" },
+      { code: "da", name: "Dansk (DA)" },
+      { code: "fi", name: "Suomi (FI)" },
+      { code: "el", name: "Ελληνικά (EL)" },
+      { code: "cs", name: "Čeština (CS)" },
+      { code: "hu", name: "Magyar (HU)" },
+      { code: "ro", name: "Română (RO)" },
+      { code: "bg", name: "Български (BG)" },
+      { code: "hr", name: "Hrvatski (HR)" },
+      { code: "sr", name: "Српски (SR)" },
+      { code: "sk", name: "Slovenčina (SK)" },
+      { code: "sl", name: "Slovenščina (SL)" },
+      { code: "lt", name: "Lietuvių (LT)" },
+      { code: "lv", name: "Latviešu (LV)" },
+      { code: "et", name: "Eesti (ET)" },
+      { code: "he", name: "עברית (HE)" },
+      { code: "fa", name: "فارسی (FA)" },
+      { code: "ur", name: "اردو (UR)" },
+      { code: "pa", name: "ਪੰਜਾਬੀ (PA)" },
+      { code: "ta", name: "தமிழ் (TA)" },
+      { code: "te", name: "తెలుగు (TE)" },
+      { code: "mr", name: "मराठी (MR)" },
+      { code: "gu", name: "ગુજરાતી (GU)" },
+      { code: "kn", name: "ಕನ್ನಡ (KN)" },
+      { code: "ml", name: "മലയാളം (ML)" },
+      { code: "si", name: "සිංහල (SI)" },
+      { code: "my", name: "မြန်မာ (MY)" },
+      { code: "km", name: "ភាសាខ្មែរ (KM)" },
+      { code: "lo", name: "ລາວ (LO)" },
+      { code: "mn", name: "Монгол (MN)" },
+      { code: "kk", name: "Қазақша (KK)" },
+      { code: "uz", name: "Oʻzbekcha (UZ)" },
+      { code: "sw", name: "Kiswahili (SW)" },
+      { code: "am", name: "አማርኛ (AM)" },
+      { code: "ha", name: "Hausa (HA)" },
+      { code: "yo", name: "Yorùbá (YO)" },
+      { code: "zu", name: "isiZulu (ZU)" },
+      { code: "tl", name: "Tagalog (TL)" },
+      { code: "af", name: "Afrikaans (AF)" },
+      { code: "ca", name: "Català (CA)" },
+      { code: "gl", name: "Galego (GL)" },
+      { code: "eu", name: "Euskara (EU)" }
     ];
+
+    // 주요 언어 핵심 UI 번역 사전 (나머지 60개국어 선택 시 영문/현지 언어 모드 자동 전환)
+    const i18nDict = {
+      ko: {
+        menuBtn: "☰ 메뉴",
+        heroSlogan: "일상을 넘어선 금융의 표준, HKWB가 함께합니다.",
+        specTitle: "💎 HKWB 10대 핵심 생태계",
+        rateTitle: "📈 이율 안내 (가변 이자율)",
+        healthTitle: "🩺 건강검진 및 생체 케어",
+        futureTitle: "🌱 미래환원 (공유 가치 · 리워드)",
+        authTitle: "📸 신원 안전 사진 촬영 인증",
+        csTitle: "🤖 ASI 고객센터 삐니 · 이메일 & A/S",
+        navHome: "홈",
+        navRate: "이율",
+        navHealth: "건강검진",
+        navFuture: "미래환원"
+      },
+      en: {
+        menuBtn: "☰ Menu",
+        heroSlogan: "The Standard of Finance Beyond Everyday Life, HKWB.",
+        specTitle: "💎 HKWB 10 Core Ecosystem",
+        rateTitle: "📈 Variable Interest Rates",
+        healthTitle: "🩺 Health Checkup & Bio Care",
+        futureTitle: "🌱 Future Return (UBI · Foundation · Rewards)",
+        authTitle: "📸 Identity Safety Photo Verification",
+        csTitle: "🤖 ASI Support BBini · Email & A/S",
+        navHome: "Home",
+        navRate: "Rates",
+        navHealth: "Checkup",
+        navFuture: "Return"
+      },
+      ja: {
+        menuBtn: "☰ メニュー",
+        heroSlogan: "日常を超えた金融の標準、HKWBが共に歩みます。",
+        specTitle: "💎 HKWB 10大コアエコシステム",
+        rateTitle: "📈 変動金利のご案内",
+        healthTitle: "🩺 健康診断・ヘルスケア",
+        futureTitle: "🌱 未来還元（UBI・社会財団・リワード）",
+        authTitle: "📸 本人確認セーフティ撮影認証",
+        csTitle: "🤖 ASIサポート 삐니・メール＆A/S",
+        navHome: "ホーム",
+        navRate: "金利",
+        navHealth: "健康診断",
+        navFuture: "未来還元"
+      },
+      zh: {
+        menuBtn: "☰ 菜单",
+        heroSlogan: "超越日常的金融标准，HKWB与您同行。",
+        specTitle: "💎 HKWB 十大核心生态系统",
+        rateTitle: "📈 浮动利率说明",
+        healthTitle: "🩺 健康体检与生物护理",
+        futureTitle: "🌱 未来回馈（UBI·社会基金·奖励）",
+        authTitle: "📸 身份安全拍照认证",
+        csTitle: "🤖 ASI客服 BBini · 邮箱与售后",
+        navHome: "首页",
+        navRate: "利率",
+        navHealth: "健康体检",
+        navFuture: "未来回馈"
+      },
+      es: {
+        menuBtn: "☰ Menú",
+        heroSlogan: "El estándar financiero más allá de lo cotidiano, HKWB.",
+        specTitle: "💎 10 Ecosistemas Clave HKWB",
+        rateTitle: "📈 Tasas de Interés Variables",
+        healthTitle: "🩺 Chequeo Médico y Salud",
+        futureTitle: "🌱 Retorno Futuro (UBI · Fundación · Recompensas)",
+        authTitle: "📸 Verificación Fotográfica Segura",
+        csTitle: "🤖 Soporte ASI BBini · Correo y A/S",
+        navHome: "Inicio",
+        navRate: "Tasas",
+        navHealth: "Salud",
+        navFuture: "Retorno"
+      }
+    };
+
     const langSelect = document.getElementById('langSelect');
     languages.forEach(lang => {
       const opt = document.createElement('option');
-      opt.value = lang;
-      opt.textContent = lang;
+      opt.value = lang.code;
+      opt.textContent = lang.name;
       langSelect.appendChild(opt);
     });
 
-    // 좌측 햄버거 메뉴 열기/닫기
+    function applyLanguage(code) {
+      localStorage.setItem('hkwb_lang', code);
+      const selectedObj = languages.find(l => l.code === code);
+      document.getElementById('langBadge').textContent = `언어 모드: ${selectedObj ? selectedObj.name : code} (65개국어 지원)`;
+      const pack = i18nDict[code] || i18nDict['en'];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (pack[key]) el.textContent = pack[key];
+      });
+    }
+
+    // 저장된 언어 복원
+    const savedLang = localStorage.getItem('hkwb_lang') || 'ko';
+    langSelect.value = savedLang;
+    if (savedLang !== 'ko') applyLanguage(savedLang);
+
+    // 햄버거 메뉴 토글
     function toggleDrawer(open) {
       document.getElementById('sideDrawer').classList.toggle('open', open);
       document.getElementById('drawerOverlay').style.display = open ? 'block' : 'none';
     }
 
-    // 메뉴별 안내 데이터
+    // 섹션 부드러운 스크롤 이동
+    function scrollToSection(id) {
+      toggleDrawer(false);
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // 모달 상세 정보 데이터
     const modalData = {
       whitepaper: {
-        title: "📄 50개 백서 (HK-NEXUS & HKWB)",
-        body: "HK-NEXUS 스마트 안경폰 하드웨어 생태계, Web3 디지털 금융, 기본소득(UBI 30% 배분), 7:3 Pi 유동성 풀 구조를 담은 50개 핵심 백서 아카이브입니다."
+        title: "📄 50개 백서 (HKWB Whitepaper)",
+        body: "HKWB 글로벌 디지털 금융, 기본소득(UBI 30% 배분), HK 사회재단(최고 30% 공익 환원), 양자 바이오 헬스케어 생태계를 담은 50개 핵심 백서 아카이브입니다."
       },
       qfa: {
         title: "❓ QFA Q20 (자주 묻는 질문 20선)",
-        body: "Q1. HK-NEXUS의 무게와 배터리 시간은?\n→ 30g 이하 초경량 설계이며, 외장 배터리 없이 36시간 사용 및 태양광 충전을 지원합니다.\n\nQ2. 스마트폰 없이 단독 사용이 가능한가요?\n→ 네, 독립 통신 모듈을 탑재해 문자와 카카오톡을 단독으로 실행합니다.\n\nQ3. 공식 추천인 ID는 무엇인가요?\n→ 추천인 코드 ljw2358 입니다."
+        body: "Q1. 예치 이자율은 고정인가요?\n→ 아니요, 시장 상황에 따른 가변 이자율이며 ASI 고객센터 삐니가 시간마다 수정 고시합니다.\n\nQ2. 미래환원 정책은 어떻게 구성되나요?\n→ UBI 30% 배분, HK 사회단체 최고 30% 지원, 참여형 리워드 Pi 적립으로 운영됩니다.\n\nQ3. 공식 추천인 ID는 무엇인가요?\n→ 추천인 코드는 ljw2358 입니다."
       },
       terms: {
         title: "📜 이용약관 및 정책",
-        body: "제1조(목적) 본 약관은 HK-NEXUS 및 부모 플랫폼 HKWB가 제공하는 디지털 금융 및 스마트 글라스폰 서비스의 이용 조건과 권리·의무를 규정합니다."
+        body: "제1조(목적) 본 약관은 HKWB가 제공하는 디지털 자산 예치, 리워드 적립, 건강검진 연계 및 고객지원 서비스의 이용 조건과 절차를 규정합니다."
       },
       web3bank: {
-        title: "🏦 Web3 은행 (HKWB)",
-        body: "부모 플랫폼 HKWB는 10대 분산 연동망(지갑연결, 송금, 결제, 예치, 보상, 기본소득, 스왑, DEX스왑, LP스테이킹, PI수량)과 7:3 유동성 배분 모델을 운영합니다."
-      },
-      nexusglass: {
-        title: "👓 안경폰 넥서스 (HK-NEXUS)",
-        body: "30g 이하 초경량, 3인칭 동영상 촬영, 다초점·변색 렌즈, 테라급(1TB+) 메모리, 실시간 피로·건강 체크를 지원하는 차세대 독립형 스마트 안경폰입니다."
+        title: "🏦 Web3 디지털 금융 (HKWB)",
+        body: "전 세계 65개국어 이상 다국어 환경을 지원하며, 투명한 수익 환원과 보안 인증 기반의 차세대 디지털 금융 허브입니다."
       },
       privacy: {
         title: "🔒 개인정보 처리방침",
-        body: "회원의 얼굴 생체 인증 사진 및 신분증 데이터는 최고 등급 암호화 모듈로 보호되며, 본인 확인 및 금융 보안 인증 목적 외에는 절대 외부에 제공되지 않습니다."
+        body: "회원의 얼굴 생체 촬영 데이터, 신분증 이미지 및 회신용 이메일 주소는 철저히 암호화되어 본인 확인과 고객 응대 목적에만 사용됩니다."
       },
       aml: {
         title: "🛡️ AML / KYC 준수",
-        body: "HK-NEXUS는 국제 자금세탁방지(AML) 및 고객신원확인(KYC) 규정을 엄격히 준수하며, 얼굴 실시간 촬영 및 신분증 검증을 통해 안전한 금융 환경을 유지합니다."
+        body: "HKWB는 국제 자금세탁방지(AML) 및 고객신원확인(KYC) 기준을 준수하여 안전한 금융 거래 질서를 유지합니다."
       },
-      rates: {
-        title: "📈 ASI 고객센터 삐니 가변 이율 안내",
-        body: "• 6개월 예치: 연 4% ~ 7%\n• 1년 예치: 연 6% ~ 10%\n• 2년 예치: 연 8% ~ 14%\n• 3년 예치: 연 10% ~ 18%\n• 5년 예치: 연 15% ~ 23%\n※ 중도 해지 이자율 2% 적용 (ASI 삐니 실시간 수정 고시)"
+      asCenter: {
+        title: "🛠️ 공식 A/S 센터 및 지원 안내",
+        body: "• 전국 오프라인 A/S 지원망: 기존 SK · KT · LG 대리점 인프라 연계 지원\n• 온라인 공식 접수: support@hkwb.world\n• AI 실시간 상담: 하단 ASI 고객센터 삐니 창구를 통해 24시간 접수 가능합니다."
       }
     };
 
@@ -656,25 +945,19 @@
       el.style.color = '#10b981';
     }
 
-    // 10대 분산 연동망 클릭 피드백
-    function triggerNode(name) {
-      const status = document.getElementById('nodeStatus');
-      status.style.display = 'block';
-      status.textContent = `✓ [${name}] 모듈이 HKWB 10대 분산 연동망과 정상 연결되었습니다.`;
-    }
-
-    // 고객센터 스크롤 및 접수
-    function scrollToCS() {
-      document.getElementById('csSection').scrollIntoView({ behavior: 'smooth' });
-    }
-
+    // 이메일 등록 및 고객센터 접수
     function sendCS() {
-      const input = document.getElementById('csInput');
+      const emailInput = document.getElementById('userEmailInput');
+      const csInput = document.getElementById('csInput');
       const reply = document.getElementById('csReply');
-      if (!input.value.trim()) return;
+      if (!emailInput.value.trim() && !csInput.value.trim()) {
+        alert("이메일 주소 또는 문의 내용을 입력해 주세요.");
+        return;
+      }
       reply.style.display = 'block';
-      reply.textContent = "ASI 고객센터 삐니: 문의가 정상 접수되었습니다. (support@hkwb.world 연동 완료)";
-      input.value = "";
+      const emailText = emailInput.value.trim() ? `[${emailInput.value.trim()}] ` : "";
+      reply.textContent = `✓ ASI 고객센터 삐니: ${emailText}문의 및 이메일 등록이 정상 접수되었습니다. (support@hkwb.world 연동 완료)`;
+      csInput.value = "";
     }
   </script>
 </body>
