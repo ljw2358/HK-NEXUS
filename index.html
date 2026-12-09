@@ -32,7 +32,7 @@
       overflow-x: hidden;
     }
 
-    /* 상단 고정 헤더 */
+    /* 상단 고정 헤더: 넥서스 상단 이동·확대 및 언어 선택 메뉴와 분리 */
     header {
       position: sticky;
       top: 0;
@@ -40,34 +40,37 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
-      padding: 0 16px;
+      gap: 8px;
+      min-height: 76px;
+      padding: 6px 14px 12px 14px;
       background: rgba(7, 11, 20, 0.96);
       border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
     }
 
     .header-left {
       display: flex;
-      align-items: center;
-      width: 90px;
+      align-items: flex-start;
+      padding-top: 4px;
+      flex-shrink: 0;
     }
 
     .header-right {
       display: flex;
       justify-content: flex-end;
-      align-items: center;
-      width: 90px;
+      align-items: flex-end;
+      padding-top: 20px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
       background: var(--bg-panel);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 8px 12px;
+      padding: 8px 11px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       white-space: nowrap;
       transition: border-color 0.2s, color 0.2s;
@@ -78,43 +81,47 @@
       color: var(--accent);
     }
 
-    /* 중앙 로고 및 HK 넥서스 브랜드명 */
+    /* 넥서스 브랜드 영역: 한 칸 더 위로 올리고 큼직하게 강조 */
     .brand-center {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
+      flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
+      align-self: flex-start;
+      margin-top: 0;
       pointer-events: none;
     }
 
     .logo-svg {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 25px;
+      font-size: clamp(24px, 6.6vw, 32px);
       font-weight: 900;
-      letter-spacing: 0.5px;
-      color: var(--accent);
+      letter-spacing: -0.3px;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #ffffff 0%, #38e2ff 55%, #00b8e6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       white-space: nowrap;
-      text-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+      text-shadow: 0 2px 14px rgba(0, 210, 255, 0.28);
     }
 
     select.lang-select {
       background: var(--bg-panel);
       color: var(--text-main);
       border: 1px solid var(--border);
-      padding: 7px 10px;
+      padding: 7px 8px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      max-width: 115px;
+      max-width: 108px;
     }
 
     /* 좌측 드로어 메뉴 */
@@ -555,7 +562,7 @@
       <li class="menu-item" onclick="openModal('web3bank')">🏦 Web3 디지털 금융</li>
       <li class="menu-item" onclick="scrollToSection('healthSection')">🩺 건강검진 · 헬스케어</li>
       <li class="menu-item" onclick="scrollToSection('socialSection')">🌱 사회환원 · 공익지원</li>
-      <li class="menu-item" onclick="scrollToSection('ubiSection')">🪙 UBI 기본소득 배분</li>
+      <li class="menu-item" onclick="scrollToSection('basicIncomeSection')">🪙 기본소득 배분</li>
       <li class="menu-item" onclick="openModal('privacy')">🔒 개인정보 처리방침</li>
       <li class="menu-item" onclick="openModal('aml')">🛡️ AML / KYC 준수</li>
     </ul>
@@ -576,7 +583,7 @@
     <!-- 1. 핵심 플랫폼 생태계 -->
     <section id="specSection" class="section-card">
       <div class="section-title">
-        <span>💎 HK 넥서스 10대 핵심 생태계</span>
+        <span>💎 HK 넥서스 핵심 생태계</span>
         <span style="font-size: 13px; color: var(--text-sub);">(2x5)</span>
       </div>
       <div class="grid-2x5">
@@ -629,16 +636,16 @@
       </div>
     </section>
 
-    <!-- 4. UBI 기본소득 섹션 (사회환원 바로 아래 · 신원 사진 촬영 위) -->
-    <section id="ubiSection" class="section-card">
+    <!-- 4. 기본소득 섹션 (사회환원 바로 아래 · 신원 사진 촬영 위) -->
+    <section id="basicIncomeSection" class="section-card">
       <div class="section-title">
-        <span>🪙 UBI (기본소득 배분 시스템)</span>
+        <span>🪙 기본소득 배분 시스템</span>
         <span style="font-size: 13px; color: var(--accent-green);">순수익 30% 배분</span>
       </div>
       <div class="info-grid info-grid-2">
         <div class="highlight-card" style="border-left-color: var(--accent-green);">
           <h4>플랫폼 순수익 30% 기본소득 적립</h4>
-          <p>전체 순수익의 30%를 글로벌 UBI 기금으로 자동 적립하여 회원에게 분배합니다.</p>
+          <p>전체 순수익의 30%를 기본소득 기금으로 자동 적립하여 회원에게 분배합니다.</p>
         </div>
         <div class="highlight-card" style="border-left-color: var(--accent-gold);">
           <h4>참여형 활동 리워드 · Pi 정산</h4>
@@ -683,7 +690,7 @@
           type="text"
           id="csInput"
           class="cs-input"
-          placeholder="예: UBI, 사회환원, 건강검진, A/S, 추천인 등 입력 후 엔터 또는 버튼 클릭"
+          placeholder="예: 기본소득, 사회환원, 건강검진, A/S, 추천인 등 입력 후 엔터 또는 버튼 클릭"
           onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendCS(); }"
         />
         <button type="button" class="btn-primary" onclick="sendCS()">고객센터 문의 보내기</button>
@@ -712,7 +719,7 @@
     <div class="nav-item active" onclick="window.scrollTo({top:0, behavior:'smooth'})">홈</div>
     <div class="nav-item" onclick="scrollToSection('healthSection')">건강검진</div>
     <div class="nav-item" onclick="scrollToSection('socialSection')">사회환원</div>
-    <div class="nav-item" onclick="scrollToSection('ubiSection')">UBI</div>
+    <div class="nav-item" onclick="scrollToSection('basicIncomeSection')">기본소득</div>
   </footer>
 
   <!-- 상세 안내 모달 -->
@@ -793,8 +800,8 @@
     }
 
     const modalData = {
-      whitepaper: { title: "📄 50개 백서 (Whitepaper)", body: "HK 넥서스 글로벌 디지털 생태계, UBI 기본소득 배분, 사회환원 및 양자 바이오 헬스케어 사양을 담은 백서 아카이브입니다." },
-      qfa: { title: "❓ QFA Q20", body: "Q1. UBI 배분은 어떻게 되나요?\n→ 플랫폼 순수익의 30%가 글로벌 UBI 기금으로 적립되어 회원에게 배분됩니다.\n\nQ2. 추천인 코드는 무엇인가요?\n→ 추천인 ID는 ljw2358 입니다." },
+      whitepaper: { title: "📄 50개 백서 (Whitepaper)", body: "HK 넥서스 글로벌 디지털 생태계, 기본소득 배분, 사회환원 및 양자 바이오 헬스케어 사양을 담은 백서 아카이브입니다." },
+      qfa: { title: "❓ QFA Q20", body: "Q1. 기본소득 배분은 어떻게 되나요?\n→ 플랫폼 순수익의 30%가 기본소득 기금으로 적립되어 회원에게 배분됩니다.\n\nQ2. 추천인 코드는 무엇인가요?\n→ 추천인 ID는 ljw2358 입니다." },
       terms: { title: "📜 이용약관", body: "HK 넥서스의 디지털 자산 리워드 및 스마트 기기 이용 약관입니다." },
       web3bank: { title: "🏦 Web3 디지털 금융", body: "전 세계 65개국어 이상과 투명한 수익 환원을 지원하는 글로벌 디지털 금융 플랫폼입니다." },
       privacy: { title: "🔒 개인정보 처리방침", body: "생체 인식 데이터 및 신분증 정보는 암호화되어 본인 확인 용도로만 안전하게 처리됩니다." },
@@ -829,7 +836,7 @@
 
       if (!query) {
         replyBox.style.display = 'block';
-        replyText.textContent = "문의하실 내용을 먼저 입력해 주세요. (예: UBI, 사회환원, 건강검진, A/S, 추천인)";
+        replyText.textContent = "문의하실 내용을 먼저 입력해 주세요. (예: 기본소득, 사회환원, 건강검진, A/S, 추천인)";
         return;
       }
 
@@ -839,7 +846,7 @@
       if (lower.includes('ubi') || query.includes('이유') || query.includes('유비아이') || query.includes('기본소득')) {
         replyText.textContent =
           `[문의: ${query}]\n` +
-          `플랫폼 순수익의 30%는 UBI(기본소득) 기금으로 적립되며, 참여 조건 및 정기 정산 주기에 따라 회원에게 투명하게 배분됩니다.`;
+          `플랫폼 순수익의 30%는 기본소득 기금으로 적립되며, 참여 조건 및 정기 정산 주기에 따라 회원에게 투명하게 배분됩니다.`;
       } else if (query.includes('사회환원') || query.includes('기부') || query.includes('재단')) {
         replyText.textContent =
           `[문의: ${query}]\n` +
@@ -859,7 +866,7 @@
       } else {
         replyText.textContent =
           `[문의: ${query}]\n` +
-          `ASI 고객센터 삐니가 문의를 확인했습니다. UBI, 사회환원, 건강검진, A/S, 추천인 키워드로 입력하시면 핵심 안내를 바로 확인하실 수 있으며, 추가 문의는 support@hkwb.world로 접수됩니다.`;
+          `ASI 고객센터 삐니가 문의를 확인했습니다. 기본소득, 사회환원, 건강검진, A/S, 추천인 키워드로 입력하시면 핵심 안내를 바로 확인하실 수 있으며, 추가 문의는 support@hkwb.world로 접수됩니다.`;
       }
 
       csInput.value = "";
