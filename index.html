@@ -33,13 +33,13 @@
       background: radial-gradient(circle at 18% 12%, #22164f 0%, #0d1127 46%, #060813 100%);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: calc(116px + env(safe-area-inset-bottom));
+      padding-bottom: calc(126px + env(safe-area-inset-bottom));
       overflow-x: hidden;
       line-height: 1.5;
       direction: ltr;
     }
 
-    /* 상단 헤더: 햄버거 + 대제목 + 언어 선택기를 한 묶음으로 가깝게 배치 */
+    /* 상단 헤더: 햄버거 + 대제목 + 언어 선택기를 가깝게 배치 */
     .top-header {
       position: sticky;
       top: 0;
@@ -57,7 +57,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -79,7 +79,7 @@
     .brand-logo {
       font-size: 20px;
       font-weight: 900;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       background: linear-gradient(90deg, #ffd700, #fff099, #ffaa00);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -95,7 +95,7 @@
       font-size: 12.5px;
       font-weight: 700;
       outline: none;
-      max-width: 185px;
+      max-width: 190px;
       cursor: pointer;
     }
 
@@ -105,7 +105,7 @@
       }
 
       .lang-select {
-        max-width: 215px;
+        max-width: 220px;
         padding: 7px 14px;
         font-size: 13.5px;
       }
@@ -332,7 +332,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     @media (min-width: 768px) {
@@ -423,7 +423,7 @@
       color: #64dfdf;
     }
 
-    /* 결제 할인 & 삐니 박스 */
+    /* 결제 할인 계산기 */
     .panel-box {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -457,12 +457,42 @@
       cursor: pointer;
     }
 
+    /* 왼쪽 유튜브 · 오른쪽 틱톡 채널 바 */
+    .social-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .social-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 14px;
+      border-radius: 15px;
+      font-size: 13.5px;
+      font-weight: 900;
+      text-decoration: none;
+      color: #ffffff;
+      border: 1px solid rgba(255, 215, 0, 0.32);
+    }
+
+    .yt-btn {
+      background: linear-gradient(90deg, #b91c1c, #ef4444);
+    }
+
+    .tt-btn {
+      background: linear-gradient(90deg, #18181b, #312e81);
+    }
+
     /* 하단 3개 박스 */
     .bottom-three-boxes {
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
-      margin-top: 14px;
+      margin-top: 10px;
       margin-bottom: 18px;
     }
 
@@ -499,6 +529,125 @@
     .bottom-info-desc {
       font-size: 12.5px;
       color: var(--text-sub);
+    }
+
+    /* ASI 고객센터 삐니 플로팅 버튼 & 채팅 패널 */
+    .ppini-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      z-index: 1400;
+      background: linear-gradient(135deg, #ffd700, #f59e0b);
+      color: #090b1a;
+      border: 2px solid #fff3b0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ppini-panel {
+      position: fixed;
+      right: 16px;
+      bottom: calc(138px + env(safe-area-inset-bottom));
+      width: min(350px, calc(100vw - 32px));
+      background: linear-gradient(180deg, #171c46 0%, #0b0e24 100%);
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      border-radius: 18px;
+      padding: 14px;
+      z-index: 1450;
+      display: none;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .ppini-panel.active {
+      display: block;
+    }
+
+    .ppini-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.22);
+      margin-bottom: 10px;
+    }
+
+    .ppini-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .ppini-close {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .ppini-log {
+      max-height: 180px;
+      overflow-y: auto;
+      background: #090c20;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ppini-msg-bot {
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.28);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: #fff8d6;
+    }
+
+    .ppini-msg-user {
+      background: rgba(58, 134, 255, 0.22);
+      border: 1px solid rgba(58, 134, 255, 0.4);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: #ffffff;
+      align-self: flex-end;
+    }
+
+    .ppini-input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .ppini-input {
+      flex: 1;
+      background: #0d1029;
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: #ffffff;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .ppini-send {
+      background: linear-gradient(90deg, #ffd700, #ffb703);
+      color: #090b1a;
+      border: none;
+      border-radius: 10px;
+      padding: 0 12px;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
     }
 
     /* 하단 고정 3버튼 바 */
@@ -552,7 +701,7 @@
 
     .toast {
       position: fixed;
-      bottom: calc(88px + env(safe-area-inset-bottom));
+      bottom: calc(130px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       background: rgba(255, 215, 0, 0.96);
@@ -573,7 +722,7 @@
   <!-- 상단 헤더: 햄버거 + 대제목 + 언어 선택기를 한쪽에 붙여서 배치 -->
   <header class="top-header">
     <div class="top-header-inner">
-      <button class="hamburger-btn" onclick="toggleDrawer()" aria-label="Menu">☰</button>
+      <button type="button" class="hamburger-btn" onclick="toggleDrawer()" aria-label="Menu">☰</button>
       <div class="brand-logo" data-i18n="brand_title"></div>
       <select id="languageSelector" class="lang-select" onchange="changeLanguage(this.value)"></select>
     </div>
@@ -584,16 +733,17 @@
   <aside id="sideDrawer" class="side-drawer">
     <div class="drawer-header">
       <span class="drawer-title">HK-NEXUS MENU</span>
-      <button class="drawer-close" onclick="toggleDrawer()">✕</button>
+      <button type="button" class="drawer-close" onclick="toggleDrawer()">✕</button>
     </div>
-    <button class="drawer-item" onclick="scrollToSection('sec-models')">👓 <span data-i18n="nav_models"></span></button>
-    <button class="drawer-item" onclick="scrollToSection('sec-features')">🌐 <span data-i18n="nav_features"></span></button>
-    <button class="drawer-item" onclick="scrollToSection('sec-discount')">π <span data-i18n="nav_discount"></span></button>
-    <button class="drawer-item highlight" onclick="openDocModal('whitepaper')">📜 <span data-i18n="nav_whitepaper"></span></button>
-    <button class="drawer-item highlight" onclick="openDocModal('faq')">❓ <span data-i18n="nav_faq"></span></button>
-    <button class="drawer-item" onclick="openDocModal('terms')">📄 <span data-i18n="nav_terms"></span></button>
-    <button class="drawer-item" onclick="openDocModal('privacy')">🔒 <span data-i18n="nav_privacy"></span></button>
-    <button class="drawer-item" onclick="openDocModal('aml')">🛡️ <span data-i18n="nav_aml"></span></button>
+    <button type="button" class="drawer-item" onclick="scrollToSection('sec-models')">👓 <span data-i18n="nav_models"></span></button>
+    <button type="button" class="drawer-item" onclick="scrollToSection('sec-features')">🌐 <span data-i18n="nav_features"></span></button>
+    <button type="button" class="drawer-item" onclick="scrollToSection('sec-discount')">π <span data-i18n="nav_discount"></span></button>
+    <button type="button" class="drawer-item highlight" onclick="togglePpiniPanel(true)">🤖 <span data-i18n="ppini_btn"></span></button>
+    <button type="button" class="drawer-item highlight" onclick="openDocModal('whitepaper')">📜 <span data-i18n="nav_whitepaper"></span></button>
+    <button type="button" class="drawer-item highlight" onclick="openDocModal('faq')">❓ <span data-i18n="nav_faq"></span></button>
+    <button type="button" class="drawer-item" onclick="openDocModal('terms')">📄 <span data-i18n="nav_terms"></span></button>
+    <button type="button" class="drawer-item" onclick="openDocModal('privacy')">🔒 <span data-i18n="nav_privacy"></span></button>
+    <button type="button" class="drawer-item" onclick="openDocModal('aml')">🛡️ <span data-i18n="nav_aml"></span></button>
     <a href="https://hkwb.world/" target="_blank" rel="noopener" class="drawer-item highlight">🏦 HKWB</a>
   </aside>
 
@@ -602,7 +752,7 @@
     <div class="doc-modal-card" onclick="event.stopPropagation()">
       <div class="doc-modal-head">
         <div id="docModalTitle" class="doc-modal-title"></div>
-        <button id="docModalCloseBtn" class="doc-modal-close" onclick="closeDocModal()"></button>
+        <button type="button" id="docModalCloseBtn" class="doc-modal-close" onclick="closeDocModal()"></button>
       </div>
       <div id="docModalBody" class="doc-modal-body"></div>
     </div>
@@ -698,6 +848,16 @@
       <button type="button" class="btn-gold" onclick="calcDiscount()" data-i18n="disc_btn"></button>
     </section>
 
+    <!-- 왼쪽 유튜브 · 오른쪽 틱톡 -->
+    <section class="social-row">
+      <a href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener" class="social-link-btn yt-btn">
+        ▶ <span data-i18n="yt_label"></span>
+      </a>
+      <a href="https://www.tiktok.com/@Hyekong2026" target="_blank" rel="noopener" class="social-link-btn tt-btn">
+        ♪ <span data-i18n="tt_label"></span>
+      </a>
+    </section>
+
     <!-- 하단 3개 박스 -->
     <section class="bottom-three-boxes">
       <button type="button" class="bottom-info-box" onclick="openDocModal('terms')">
@@ -715,6 +875,23 @@
     </section>
 
   </main>
+
+  <!-- ASI 고객센터 삐니 패널 & 버튼 -->
+  <div id="ppiniPanel" class="ppini-panel">
+    <div class="ppini-head">
+      <div class="ppini-title">🤖 <span data-i18n="ppini_title"></span></div>
+      <button type="button" class="ppini-close" onclick="togglePpiniPanel(false)">✕</button>
+    </div>
+    <div id="ppiniLog" class="ppini-log"></div>
+    <div class="ppini-input-row">
+      <input type="text" id="ppiniInput" class="ppini-input" placeholder="삐니에게 문의..." onkeydown="if(event.key==='Enter') sendPpiniMessage()" />
+      <button type="button" class="ppini-send" onclick="sendPpiniMessage()" data-i18n="ppini_send"></button>
+    </div>
+  </div>
+
+  <button type="button" class="ppini-fab" onclick="togglePpiniPanel()">
+    🤖 <span data-i18n="ppini_btn"></span>
+  </button>
 
   <!-- 하단 고정 3버튼 -->
   <nav class="bottom-nav">
@@ -822,6 +999,12 @@
         disc_orig: "원금",
         disc_save: "10% 할인액",
         disc_final: "결제 금액",
+        yt_label: "유튜브 @Hyekong2026",
+        tt_label: "틱톡 @Hyekong2026",
+        ppini_btn: "ASI 고객센터 삐니",
+        ppini_title: "ASI 고객센터 삐니",
+        ppini_send: "전송",
+        ppini_hello: "안녕하세요! ASI 고객센터 삐니입니다. 30g 안경폰(기본·해온·라온·누리온), 10% 할인, 추천인 ljw2358 문의를 도와드릴게요.",
         nav_models: "안경폰 4종 라인업",
         nav_features: "HK 넥서스 핵심 생태계",
         nav_discount: "파이결재 10% 할인",
@@ -868,6 +1051,12 @@
         disc_orig: "Original",
         disc_save: "10% Discount",
         disc_final: "Final Amount",
+        yt_label: "YouTube @Hyekong2026",
+        tt_label: "TikTok @Hyekong2026",
+        ppini_btn: "ASI Support Ppini",
+        ppini_title: "ASI Customer Center Ppini",
+        ppini_send: "Send",
+        ppini_hello: "Hello! I am ASI Support Ppini. Ask me about 30g glasses models, 10% Pi discount, or referral ljw2358.",
         nav_models: "4 Glasses Models",
         nav_features: "Core Ecosystem",
         nav_discount: "Pi Pay 10% Off",
@@ -887,64 +1076,64 @@
     };
 
     const EXTRA_60_MAP = {
-      "ja": ["HK ネクサス", "日常を超える金融の基準、HK ネクサスが共にします。", "4モデル展開", "基本", "ヘオン", "ラオン", "ヌリオン", "Pi決済 10%割引 計算機", "割引計算"],
-      "zh-CN": ["HK 枢纽", "超越日常的金融标准，HK 枢纽与您同行。", "4款眼镜手机型号", "基础版", "海温", "罗恩", "努里温", "Pi支付 10% 折扣计算器", "计算折扣"],
-      "zh-TW": ["HK 樞紐", "超越日常的金融標準，HK 樞紐與您同行。", "4款眼鏡手機型號", "基礎版", "海溫", "羅恩", "努里溫", "Pi支付 10% 折扣計算機", "計算折扣"],
-      "es": ["HK NEXUS", "Más Allá de lo Cotidiano, HK NEXUS Marca el Estándar.", "4 Modelos de Gafas", "Básico", "Haeon", "Raon", "Nurion", "Calculadora 10% Descuento Pi", "Calcular"],
-      "fr": ["HK NEXUS", "Au-delà du Quotidien, HK NEXUS Fixe le Standard.", "4 Modèles Lunettes", "Basique", "Haeon", "Raon", "Nurion", "Calculateur Remise 10% Pi", "Calculer"],
-      "de": ["HK NEXUS", "Über den Alltag Hinaus – HK NEXUS Setzt den Standard.", "4 Brillenmodelle", "Basis", "Haeon", "Raon", "Nurion", "10% Pi-Rabattrechner", "Berechnen"],
-      "ru": ["HK NEXUS", "За пределами повседневности — новый стандарт HK NEXUS.", "4 модели очков", "Базовая", "Хэон", "Раон", "Нурион", "Калькулятор скидки 10% Pi", "Рассчитать"],
-      "pt": ["HK NEXUS", "Além do Cotidiano, HK NEXUS Define o Padrão.", "4 Modelos de Óculos", "Básico", "Haeon", "Raon", "Nurion", "Calculadora Desconto 10% Pi", "Calcular"],
-      "vi": ["HK NEXUS", "Vượt Trên Thường Nhật, HK NEXUS Kiến Tạo Chuẩn Mực.", "4 Dòng Kính Thông Minh", "Cơ Bản", "Haeon", "Raon", "Nurion", "Máy Tính Giảm 10% Pi", "Tính Toán"],
-      "th": ["HK เน็กซัส", "มาตรฐานการเงินที่เหนือกว่า HK เน็กซัส เคียงข้างคุณ", "4 รุ่นแว่นอัจฉริยะ", "พื้นฐาน", "แฮออน", "ราออน", "นูริออน", "คำนวณส่วนลด Pi 10%", "คำนวณ"],
-      "id": ["HK NEXUS", "Melampaui Keseharian, HK NEXUS Menetapkan Standar Baru.", "4 Model Kacamata Pintar", "Dasar", "Haeon", "Raon", "Nurion", "Kalkulator Diskon 10% Pi", "Hitung"],
-      "ms": ["HK NEXUS", "Melangkaui Harian, HK NEXUS Menetapkan Piawaian Baharu.", "4 Model Cermin Mata Pintar", "Asas", "Haeon", "Raon", "Nurion", "Kalkulator Diskaun 10% Pi", "Kira"],
-      "hi": ["HK नेक्सस", "रोज़मर्रा से आगे, HK नेक्सस नया मानक तय करता है।", "4 स्मार्ट ग्लासेस मॉडल", "बेसिक", "हेऑन", "राऑन", "नूरिऑन", "Pi भुगतान 10% छूट कैलकुलेटर", "गणना करें"],
-      "bn": ["HK নেক্সাস", "দৈনন্দিনতার বাইরে, HK নেক্সাস নতুন মানদণ্ড তৈরি করে।", "৪টি স্মার্ট গ্লাসেস মডেল", "বেসিক", "হেওন", "রাওন", "নুরিওন", "Pi পেমেন্ট ১০% ছাড় ক্যালকুলেটর", "হিসাব করুন"],
-      "ar": ["HK نيكسوس", "أبعد من اليومي، HK نيكسوس يضع المعيار الجديد.", "4 طرازات نظارات ذكية", "أساسي", "هيون", "راون", "نوريون", "حاسبة خصم 10% بـ Pi", "احسب"],
-      "tr": ["HK NEXUS", "Günlüğün Ötesinde, HK NEXUS Yeni Standardı Belirler.", "4 Akıllı Gözlük Modeli", "Temel", "Haeon", "Raon", "Nurion", "Pi Ödeme %10 İndirim Hesaplayıcı", "Hesapla"],
-      "it": ["HK NEXUS", "Oltre il Quotidiano, HK NEXUS Definisce lo Standard.", "4 Modelli Smart Glasses", "Base", "Haeon", "Raon", "Nurion", "Calcolatore Sconto 10% Pi", "Calcola"],
-      "nl": ["HK NEXUS", "Voorbij het Alledaagse, HK NEXUS Zet de Standaard.", "4 Brilmodellen", "Basis", "Haeon", "Raon", "Nurion", "10% Pi Kortingscalculator", "Bereken"],
-      "pl": ["HK NEXUS", "Ponad Codzienność, HK NEXUS Wyznacza Standard.", "4 Modele Okularów", "Podstawowy", "Haeon", "Raon", "Nurion", "Kalkulator Rabatu 10% Pi", "Oblicz"],
-      "uk": ["HK NEXUS", "За межами буденності — новий стандарт HK NEXUS.", "4 моделі окулярів", "Базова", "Хеон", "Раон", "Нуріон", "Калькулятор знижки 10% Pi", "Розрахувати"],
-      "sv": ["HK NEXUS", "Bortom Vardagen, HK NEXUS Sätter Standarden.", "4 Glasögonmodeller", "Bas", "Haeon", "Raon", "Nurion", "10% Pi Rabattkalkylator", "Beräkna"],
-      "no": ["HK NEXUS", "Utover Hverdagen, HK NEXUS Setter Standarden.", "4 Brillemodeller", "Basis", "Haeon", "Raon", "Nurion", "10% Pi Rabattkalkulator", "Beregn"],
-      "da": ["HK NEXUS", "Ud over Hverdagen, HK NEXUS Sætter Standarden.", "4 Brillemodeller", "Basis", "Haeon", "Raon", "Nurion", "10% Pi Rabatberegner", "Beregn"],
-      "fi": ["HK NEXUS", "Arjen Yläpuolella, HK NEXUS Asettaa Standardin.", "4 Älylasimallia", "Perus", "Haeon", "Raon", "Nurion", "10% Pi Alennuslaskuri", "Laske"],
-      "el": ["HK NEXUS", "Πέρα από την Καθημερινότητα, το HK NEXUS Ορίζει το Πρότυπο.", "4 Μοντέλα Γυαλιών", "Βασικό", "Haeon", "Raon", "Nurion", "Υπολογιστής Έκπτωσης 10% Pi", "Υπολογισμός"],
-      "cs": ["HK NEXUS", "Za Hranicemi Běžného Dne, HK NEXUS Nastavuje Standard.", "4 Modely Brýlí", "Základní", "Haeon", "Raon", "Nurion", "Kalkulačka Slevy 10% Pi", "Spočítat"],
-      "hu": ["HK NEXUS", "A Mindennapokon Túl – a HK NEXUS Szabja a Szabványt.", "4 Okosszemüveg Modell", "Alap", "Haeon", "Raon", "Nurion", "10% Pi Kedvezmény Kalkulátor", "Számítás"],
-      "ro": ["HK NEXUS", "Dincolo de Cotidian, HK NEXUS Stabilește Standardul.", "4 Modele Ochelari", "Bază", "Haeon", "Raon", "Nurion", "Calculator Reducere 10% Pi", "Calculează"],
-      "bg": ["HK NEXUS", "Отвъд ежедневието — новият стандарт HK NEXUS.", "4 модела очила", "Базов", "Хеон", "Раон", "Нурион", "Калкулатор 10% отстъпка Pi", "Изчисли"],
-      "hr": ["HK NEXUS", "Iznad Svakodnevnice, HK NEXUS Postavlja Standard.", "4 Modela Naočala", "Osnovni", "Haeon", "Raon", "Nurion", "Kalkulator Popusta 10% Pi", "Izračunaj"],
-      "sk": ["HK NEXUS", "Za Hranicami Bežného Dňa, HK NEXUS Nastavuje Štandard.", "4 Modely Okuliarov", "Základný", "Haeon", "Raon", "Nurion", "Kalkulačka Zľavy 10% Pi", "Vypočítať"],
-      "sl": ["HK NEXUS", "Onkraj Vsakdana, HK NEXUS Postavlja Standard.", "4 Modeli Očal", "Osnovni", "Haeon", "Raon", "Nurion", "Kalkulator Popusta 10% Pi", "Izračunaj"],
-      "sr": ["HK NEXUS", "Изван свакодневице — нови стандард HK NEXUS.", "4 модела наочара", "Основни", "Хеон", "Раон", "Нурион", "Калкулатор попуста 10% Pi", "Израчунај"],
-      "lt": ["HK NEXUS", "Už Kasdienybės Ribų — HK NEXUS Nustato Standartą.", "4 Akinių Modeliai", "Bazinis", "Haeon", "Raon", "Nurion", "10% Pi Nuolaidos Skaičiuoklė", "Skaičiuoti"],
-      "lv": ["HK NEXUS", "Pāri Ikdienai — HK NEXUS Nosaka Standartu.", "4 Briļļu Modeļi", "Pamata", "Haeon", "Raon", "Nurion", "10% Pi Atlaides Kalkulators", "Aprēķināt"],
-      "et": ["HK NEXUS", "Üle Argipäeva — HK NEXUS Seab Standardi.", "4 Prillimudelit", "Baas", "Haeon", "Raon", "Nurion", "10% Pi Sooduskalkulaator", "Arvuta"],
-      "he": ["HK NEXUS", "מעבר לשגרה, HK NEXUS קובע את הסטנדרט.", "4 דגמי משקפיים", "בסיסי", "האון", "ראון", "נוריון", "מחשבון הנחת 10% Pi", "חשב"],
-      "fa": ["HK نکسوس", "فراتر از روزمره، HK نکسوس استاندارد جدید را می سازد.", "۴ مدل عینک هوشمند", "پایه", "هئون", "رائون", "نوریون", "ماشین حساب تخفیف ۱۰٪ Pi", "محاسبه"],
-      "ur": ["HK نیکسس", "روزمرہ سے آگے، HK نیکسس نیا معیار قائم کرتا ہے۔", "4 اسمارٹ گلاسز ماڈلز", "بنیادی", "ہیون", "راؤن", "نوریون", "Pi ادائیگی 10% رعایت کیلکولیٹر", "حساب لگائیں"],
-      "ta": ["HK நெக்ஸஸ்", "அன்றாடத்தைத் தாண்டி, HK நெக்ஸஸ் புதிய தரத்தை உருவாக்குகிறது.", "4 ஸ்மார்ட் கிளாஸஸ் மாடல்கள்", "அடிப்படை", "ஹியோன்", "ராவோன்", "நூரியோன்", "Pi கட்டணம் 10% தள்ளுபடி கணிப்பான்", "கணக்கிடு"],
-      "te": ["HK నెక్సస్", "రోజువారీని మించి, HK నెక్సస్ కొత్త ప్రమాణాన్ని నిర్దేశిస్తుంది.", "4 స్మార్ట్ గ్లాసెస్ మోడల్స్", "బేసిక్", "హేయాన్", "రావన్", "నూరియాన్", "Pi చెల్లింపు 10% తగ్గింపు కాలిక్యులేటర్", "లెక్కించు"],
-      "mr": ["HK नेक्सस", "दैनंदिनपलीकडे, HK नेक्सस नवीन मानक ठरवते.", "4 स्मार्ट ग्लासेस मॉडेल्स", "बेसिक", "हेऑन", "राऑन", "नूरिऑन", "Pi पेमेंट 10% सवलत कॅल्क्युलेटर", "मोजा"],
-      "gu": ["HK નેક્સસ", "રોજિંદાથી આગળ, HK નેક્સસ નવું ધોરણ સ્થાપે છે.", "4 સ્માર્ટ ગ્લાસિસ મોડેલ્સ", "બેઝિક", "હેઓન", "રાઓન", "નૂરિઓન", "Pi ચુકવણી 10% ડિસ્કાઉન્ટ કેલ્ક્યુલેટર", "ગણતરી કરો"],
-      "kn": ["HK ನೆಕ್ಸಸ್", "ದೈನಂದಿನ ಮೀರಿ, HK ನೆಕ್ಸಸ್ ಹೊಸ ಮಾನದಂಡವನ್ನು ರೂಪಿಸುತ್ತದೆ.", "4 ಸ್ಮಾರ್ಟ್ ಗ್ಲಾಸಸ್ ಮಾದರಿಗಳು", "ಬೇಸಿಕ್", "ಹೇಯಾನ್", "ರಾವನ್", "ನೂರಿಯಾನ್", "Pi ಪಾವತಿ 10% ರಿಯಾಯಿತಿ ಕ್ಯಾಲ್ಕುಲೇಟರ್", "ಲೆಕ್ಕ ಹಾಕಿ"],
-      "ml": ["HK നെക്സസ്", "ദൈനംദിനത്തിനപ്പുറം, HK നെക്സസ് പുതിയ നിലവാരം കുറിക്കുന്നു.", "4 സ്മാർട്ട് ഗ്ലാസസ് മോഡലുകൾ", "ബേസിക്", "ഹേയോൺ", "റാവോൺ", "നൂറിയോൺ", "Pi പേയ്മെന്റ് 10% കിഴിവ് കാൽക്കുലേറ്റർ", "കണക്കാക്കുക"],
-      "pa": ["HK ਨੈਕਸਸ", "ਰੋਜ਼ਾਨਾ ਤੋਂ ਪਰੇ, HK ਨੈਕਸਸ ਨਵਾਂ ਮਿਆਰ ਬਣਾਉਂਦਾ ਹੈ।", "4 ਸਮਾਰਟ ਗਲਾਸਿਜ਼ ਮਾਡਲ", "ਬੇਸਿਕ", "ਹੇਓਨ", "ਰਾਓਨ", "ਨੂਰੀਓਨ", "Pi ਭੁਗਤਾਨ 10% ਛੋਟ ਕੈਲਕੁਲੇਟਰ", "ਗਣਨਾ ਕਰੋ"],
-      "tl": ["HK NEXUS", "Lampas sa Pang-araw-araw, HK NEXUS ang Nagtatakda ng Pamantayan.", "4 na Modelo ng Salamin", "Basic", "Haeon", "Raon", "Nurion", "Calculator ng 10% Diskwento sa Pi", "Kalkulahin"],
-      "my": ["HK NEXUS", "နေ့စဉ်ဘဝထက်ကျော်လွန်ပြီး HK NEXUS စံသစ်တင်သည်။", "မျက်မှန်ဖုန်း ၄ မျိုး", "အခြေခံ", "ဟဲအွန်", "ရာအွန်", "နူရီအွန်", "Pi ငွေပေးချေမှု ၁၀% လျှော့စျေး ဂဏန်းပေါင်းစက်", "တွက်ချက်ရန်"],
-      "km": ["HK NEXUS", "លើសពីជីវិតប្រចាំថ្ងៃ HK NEXUS កំណត់ស្តង់ដារថ្មី។", "ម៉ូដែលវ៉ែនតាឆ្លាតវៃ ៤", "មូលដ្ឋាន", "ហេអុន", "រ៉ាអុន", "នូរីអុន", "ម៉ាស៊ីនគិតលេខបញ្ចុះតម្លៃ Pi 10%", "គណនា"],
-      "lo": ["HK NEXUS", "ເກີນກວ່າຊີວິດປະຈຳວັນ HK NEXUS ສ້າງມາດຕະຖານໃໝ່.", "4 ລຸ້ນແວ່ນຕາອັດສະລິຍະ", "ພື້ນຖານ", "ແຮອອນ", "ຣາອອນ", "ນູຣີອອນ", "ເຄື່ອງຄິດໄລ່ສ່ວນຫຼຸດ Pi 10%", "ຄິດໄລ່"],
-      "mn": ["HK NEXUS", "Өдөр тутмаас давсан шинэ стандарт — HK NEXUS.", "4 загварын нүдний шил", "Үндсэн", "Хэон", "Раон", "Нурион", "Pi төлбөрийн 10% хөнгөлөлтийн тооцоолуур", "Тооцоолох"],
-      "uz": ["HK NEXUS", "Kundalikdan Ustun, HK NEXUS Yangi Standartni Belgilaydi.", "4 ta Ko'zoynak Modeli", "Asosiy", "Haeon", "Raon", "Nurion", "Pi To'loviga 10% Chegirma Kalkulyatori", "Hisoblash"],
-      "kk": ["HK NEXUS", "Күнделіктіден тыс — HK NEXUS жаңа стандарты.", "4 көзілдірік моделі", "Базалық", "Хэон", "Раон", "Нурион", "Pi төлеміне 10% жеңілдік калькуляторы", "Есептеу"],
-      "sw": ["HK NEXUS", "Zaidi ya Kila Siku, HK NEXUS Inaweka Kiwango Kipya.", "Miwani Mahiri 4", "Msingi", "Haeon", "Raon", "Nurion", "Kikokotoo cha Punguzo la 10% Pi", "Kokotoa"],
-      "am": ["HK NEXUS", "ከዕለት ተዕለት በላይ፣ HK NEXUS አዲስ መስፈርት ያዘጋጃል።", "4 የስማርት መነጽር ሞዴሎች", "መሰረታዊ", "ሄኦን", "ራኦን", "ኑሪዮን", "የ10% Pi ቅናሽ ማስያ", "አስላ"],
-      "yo": ["HK NEXUS", "Kọjá Ìṣe Ojoojúmọ́, HK NEXUS Ń Ṣètò Ìwọ̀n Tuntun.", "Àwọn Àwòṣe Gíláàsì 4", "Ìpìlẹ̀", "Haeon", "Raon", "Nurion", "Ìṣirò Ẹdinwo 10% Pi", "Ṣírò"],
-      "zu": ["HK NEXUS", "Ngale Kwansuku Zonke, i-HK NEXUS Ibeka Izinga Elisha.", "Amamodeli Ezingilazi Ama-4", "Isisekelo", "Haeon", "Raon", "Nurion", "Isibali Sesaphulelo se-10% Pi", "Bala"],
-      "af": ["HK NEXUS", "Verder as die Alledaagse, HK NEXUS Stel die Standaard.", "4 Slimbrilmodelle", "Basies", "Haeon", "Raon", "Nurion", "10% Pi Kortingsakrekenaar", "Bereken"]
+      "ja": ["HK ネクサス", "日常を超える金融の基準、HK ネクサスが共にします。", "4モデル展開", "基本", "ヘオン", "ラオン", "ヌリオン", "Pi決済 10%割引 計算機", "割引計算", "ASI カスタマーセンター ピーニ", "送信"],
+      "zh-CN": ["HK 枢纽", "超越日常的金融标准，HK 枢纽与您同行。", "4款眼镜手机型号", "基础版", "海温", "罗恩", "努里温", "Pi支付 10% 折扣计算器", "计算折扣", "ASI 客服中心 皮妮", "发送"],
+      "zh-TW": ["HK 樞紐", "超越日常的金融標準，HK 樞紐與您同行。", "4款眼鏡手機型號", "基礎版", "海溫", "羅恩", "努里溫", "Pi支付 10% 折扣計算機", "計算折扣", "ASI 客服中心 皮妮", "發送"],
+      "es": ["HK NEXUS", "Más Allá de lo Cotidiano, HK NEXUS Marca el Estándar.", "4 Modelos de Gafas", "Básico", "Haeon", "Raon", "Nurion", "Calculadora 10% Descuento Pi", "Calcular", "Centro ASI Ppini", "Enviar"],
+      "fr": ["HK NEXUS", "Au-delà du Quotidien, HK NEXUS Fixe le Standard.", "4 Modèles Lunettes", "Basique", "Haeon", "Raon", "Nurion", "Calculateur Remise 10% Pi", "Calculer", "Support ASI Ppini", "Envoyer"],
+      "de": ["HK NEXUS", "Über den Alltag Hinaus – HK NEXUS Setzt den Standard.", "4 Brillenmodelle", "Basis", "Haeon", "Raon", "Nurion", "10% Pi-Rabattrechner", "Berechnen", "ASI Support Ppini", "Senden"],
+      "ru": ["HK NEXUS", "За пределами повседневности — новый стандарт HK NEXUS.", "4 модели очков", "Базовая", "Хэон", "Раон", "Нурион", "Калькулятор скидки 10% Pi", "Рассчитать", "Поддержка ASI Пини", "Отправить"],
+      "pt": ["HK NEXUS", "Além do Cotidiano, HK NEXUS Define o Padrão.", "4 Modelos de Óculos", "Básico", "Haeon", "Raon", "Nurion", "Calculadora Desconto 10% Pi", "Calcular", "Suporte ASI Ppini", "Enviar"],
+      "vi": ["HK NEXUS", "Vượt Trên Thường Nhật, HK NEXUS Kiến Tạo Chuẩn Mực.", "4 Dòng Kính Thông Minh", "Cơ Bản", "Haeon", "Raon", "Nurion", "Máy Tính Giảm 10% Pi", "Tính Toán", "CSKH ASI Ppini", "Gửi"],
+      "th": ["HK เน็กซัส", "มาตรฐานการเงินที่เหนือกว่า HK เน็กซัส เคียงข้างคุณ", "4 รุ่นแว่นอัจฉริยะ", "พื้นฐาน", "แฮออน", "ราออน", "นูริออน", "คำนวณส่วนลด Pi 10%", "คำนวณ", "ศูนย์บริการ ASI ปีนี", "ส่ง"],
+      "id": ["HK NEXUS", "Melampaui Keseharian, HK NEXUS Menetapkan Standar Baru.", "4 Model Kacamata Pintar", "Dasar", "Haeon", "Raon", "Nurion", "Kalkulator Diskon 10% Pi", "Hitung", "Layanan ASI Ppini", "Kirim"],
+      "ms": ["HK NEXUS", "Melangkaui Harian, HK NEXUS Menetapkan Piawaian Baharu.", "4 Model Cermin Mata Pintar", "Asas", "Haeon", "Raon", "Nurion", "Kalkulator Diskaun 10% Pi", "Kira", "Sokongan ASI Ppini", "Hantar"],
+      "hi": ["HK नेक्सस", "रोज़मर्रा से आगे, HK नेक्सस नया मानक तय करता है।", "4 स्मार्ट ग्लासेस मॉडल", "बेसिक", "हेऑन", "राऑन", "नूरिऑन", "Pi भुगतान 10% छूट कैलकुलेटर", "गणना करें", "ASI सहायता पीननी", "भेजें"],
+      "bn": ["HK নেক্সাস", "দৈনন্দিনতার বাইরে, HK নেক্সাস নতুন মানদণ্ড তৈরি করে।", "৪টি স্মার্ট গ্লাসেস মডেল", "বেসিক", "হেওন", "রাওন", "নুরিওন", "Pi পেমেন্ট ১০% ছাড় ক্যালকুলেটর", "হিসাব করুন", "ASI সহায়তা পিনি", "পাঠান"],
+      "ar": ["HK نيكسوس", "أبعد من اليومي، HK نيكسوس يضع المعيار الجديد.", "4 طرازات نظارات ذكية", "أساسي", "هيون", "راون", "نوريون", "حاسبة خصم 10% بـ Pi", "احسب", "دعم ASI بيني", "إرسال"],
+      "tr": ["HK NEXUS", "Günlüğün Ötesinde, HK NEXUS Yeni Standardı Belirler.", "4 Akıllı Gözlük Modeli", "Temel", "Haeon", "Raon", "Nurion", "Pi Ödeme %10 İndirim Hesaplayıcı", "Hesapla", "ASI Destek Ppini", "Gönder"],
+      "it": ["HK NEXUS", "Oltre il Quotidiano, HK NEXUS Definisce lo Standard.", "4 Modelli Smart Glasses", "Base", "Haeon", "Raon", "Nurion", "Calcolatore Sconto 10% Pi", "Calcola", "Supporto ASI Ppini", "Invia"],
+      "nl": ["HK NEXUS", "Voorbij het Alledaagse, HK NEXUS Zet de Standaard.", "4 Brilmodellen", "Basis", "Haeon", "Raon", "Nurion", "10% Pi Kortingscalculator", "Bereken", "ASI Support Ppini", "Versturen"],
+      "pl": ["HK NEXUS", "Ponad Codzienność, HK NEXUS Wyznacza Standard.", "4 Modele Okularów", "Podstawowy", "Haeon", "Raon", "Nurion", "Kalkulator Rabatu 10% Pi", "Oblicz", "Wsparcie ASI Ppini", "Wyślij"],
+      "uk": ["HK NEXUS", "За межами буденності — новий стандарт HK NEXUS.", "4 моделі окулярів", "Базова", "Хеон", "Раон", "Нуріон", "Калькулятор знижки 10% Pi", "Розрахувати", "Підтримка ASI Піні", "Надіслати"],
+      "sv": ["HK NEXUS", "Bortom Vardagen, HK NEXUS Sätter Standarden.", "4 Glasögonmodeller", "Bas", "Haeon", "Raon", "Nurion", "10% Pi Rabattkalkylator", "Beräkna", "ASI Support Ppini", "Skicka"],
+      "no": ["HK NEXUS", "Utover Hverdagen, HK NEXUS Setter Standarden.", "4 Brillemodeller", "Basis", "Haeon", "Raon", "Nurion", "10% Pi Rabattkalkulator", "Beregn", "ASI Support Ppini", "Send"],
+      "da": ["HK NEXUS", "Ud over Hverdagen, HK NEXUS Sætter Standarden.", "4 Brillemodeller", "Basis", "Haeon", "Raon", "Nurion", "10% Pi Rabatberegner", "Beregn", "ASI Support Ppini", "Send"],
+      "fi": ["HK NEXUS", "Arjen Yläpuolella, HK NEXUS Asettaa Standardin.", "4 Älylasimallia", "Perus", "Haeon", "Raon", "Nurion", "10% Pi Alennuslaskuri", "Laske", "ASI Tuki Ppini", "Lähetä"],
+      "el": ["HK NEXUS", "Πέρα από την Καθημερινότητα, το HK NEXUS Ορίζει το Πρότυπο.", "4 Μοντέλα Γυαλιών", "Βασικό", "Haeon", "Raon", "Nurion", "Υπολογιστής Έκπτωσης 10% Pi", "Υπολογισμός", "Υποστήριξη ASI Ppini", "Αποστολή"],
+      "cs": ["HK NEXUS", "Za Hranicemi Běžného Dne, HK NEXUS Nastavuje Standard.", "4 Modely Brýlí", "Základní", "Haeon", "Raon", "Nurion", "Kalkulačka Slevy 10% Pi", "Spočítat", "Podpora ASI Ppini", "Odeslat"],
+      "hu": ["HK NEXUS", "A Mindennapokon Túl – a HK NEXUS Szabja a Szabványt.", "4 Okosszemüveg Modell", "Alap", "Haeon", "Raon", "Nurion", "10% Pi Kedvezmény Kalkulátor", "Számítás", "ASI Ügyfélszolgálat Ppini", "Küldés"],
+      "ro": ["HK NEXUS", "Dincolo de Cotidian, HK NEXUS Stabilește Standardul.", "4 Modele Ochelari", "Bază", "Haeon", "Raon", "Nurion", "Calculator Reducere 10% Pi", "Calculează", "Suport ASI Ppini", "Trimite"],
+      "bg": ["HK NEXUS", "Отвъд ежедневието — новият стандарт HK NEXUS.", "4 модела очила", "Базов", "Хеон", "Раон", "Нурион", "Калкулатор 10% отстъпка Pi", "Изчисли", "Поддръжка ASI Пини", "Изпрати"],
+      "hr": ["HK NEXUS", "Iznad Svakodnevnice, HK NEXUS Postavlja Standard.", "4 Modela Naočala", "Osnovni", "Haeon", "Raon", "Nurion", "Kalkulator Popusta 10% Pi", "Izračunaj", "ASI Podrška Ppini", "Pošalji"],
+      "sk": ["HK NEXUS", "Za Hranicami Bežného Dňa, HK NEXUS Nastavuje Štandard.", "4 Modely Okuliarov", "Základný", "Haeon", "Raon", "Nurion", "Kalkulačka Zľavy 10% Pi", "Vypočítať", "Podpora ASI Ppini", "Odoslať"],
+      "sl": ["HK NEXUS", "Onkraj Vsakdana, HK NEXUS Postavlja Standard.", "4 Modeli Očal", "Osnovni", "Haeon", "Raon", "Nurion", "Kalkulator Popusta 10% Pi", "Izračunaj", "Podpora ASI Ppini", "Pošlji"],
+      "sr": ["HK NEXUS", "Изван свакодневице — нови стандард HK NEXUS.", "4 модела наочара", "Основни", "Хеон", "Раон", "Нурион", "Калкулатор попуста 10% Pi", "Израчунај", "ASI Подршка Пини", "Пошаљи"],
+      "lt": ["HK NEXUS", "Už Kasdienybės Ribų — HK NEXUS Nustato Standartą.", "4 Akinių Modeliai", "Bazinis", "Haeon", "Raon", "Nurion", "10% Pi Nuolaidos Skaičiuoklė", "Skaičiuoti", "ASI Pagalba Ppini", "Siųsti"],
+      "lv": ["HK NEXUS", "Pāri Ikdienai — HK NEXUS Nosaka Standartu.", "4 Briļļu Modeļi", "Pamata", "Haeon", "Raon", "Nurion", "10% Pi Atlaides Kalkulators", "Aprēķināt", "ASI Atbalsts Ppini", "Sūtīt"],
+      "et": ["HK NEXUS", "Üle Argipäeva — HK NEXUS Seab Standardi.", "4 Prillimudelit", "Baas", "Haeon", "Raon", "Nurion", "10% Pi Sooduskalkulaator", "Arvuta", "ASI Tugi Ppini", "Saada"],
+      "he": ["HK NEXUS", "מעבר לשגרה, HK NEXUS קובע את הסטנדרט.", "4 דגמי משקפיים", "בסיסי", "האון", "ראון", "נוריון", "מחשבון הנחת 10% Pi", "חשב", "תמיכת ASI פיני", "שלח"],
+      "fa": ["HK نکسوس", "فراتر از روزمره، HK نکسوس استاندارد جدید را می سازد.", "۴ مدل عینک هوشمند", "پایه", "هئون", "رائون", "نوریون", "ماشین حساب تخفیف ۱۰٪ Pi", "محاسبه", "پشتیبانی ASI پینی", "ارسال"],
+      "ur": ["HK نیکسس", "روزمرہ سے آگے، HK نیکسس نیا معیار قائم کرتا ہے۔", "4 اسمارٹ گلاسز ماڈلز", "بنیادی", "ہیون", "راؤن", "نوریون", "Pi ادائیگی 10% رعایت کیلکولیٹر", "حساب لگائیں", "ASI سپورٹ پینی", "بھیجیں"],
+      "ta": ["HK நெக்ஸஸ்", "அன்றாடத்தைத் தாண்டி, HK நெக்ஸஸ் புதிய தரத்தை உருவாக்குகிறது.", "4 ஸ்மார்ட் கிளாஸஸ் மாடல்கள்", "அடிப்படை", "ஹியோன்", "ராவோன்", "நூரியோன்", "Pi கட்டணம் 10% தள்ளுபடி கணிப்பான்", "கணக்கிடு", "ASI உதவி பீனி", "அனுப்பு"],
+      "te": ["HK నెక్సస్", "రోజువారీని మించి, HK నెక్సస్ కొత్త ప్రమాణాన్ని నిర్దేశిస్తుంది.", "4 స్మార్ట్ గ్లాసెస్ మోడల్స్", "బేసిక్", "హేయాన్", "రావన్", "నూరియాన్", "Pi చెల్లింపు 10% తగ్గింపు కాలిక్యులేటర్", "లెక్కించు", "ASI సహాయం పీని", "పంపు"],
+      "mr": ["HK नेक्सस", "दैनंदिनपलीकडे, HK नेक्सस नवीन मानक ठरवते.", "4 स्मार्ट ग्लासेस मॉडेल्स", "बेसिक", "हेऑन", "राऑन", "नूरिऑन", "Pi पेमेंट 10% सवलत कॅल्क्युलेटर", "मोजा", "ASI मदत पिनी", "पाठवा"],
+      "gu": ["HK નેક્સસ", "રોજિંદાથી આગળ, HK નેક્સસ નવું ધોરણ સ્થાપે છે.", "4 સ્માર્ટ ગ્લાસિસ મોડેલ્સ", "બેઝિક", "હેઓન", "રાઓન", "નૂરિઓન", "Pi ચુકવણી 10% ડિસ્કાઉન્ટ કેલ્ક્યુલેટર", "ગણતરી કરો", "ASI સપોર્ટ પીની", "મોકલો"],
+      "kn": ["HK ನೆಕ್ಸಸ್", "ದೈನಂದಿನ ಮೀರಿ, HK ನೆಕ್ಸಸ್ ಹೊಸ ಮಾನದಂಡವನ್ನು ರೂಪಿಸುತ್ತದೆ.", "4 ಸ್ಮಾರ್ಟ್ ಗ್ಲಾಸಸ್ ಮಾದರಿಗಳು", "ಬೇಸಿಕ್", "ಹೇಯಾನ್", "ರಾವನ್", "ನೂರಿಯಾನ್", "Pi ಪಾವತಿ 10% ರಿಯಾಯಿತಿ ಕ್ಯಾಲ್ಕುಲೇಟರ್", "ಲೆಕ್ಕ ಹಾಕಿ", "ASI ಬೆಂಬಲ ಪೀನಿ", "ಕಳುಹಿಸಿ"],
+      "ml": ["HK നെക്സസ്", "ദൈനംദിനത്തിനപ്പുറം, HK NEXUS പുതിയ നിലവാരം കുറിക്കുന്നു.", "4 സ്മാർട്ട് ഗ്ലാസസ് മോഡലുകൾ", "ബേസിക്", "ഹേയോൺ", "റാവോൺ", "നൂറിയോൺ", "Pi പേയ്മെന്റ് 10% കിഴിവ് കാൽക്കുലേറ്റർ", "കണക്കാക്കുക", "ASI സഹായം പീനി", "അയയ്ക്കുക"],
+      "pa": ["HK ਨੈਕਸਸ", "ਰੋਜ਼ਾਨਾ ਤੋਂ ਪਰੇ, HK ਨੈਕਸਸ ਨਵਾਂ ਮਿਆਰ ਬਣਾਉਂਦਾ ਹੈ।", "4 ਸਮਾਰਟ ਗਲਾਸਿਜ਼ ਮਾਡਲ", "ਬੇਸਿਕ", "ਹੇਓਨ", "ਰਾਓਨ", "ਨੂਰੀਓਨ", "Pi ਭੁਗਤਾਨ 10% ਛੋਟ ਕੈਲਕੁਲੇਟਰ", "ਗਣਨਾ ਕਰੋ", "ASI ਸਹਾਇਤਾ ਪੀਨੀ", "ਭੇਜੋ"],
+      "tl": ["HK NEXUS", "Lampas sa Pang-araw-araw, HK NEXUS ang Nagtatakda ng Pamantayan.", "4 na Modelo ng Salamin", "Basic", "Haeon", "Raon", "Nurion", "Calculator ng 10% Diskwento sa Pi", "Kalkulahin", "ASI Suporta Ppini", "Ipadala"],
+      "my": ["HK NEXUS", "နေ့စဉ်ဘဝထက်ကျော်လွန်ပြီး HK NEXUS စံသစ်တင်သည်။", "မျက်မှန်ဖုန်း ၄ မျိုး", "အခြေခံ", "ဟဲအွန်", "ရာအွန်", "နူရီအွန်", "Pi ငွေပေးချေမှု ၁၀% လျှော့စျေး ဂဏန်းပေါင်းစက်", "တွက်ချက်ရန်", "ASI အကူအညီ ပီနီ", "ပို့ရန်"],
+      "km": ["HK NEXUS", "លើសពីជីវិតប្រចាំថ្ងៃ HK NEXUS កំណត់ស្តង់ដារថ្មី។", "ម៉ូដែលវ៉ែនតាឆ្លាតវៃ ៤", "មូលដ្ឋាន", "ហេអុន", "រ៉ាអុន", "នូរីអុន", "ម៉ាស៊ីនគិតលេខបញ្ចុះតម្លៃ Pi 10%", "គណនា", "ជំនួយ ASI Ppini", "ផ្ញើ"],
+      "lo": ["HK NEXUS", "ເກີນກວ່າຊີວິດປະຈຳວັນ HK NEXUS ສ້າງມາດຕະຖານໃໝ່.", "4 ລຸ້ນແວ່ນຕາອັດສະລິຍະ", "ພື້ນຖານ", "ແຮອອນ", "ຣາອອນ", "ນູຣີອອນ", "ເຄື່ອງຄິດໄລ່ສ່ວນຫຼຸດ Pi 10%", "ຄິດໄລ່", "ສູນຊ່ວຍເຫຼືອ ASI Ppini", "ສົ່ງ"],
+      "mn": ["HK NEXUS", "Өдөр тутмаас давсан шинэ стандарт — HK NEXUS.", "4 загварын нүдний шил", "Үндсэн", "Хэон", "Раон", "Нурион", "Pi төлбөрийн 10% хөнгөлөлтийн тооцоолуур", "Тооцоолох", "ASI Тусламж Пини", "Илгээх"],
+      "uz": ["HK NEXUS", "Kundalikdan Ustun, HK NEXUS Yangi Standartni Belgilaydi.", "4 ta Ko'zoynak Modeli", "Asosiy", "Haeon", "Raon", "Nurion", "Pi To'loviga 10% Chegirma Kalkulyatori", "Hisoblash", "ASI Yordam Ppini", "Yuborish"],
+      "kk": ["HK NEXUS", "Күнделіктіден тыс — HK NEXUS жаңа стандарты.", "4 көзілдірік моделі", "Базалық", "Хэон", "Раон", "Нурион", "Pi төлеміне 10% жеңілдік калькуляторы", "Есептеу", "ASI Қолдау Пини", "Жіберу"],
+      "sw": ["HK NEXUS", "Zaidi ya Kila Siku, HK NEXUS Inaweka Kiwango Kipya.", "Miwani Mahiri 4", "Msingi", "Haeon", "Raon", "Nurion", "Kikokotoo cha Punguzo la 10% Pi", "Kokotoa", "Msaada wa ASI Ppini", "Tuma"],
+      "am": ["HK NEXUS", "ከዕለት ተዕለት በላይ፣ HK NEXUS አዲስ መስፈርት ያዘጋጃል።", "4 የስማርት መነጽር ሞዴሎች", "መሰረታዊ", "ሄኦን", "ራኦን", "ኑሪዮን", "የ10% Pi ቅናሽ ማስያ", "አስላ", "የASI ድጋፍ ፒኒ", "ላክ"],
+      "yo": ["HK NEXUS", "Kọjá Ìṣe Ojoojúmọ́, HK NEXUS Ń Ṣètò Ìwọ̀n Tuntun.", "Àwọn Àwòṣe Gíláàsì 4", "Ìpìlẹ̀", "Haeon", "Raon", "Nurion", "Ìṣirò Ẹdinwo 10% Pi", "Ṣírò", "Ìrànlọ́wọ́ ASI Ppini", "Fìránṣẹ́"],
+      "zu": ["HK NEXUS", "Ngale Kwansuku Zonke, i-HK NEXUS Ibeka Izinga Elisha.", "Amamodeli Ezingilazi Ama-4", "Isisekelo", "Haeon", "Raon", "Nurion", "Isibali Sesaphulelo se-10% Pi", "Bala", "Usizo lwe-ASI Ppini", "Thumela"],
+      "af": ["HK NEXUS", "Verder as die Alledaagse, HK NEXUS Stel die Standaard.", "4 Slimbrilmodelle", "Basies", "Haeon", "Raon", "Nurion", "10% Pi Kortingsakrekenaar", "Bereken", "ASI Hulp Ppini", "Stuur"]
     };
 
     let currentLang = "ko";
@@ -967,6 +1156,9 @@
         merged.model_nurion = arr[6];
         merged.disc_title = arr[7];
         merged.disc_btn = arr[8];
+        merged.ppini_title = arr[9];
+        merged.ppini_btn = arr[9];
+        merged.ppini_send = arr[10];
       }
       return merged;
     }
@@ -997,12 +1189,56 @@
       document.getElementById("docModalCloseBtn").textContent = dict.close_btn;
       updateModelSpec();
       calcDiscount();
+      renderPpiniGreeting();
       if (document.getElementById("docModalOverlay").classList.contains("active")) {
         renderDocModal();
       }
 
       const langObj = LANGUAGES_60.find(l => l.code === lang);
       showToast(`${dict.toast_lang}: ${langObj ? langObj.name : lang}`);
+    }
+
+    function renderPpiniGreeting() {
+      const log = document.getElementById("ppiniLog");
+      if (!log) return;
+      const dict = getDict(currentLang);
+      if (log.children.length === 0) {
+        const first = document.createElement("div");
+        first.className = "ppini-msg-bot";
+        first.textContent = dict.ppini_hello;
+        log.appendChild(first);
+      }
+    }
+
+    function togglePpiniPanel(forceOpen) {
+      document.getElementById("sideDrawer").classList.remove("active");
+      document.getElementById("drawerOverlay").classList.remove("active");
+      const panel = document.getElementById("ppiniPanel");
+      if (typeof forceOpen === "boolean") {
+        panel.classList.toggle("active", forceOpen);
+      } else {
+        panel.classList.toggle("active");
+      }
+      renderPpiniGreeting();
+    }
+
+    function sendPpiniMessage() {
+      const input = document.getElementById("ppiniInput");
+      const log = document.getElementById("ppiniLog");
+      const text = (input.value || "").trim();
+      if (!text) return;
+
+      const userEl = document.createElement("div");
+      userEl.className = "ppini-msg-user";
+      userEl.textContent = text;
+      log.appendChild(userEl);
+      input.value = "";
+
+      const botEl = document.createElement("div");
+      botEl.className = "ppini-msg-bot";
+      botEl.textContent = `삐니 안내: ${text} 관련 내용은 HK-NEXUS(ljw2358.github.io/HK-NEXUS) 및 추천인 ljw2358 기준으로 지원됩니다.`;
+      log.appendChild(botEl);
+      log.scrollTop = log.scrollHeight;
     }
 
     function selectModel(modelKey) {
