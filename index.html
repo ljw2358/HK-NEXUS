@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK-NEXUS — 손안의 기술로 세계를 연결하는 HK 넥서스</title>
+  <title>HK 넥서스 — 손안의 기술로 세계를 연결하는 HK 넥서스</title>
   <style>
     :root {
       --nexus-bg: #071130;
@@ -11,9 +11,8 @@
       --nexus-card: #0d1d4d;
       --nexus-card-soft: #132763;
       --nexus-header-bg: rgba(6, 15, 42, 0.96);
-      --nexus-border: rgba(125, 179, 255, 0.3);
+      --nexus-border: rgba(125, 179, 255, 0.32);
       --nexus-cyan: #38bdf8;
-      --nexus-teal: #14b8a6;
       --nexus-indigo: #6366f1;
       --nexus-gold: #ffeb00;
       --nexus-gold-strong: #ffbe2e;
@@ -35,7 +34,8 @@
       line-height: 1.55;
       min-height: 100vh;
     }
-    /* ===== 1. 상단 고정 헤더 (햄버거 삼선 · 큰 HK 넥서스 · 60개국어) ===== */
+
+    /* ===== 1. 상단 고정 헤더 (삼선 아이콘 · 중복 없는 HK 넥서스 · 60개국어) ===== */
     .top-header {
       position: sticky;
       top: 0;
@@ -43,8 +43,7 @@
       background: var(--nexus-header-bg);
       backdrop-filter: blur(12px);
       border-bottom: 1.5px solid rgba(255, 190, 46, 0.38);
-      padding: 12px 14px;
-      overflow: visible !important;
+      padding: 12px 16px;
     }
     .header-inner {
       max-width: 1120px;
@@ -52,21 +51,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
     .header-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
     }
     .header-right {
       display: flex;
       align-items: center;
-      gap: 8px;
       flex-shrink: 0;
     }
-    /* 햄버거 삼선 버튼 (글자 없이 삼선 아이콘만 표시) */
+    /* 삼선 햄버거 버튼 (텍스트 없이 삼선만 표시) */
     .header-menu-btn {
       display: inline-flex;
       align-items: center;
@@ -101,25 +99,14 @@
       background: currentColor;
       border-radius: 2px;
     }
-    .brand-center {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #ffffff;
+    /* HK 중복 배지 제거 후 단일 브랜드 타이틀 확대 */
+    .brand-title {
+      color: var(--nexus-gold);
       text-decoration: none;
       font-weight: 900;
-      font-size: 1.24rem;
+      font-size: 1.32rem;
       letter-spacing: -0.02em;
       white-space: nowrap;
-    }
-    .brand-badge {
-      background: linear-gradient(135deg, var(--nexus-gold), var(--nexus-gold-strong));
-      color: #061029;
-      font-weight: 900;
-      font-size: 0.92rem;
-      padding: 5px 9px;
-      border-radius: 8px;
-      line-height: 1.1;
     }
     /* 다국어 60개국어 선택기 */
     .lang-box {
@@ -129,7 +116,7 @@
       background: #0f1c3f;
       border: 1.5px solid rgba(255, 190, 46, 0.6);
       border-radius: 10px;
-      padding: 6px 8px;
+      padding: 6px 9px;
     }
     .lang-select {
       background: transparent;
@@ -138,7 +125,7 @@
       font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
-      max-width: 124px;
+      max-width: 132px;
     }
     .lang-select:focus {
       outline: none;
@@ -147,28 +134,81 @@
       background: #0b1633;
       color: #f8fafc;
     }
-    /* 햄버거 드로어 메뉴 */
-    .nexus-drawer {
+
+    /* ===== 2. 왼쪽 빈 화면에서 열리는 측면 슬라이드 사이드바 (Drawer) ===== */
+    .drawer-backdrop {
       display: none;
-      max-width: 1120px;
-      margin: 12px auto 0;
-      background: #0c193b;
-      border: 1.5px solid rgba(255, 190, 46, 0.5);
-      border-radius: 14px;
-      padding: 12px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.68);
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(2, 6, 17, 0.72);
+      backdrop-filter: blur(4px);
     }
-    .nexus-drawer.open {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    .drawer-backdrop.open {
+      display: block;
+    }
+    .left-sidebar-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 1600;
+      width: min(340px, 86vw);
+      background: #081333;
+      border-right: 1.5px solid rgba(255, 190, 46, 0.55);
+      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.75);
+      padding: 18px 14px 28px;
+      overflow-y: auto;
+      transform: translateX(-104%);
+      transition: transform 0.24s ease;
+      display: flex;
+      flex-direction: column;
       gap: 8px;
+      text-align: left;
+    }
+    .left-sidebar-drawer.open {
+      transform: translateX(0);
+    }
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid rgba(125, 179, 255, 0.28);
+    }
+    .sidebar-brand {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--nexus-gold);
+    }
+    .sidebar-close-btn {
+      background: #142759;
+      color: #ffffff;
+      border: 1px solid var(--nexus-border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sidebar-group-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--nexus-cyan);
+      margin-top: 8px;
+      margin-bottom: 2px;
+      padding-left: 4px;
+      letter-spacing: 0.03em;
     }
     .drawer-link {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      padding: 10px 12px;
-      background: #142759;
+      width: 100%;
+      padding: 11px 12px;
+      background: #112252;
       color: #ffffff;
       border: 1px solid rgba(125, 179, 255, 0.28);
       border-radius: 10px;
@@ -184,35 +224,58 @@
       color: #061029;
       border-color: var(--nexus-gold-strong);
     }
-    /* ===== 2. 메인 컨테이너 & 좌측 정렬 히어로 본문 ===== */
+    /* 사이드바 내 아코디언 상세 패널 (백서 50선 · FAQ 20선 · AML/KYC · MiCA · CLARITY) */
+    .sidebar-doc-panel {
+      display: none;
+      background: #050d26;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      color: #e2e8f0;
+      max-height: 220px;
+      overflow-y: auto;
+      line-height: 1.5;
+    }
+    .sidebar-doc-panel.open {
+      display: block;
+    }
+    .sidebar-doc-list {
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* ===== 3. 본문 컨테이너 (왼쪽 정렬) ===== */
     .nexus-main {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 22px 16px 44px;
+      padding: 20px 14px 44px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
       text-align: left;
     }
     .hero-banner {
       background: linear-gradient(155deg, rgba(19, 42, 108, 0.92), rgba(10, 22, 58, 0.96));
       border: 1.5px solid rgba(125, 179, 255, 0.35);
-      border-radius: 20px;
-      padding: 24px 20px;
+      border-radius: 18px;
+      padding: 22px 18px;
       text-align: left;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
     }
     .hero-headline {
-      font-size: clamp(1.38rem, 3.6vw, 2.02rem);
+      font-size: clamp(1.32rem, 3.6vw, 1.98rem);
       font-weight: 900;
       color: #ffffff;
       letter-spacing: -0.02em;
-      line-height: 1.36;
+      line-height: 1.35;
       margin-bottom: 10px;
       text-align: left;
     }
     .hero-sub {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--nexus-sub);
       margin-bottom: 14px;
       text-align: left;
@@ -222,34 +285,35 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
       background: rgba(6, 13, 34, 0.85);
       border: 1.5px solid var(--nexus-gold-strong);
       color: var(--nexus-gold);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 800;
     }
     /* 공통 섹션 카드 */
     .nexus-section {
-      background: rgba(13, 29, 77, 0.86);
+      background: rgba(13, 29, 77, 0.88);
       border: 1px solid var(--nexus-border);
       border-radius: 18px;
-      padding: 20px 18px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+      padding: 18px 16px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
       text-align: left;
     }
     .section-title {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: flex-start;
       gap: 8px;
       text-align: left;
     }
+
     /* 안경폰 4종 라인업 */
     .lineup-tabs {
       display: grid;
@@ -258,12 +322,12 @@
       margin-bottom: 12px;
     }
     .lineup-tab {
-      padding: 11px 8px;
-      border-radius: 12px;
+      padding: 10px 6px;
+      border-radius: 11px;
       border: 1px solid var(--nexus-border);
-      background: rgba(8, 19, 52, 0.85);
+      background: rgba(8, 19, 52, 0.88);
       color: #e2e8f0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.16s ease;
@@ -279,28 +343,31 @@
       border: 1px solid var(--nexus-border);
       border-radius: 12px;
       padding: 12px 14px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #e0f2fe;
       font-weight: 600;
       text-align: left;
     }
-    /* HK 넥서스 핵심 생태계 2x5 그리드 (2행 × 5열 = 10개 항목) */
-    .eco-grid {
+
+    /* ===== 4. HK 넥서스 10대 핵심 생태계 (2행 × 5열 고정 · PC/모바일 자동 정렬) ===== */
+    .eco-grid-2x5 {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      grid-template-rows: repeat(2, auto);
+      grid-template-rows: repeat(2, 1fr);
       gap: 10px;
+      width: 100%;
     }
     .eco-card {
-      background: rgba(9, 21, 58, 0.88);
+      background: rgba(9, 21, 58, 0.92);
       border: 1px solid var(--nexus-border);
-      border-radius: 14px;
-      padding: 14px 8px;
-      text-align: center;
+      border-radius: 12px;
+      padding: 13px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      text-align: center;
+      min-width: 0;
       transition: border-color 0.16s ease, transform 0.16s ease;
     }
     .eco-card:hover {
@@ -308,43 +375,52 @@
       transform: translateY(-2px);
     }
     .eco-icon {
-      font-size: 1.4rem;
-      margin-bottom: 6px;
+      font-size: 1.32rem;
+      margin-bottom: 5px;
+      line-height: 1.1;
     }
     .eco-title {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
+      line-height: 1.25;
       word-break: keep-all;
+      overflow-wrap: anywhere;
     }
     .eco-sub {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--nexus-cyan);
       font-weight: 600;
+      line-height: 1.25;
       word-break: keep-all;
+      overflow-wrap: anywhere;
     }
-    @media (max-width: 768px) {
-      .eco-grid {
+    /* 스마트폰 화면에서도 2×5 격자가 어긋나지 않고 자동 축소·정렬 */
+    @media (max-width: 640px) {
+      .eco-grid-2x5 {
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 6px;
+        grid-template-rows: repeat(2, 1fr);
+        gap: 5px;
       }
       .eco-card {
-        padding: 10px 4px;
-        border-radius: 10px;
+        padding: 9px 3px;
+        border-radius: 9px;
       }
       .eco-icon {
-        font-size: 1.15rem;
-        margin-bottom: 4px;
+        font-size: 1.05rem;
+        margin-bottom: 3px;
       }
       .eco-title {
-        font-size: 0.74rem;
+        font-size: 0.68rem;
+        letter-spacing: -0.03em;
       }
       .eco-sub {
-        font-size: 0.64rem;
-        line-height: 1.25;
+        font-size: 0.58rem;
+        letter-spacing: -0.03em;
       }
     }
+
     /* 파이결제 10% 할인 계산기 */
     .calc-input {
       width: 100%;
@@ -371,92 +447,38 @@
       border-radius: 12px;
       background: var(--nexus-gold);
       color: #071130;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 900;
       cursor: pointer;
     }
-    /* ===== 3. AS 고객센터 & ASI 삐니 + 유튜브/틱톡 바로가기 ===== */
-    .support-hub-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(125, 179, 255, 0.24);
-    }
-    .support-hub-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: var(--nexus-cyan);
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    .support-dual-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    .support-panel-card {
-      background: rgba(17, 34, 78, 0.88);
-      border: 1px solid var(--nexus-border);
+
+    /* ===== 5. ASI 삐니 단독 풀폭 카드 + 공식 유튜브/틱톡 ===== */
+    .bbini-full-card {
+      background: rgba(17, 34, 78, 0.9);
+      border: 1px solid rgba(99, 102, 241, 0.45);
       border-radius: 14px;
-      padding: 15px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      width: 100%;
       text-align: left;
     }
-    .support-panel-card h3 {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: #e0f2fe;
-    }
-    .support-panel-card p {
-      font-size: 0.86rem;
-      color: var(--nexus-sub);
-    }
-    .as-chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .as-chip-btn {
-      background: rgba(6, 13, 34, 0.88);
-      color: #cbd5e1;
-      border: 1px solid rgba(125, 179, 255, 0.32);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .as-chip-btn.active,
-    .as-chip-btn:hover {
-      background: var(--nexus-cyan);
-      color: #041024;
-      border-color: var(--nexus-cyan);
-    }
     .bbini-chat-box {
-      background: rgba(6, 13, 34, 0.88);
-      border: 1px solid rgba(99, 102, 241, 0.4);
+      background: rgba(6, 13, 34, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 12px;
-      padding: 12px;
-      font-size: 0.85rem;
+      padding: 13px 14px;
+      font-size: 0.88rem;
       color: #e2e8f0;
       min-height: 76px;
+      line-height: 1.55;
       text-align: left;
     }
     .bbini-input-row {
       display: flex;
       gap: 8px;
+      width: 100%;
     }
     .bbini-input {
       flex: 1;
@@ -464,16 +486,16 @@
       color: #f8fafc;
       border: 1px solid var(--nexus-border);
       border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.86rem;
+      padding: 10px 12px;
+      font-size: 0.88rem;
     }
     .bbini-send-btn {
       background: linear-gradient(135deg, var(--nexus-cyan), var(--nexus-indigo));
       color: #041024;
       border: none;
       border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.86rem;
+      padding: 10px 16px;
+      font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -481,7 +503,8 @@
     .social-shortcuts-bar {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
+      margin-top: 14px;
       padding-top: 14px;
       border-top: 1px solid rgba(125, 179, 255, 0.24);
     }
@@ -489,19 +512,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 15px;
-      border-radius: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
       background: #11224a;
       border: 1px solid var(--nexus-border);
       color: #f8fafc;
       text-decoration: none;
+      font-size: 0.86rem;
       font-weight: 700;
       text-align: left;
     }
     .social-shortcut-link:hover {
       border-color: var(--nexus-cyan);
     }
-    /* ===== 4. 은행 이동 직통 바 (HKWB & HK 인터넷 은행) ===== */
+
+    /* ===== 6. 은행 이동 직통 바 (HKWB · HK 인터넷 은행) ===== */
     .bank-nav-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -514,7 +539,7 @@
       gap: 8px;
       padding: 14px 16px;
       border-radius: 14px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 900;
       text-decoration: none;
       transition: transform 0.15s ease;
@@ -530,129 +555,23 @@
       background: linear-gradient(135deg, #10b981, #059669);
       color: #ffffff;
     }
-    /* ===== 5. 고객센터 연결 허브 모달 ===== */
-    .cs-modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 2000;
-      background: rgba(2, 6, 17, 0.8);
-      backdrop-filter: blur(6px);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .cs-modal-backdrop.open {
-      display: flex;
-    }
-    .cs-modal-card {
-      width: 100%;
-      max-width: 520px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: #0b1633;
-      border: 1.5px solid rgba(56, 189, 248, 0.48);
-      border-radius: 18px;
-      padding: 20px;
-      color: var(--nexus-text);
-      text-align: left;
-    }
-    .cs-modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--nexus-border);
-      margin-bottom: 14px;
-    }
-    .cs-close-btn {
-      background: var(--nexus-card-soft);
-      color: var(--nexus-text);
-      border: 1px solid var(--nexus-border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .cs-quick-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .cs-channel-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-      padding: 11px;
-      background: var(--nexus-card-soft);
-      border: 1px solid var(--nexus-border);
-      border-radius: 12px;
-      color: var(--nexus-text);
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: left;
-    }
-    .cs-channel-sub {
-      font-size: 0.75rem;
-      color: var(--nexus-sub);
-    }
-    .cs-form-box {
-      background: rgba(6, 13, 31, 0.8);
-      border: 1px solid var(--nexus-border);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .cs-select,
-    .cs-textarea {
-      width: 100%;
-      background: var(--nexus-card-soft);
-      color: var(--nexus-text);
-      border: 1px solid var(--nexus-border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-    }
-    .cs-textarea {
-      min-height: 88px;
-      resize: vertical;
-    }
-    .cs-receipt {
-      display: none;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      color: #bbf7d0;
-      font-size: 0.84rem;
-    }
+
     .nexus-footer {
       text-align: left;
       max-width: 1040px;
       margin: 0 auto;
-      padding: 20px 16px 32px;
+      padding: 18px 14px 32px;
       color: var(--nexus-sub);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       border-top: 1px solid rgba(125, 179, 255, 0.2);
     }
     @media (max-width: 600px) {
-      .brand-center {
-        font-size: 1.14rem;
+      .brand-title {
+        font-size: 1.22rem;
       }
       .lang-select {
-        max-width: 96px;
+        max-width: 98px;
         font-size: 0.8rem;
-      }
-      .lineup-tabs {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .social-shortcuts-bar,
       .bank-nav-grid {
@@ -662,17 +581,14 @@
   </style>
 </head>
 <body id="top">
-  <!-- 1. 상단 고정 헤더 (햄버거 삼선 · HK 넥서스 · 60개국어) -->
+  <!-- 1. 상단 고정 헤더 (삼선 · HK 넥서스 · 60개국어) -->
   <header class="top-header" id="hkNexusHeader">
     <div class="header-inner">
       <div class="header-left">
-        <button type="button" class="header-menu-btn" id="openDrawerBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nexusDrawer">
+        <button type="button" class="header-menu-btn" id="openDrawerBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nexusLeftSidebar">
           <span class="hamburger-bars" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
-        <a href="#top" class="brand-center">
-          <span class="brand-badge">HK</span>
-          <span data-i18n="brand_nexus">HK 넥서스</span>
-        </a>
+        <a href="#top" class="brand-title" data-i18n="brand_nexus">HK 넥서스</a>
       </div>
       <div class="header-right">
         <div class="lang-box">
@@ -681,26 +597,72 @@
         </div>
       </div>
     </div>
-    <!-- 햄버거 드로어 메뉴 -->
-    <nav id="nexusDrawer" class="nexus-drawer" aria-label="HK-NEXUS 전체 메뉴">
-      <a href="#lineup-section" class="drawer-link" onclick="closeNexusDrawer()" data-i18n="menu_lineup">👓 안경폰 4종 라인업</a>
-      <a href="#ecosystem-section" class="drawer-link" onclick="closeNexusDrawer()" data-i18n="menu_eco">⚡ HK 넥서스 핵심 생태계 (2×5)</a>
-      <a href="#pi-calc-section" class="drawer-link" onclick="closeNexusDrawer()" data-i18n="menu_calc">π 파이결제 10% 할인 계산기</a>
-      <a href="#customer-center" class="drawer-link" onclick="closeNexusDrawer()" data-i18n="menu_as_bbini">🛠️ AS 고객센터 & ASI 삐니</a>
-      <a href="#bank-transfer-section" class="drawer-link" onclick="closeNexusDrawer()" data-i18n="menu_bank_move">🏦 은행 이동 (HKWB · HK 인터넷 은행)</a>
-      <button type="button" class="drawer-link" onclick="closeNexusDrawer(); openCustomerCenterModal();" data-i18n="menu_cs_modal">🎧 고객센터 연결 허브 열기</button>
-    </nav>
   </header>
 
-  <!-- 2. 본문 영역 (좌측 정렬) -->
+  <!-- 2. 왼쪽 빈 화면에서 슬라이드되는 측면 사이드바 (백서 50선 · FAQ 20선 · AML/KYC · MiCA · CLARITY 포함) -->
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeNexusDrawer()"></div>
+  <aside id="nexusLeftSidebar" class="left-sidebar-drawer" aria-label="HK 넥서스 좌측 메뉴">
+    <div class="sidebar-head">
+      <span class="sidebar-brand" data-i18n="brand_nexus">HK 넥서스</span>
+      <button type="button" class="sidebar-close-btn" onclick="closeNexusDrawer()">✕</button>
+    </div>
+
+    <div class="sidebar-group-label">바로가기</div>
+    <a href="#lineup-section" class="drawer-link" onclick="closeNexusDrawer()"><span>👓 안경폰 4종 라인업</span><span>→</span></a>
+    <a href="#ecosystem-section" class="drawer-link" onclick="closeNexusDrawer()"><span>⚡ HK 넥서스 핵심 생태계 (2×5)</span><span>→</span></a>
+    <a href="#pi-calc-section" class="drawer-link" onclick="closeNexusDrawer()"><span>π 파이결제 10% 할인 계산기</span><span>→</span></a>
+    <a href="#asi-bbini-section" class="drawer-link" onclick="closeNexusDrawer()"><span>🤖 ASI 삐니 고객 안내</span><span>→</span></a>
+    <a href="#bank-transfer-section" class="drawer-link" onclick="closeNexusDrawer()"><span>🏦 은행 이동 (HKWB · HK 인터넷 은행)</span><span>→</span></a>
+
+    <div class="sidebar-group-label">백서 · FAQ · 글로벌 규제 보안</div>
+    <button type="button" class="drawer-link" onclick="toggleDocPanel('panelWhitepaper')">
+      <span>📘 백서 50선 (Whitepaper 50)</span><span>▼</span>
+    </button>
+    <div id="panelWhitepaper" class="sidebar-doc-panel">
+      <ol class="sidebar-doc-list" id="whitepaper50List"></ol>
+    </div>
+
+    <button type="button" class="drawer-link" onclick="toggleDocPanel('panelFaq')">
+      <span>❓ FAQ 20선 (자주 묻는 질문)</span><span>▼</span>
+    </button>
+    <div id="panelFaq" class="sidebar-doc-panel">
+      <ol class="sidebar-doc-list" id="faq20List"></ol>
+    </div>
+
+    <button type="button" class="drawer-link" onclick="toggleDocPanel('panelAml')">
+      <span>🛡️ AML / KYC 보안</span><span>▼</span>
+    </button>
+    <div id="panelAml" class="sidebar-doc-panel">
+      <strong>AML / KYC 자금세탁방지 및 신원확인 보안</strong><br />
+      HK 넥서스 및 연동 금융 허브는 국제자금세탁방지기구(FATF) 권고 기준에 따른 고객확인(KYC), 6단계 안면·신분증 검증, 이상거래탐지시스템(FDS) 및 다중 암호화 패턴 잠금을 적용하여 안전한 디지털 자산 결제를 보호합니다.
+    </div>
+
+    <button type="button" class="drawer-link" onclick="toggleDocPanel('panelMica')">
+      <span>🇪🇺 MiCA (미카) 보안</span><span>▼</span>
+    </button>
+    <div id="panelMica" class="sidebar-doc-panel">
+      <strong>유럽연합(EU) MiCA 가상자산시장법 준수 보안</strong><br />
+      준비금 100% 투명 검증, 준비자산 분리 보관, 이용자 상환권 보호 및 공시 의무를 준수하여 글로벌 표준에 부합하는 준비자산 안정성과 자산 보호 체계를 구축합니다.
+    </div>
+
+    <button type="button" class="drawer-link" onclick="toggleDocPanel('panelClarity')">
+      <span>🇺🇸 CLARITY (클라리티) 보안</span><span>▼</span>
+    </button>
+    <div id="panelClarity" class="sidebar-doc-panel">
+      <strong>미국 CLARITY Act 디지털 자산 명확성 법안 준수</strong><br />
+      디지털 상품과 결제 자산의 명확한 법적 분류, 탈중앙 네트워크 거버넌스 투명성 및 소비자 자산 분리 수탁 원칙을 준수하여 북미 및 글로벌 규제 환경에 대응합니다.
+    </div>
+  </aside>
+
+  <!-- 3. 본문 영역 (왼쪽 정렬) -->
   <main class="nexus-main">
-    <!-- 본문 메인 문구 영역 -->
-    <section class="hero-banner" aria-label="HK-NEXUS 메인 안내">
+    <!-- 메인 히어로 -->
+    <section class="hero-banner" aria-label="HK 넥서스 메인 안내">
       <h1 class="hero-headline" data-i18n="hero_headline">
         손안의 기술로 세계를 연결하는 HK 넥서스
       </h1>
       <p class="hero-sub" data-i18n="hero_sub">
-        30g 초경량 스마트 글래스 · 60개국어 실시간 통역 · ASI 삐니 비서 · HKWB · HK 인터넷 은행 연동
+        30g 초경량 안경폰 · 60개국어 실시간 통역 · ASI 삐니 비서 · HKWB · HK 인터넷 은행 연동
       </p>
       <div class="ref-pill">
         <span>추천인: ljw2358</span>
@@ -723,59 +685,59 @@
       </div>
     </section>
 
-    <!-- HK 넥서스 핵심 생태계 (2x5 그리드 · 10개 항목) -->
+    <!-- HK 넥서스 10대 핵심 생태계 (2행 × 5열 = 10개 고정 · PC/모바일 자동 정렬) -->
     <section id="ecosystem-section" class="nexus-section">
       <h2 class="section-title" data-i18n="eco_section_title">HK 넥서스 핵심 생태계 (10대 허브 · 2×5)</h2>
-      <div class="eco-grid">
+      <div class="eco-grid-2x5">
         <div class="eco-card">
           <div class="eco-icon">🪶</div>
-          <div class="eco-title" data-i18n="eco_1_title">30g 이하 경량</div>
-          <div class="eco-sub" data-i18n="eco_1_sub">초경량 프레임 설계</div>
+          <div class="eco-title">30g 이하 경량</div>
+          <div class="eco-sub">초경량 프레임</div>
         </div>
         <div class="eco-card">
           <div class="eco-icon">🔋</div>
-          <div class="eco-title" data-i18n="eco_2_title">24시간 연속 구동</div>
-          <div class="eco-sub" data-i18n="eco_2_sub">고효율 전력 관리</div>
+          <div class="eco-title">36시간 배터리</div>
+          <div class="eco-sub">태양광 보조 충전</div>
         </div>
         <div class="eco-card">
-          <div class="eco-icon">🤖</div>
-          <div class="eco-title" data-i18n="eco_3_title">ASI 삐니 연동</div>
-          <div class="eco-sub" data-i18n="eco_3_sub">24시간 음성 비서</div>
+          <div class="eco-icon">👓</div>
+          <div class="eco-title">다초점·변색</div>
+          <div class="eco-sub">시력·자외선 보호</div>
+        </div>
+        <div class="eco-card">
+          <div class="eco-icon">🩺</div>
+          <div class="eco-title">혈액 건강검진</div>
+          <div class="eco-sub">실시간 생체 체크</div>
+        </div>
+        <div class="eco-card">
+          <div class="eco-icon">💾</div>
+          <div class="eco-title">1TB 대용량</div>
+          <div class="eco-sub">백그라운드 촬영</div>
         </div>
         <div class="eco-card">
           <div class="eco-icon">🎙️</div>
-          <div class="eco-title" data-i18n="eco_4_title">60개국어 지원</div>
-          <div class="eco-sub" data-i18n="eco_4_sub">다국어 즉시 변환</div>
+          <div class="eco-title">60개국어 통역</div>
+          <div class="eco-sub">실시간 자막·음성</div>
+        </div>
+        <div class="eco-card">
+          <div class="eco-icon">🤖</div>
+          <div class="eco-title">ASI 삐니 연동</div>
+          <div class="eco-sub">24시간 음성 비서</div>
         </div>
         <div class="eco-card">
           <div class="eco-icon">π</div>
-          <div class="eco-title" data-i18n="eco_5_title">파이 결제 10%</div>
-          <div class="eco-sub" data-i18n="eco_5_sub">즉시 할인 정산</div>
+          <div class="eco-title">파이 결제 10%</div>
+          <div class="eco-sub">즉시 할인 정산</div>
         </div>
         <div class="eco-card">
           <div class="eco-icon">🏦</div>
-          <div class="eco-title" data-i18n="eco_6_title">HKWB · HK 인터넷 은행</div>
-          <div class="eco-sub" data-i18n="eco_6_sub">인터넷 은행 직통 연결</div>
+          <div class="eco-title">HKWB · 인터넷은행</div>
+          <div class="eco-sub">금융 허브 직통 연결</div>
         </div>
         <div class="eco-card">
-          <div class="eco-icon">🌐</div>
-          <div class="eco-title" data-i18n="eco_7_title">FUSION 허브</div>
-          <div class="eco-sub" data-i18n="eco_7_sub">탈중앙 네트워크 통합</div>
-        </div>
-        <div class="eco-card">
-          <div class="eco-icon">🧬</div>
-          <div class="eco-title" data-i18n="eco_8_title">QuantumBIO</div>
-          <div class="eco-sub" data-i18n="eco_8_sub">차세대 바이오 헬스케어</div>
-        </div>
-        <div class="eco-card">
-          <div class="eco-icon">🦾</div>
-          <div class="eco-title" data-i18n="eco_9_title">HK-ROBOT · UAM</div>
-          <div class="eco-sub" data-i18n="eco_9_sub">로봇·도심항공 모빌리티</div>
-        </div>
-        <div class="eco-card">
-          <div class="eco-icon">🔮</div>
-          <div class="eco-title" data-i18n="eco_10_title">Hologram · UBI</div>
-          <div class="eco-sub" data-i18n="eco_10_sub">홀로그램·기본소득 환원</div>
+          <div class="eco-icon">🛠️</div>
+          <div class="eco-title">SK·KT·LG A/S</div>
+          <div class="eco-sub">전국 3사 매장 지원</div>
         </div>
       </div>
     </section>
@@ -795,81 +757,45 @@
       <div class="calc-summary" id="piCalcSummary">
         원금: ₩ 1,000,000 · 10% 할인액: -₩ 100,000 · 결제 금액: ₩ 900,000
       </div>
-      <button type="button" class="calc-cta-bar" onclick="openCustomerCenterModal()" data-i18n="calc_cta">
-        파이(Pi) 10% 할인 적용 및 상담 신청
-      </button>
+      <a
+        href="mailto:support@hkwb.world?subject=%5BHK-NEXUS%20Pi%2010%25%20%ED%95%A0%EC%9D%B8%20%EC%83%81%EB%8B%B4%5D"
+        class="calc-cta-bar"
+        style="display: block; text-align: center; text-decoration: none;"
+      >
+        파이(Pi) 10% 할인 적용 및 상담 신청 (support@hkwb.world)
+      </a>
     </section>
 
-    <!-- 3. AS 고객센터 & ASI 삐니 + 공식 유튜브/틱톡 바로가기 -->
-    <section id="customer-center" class="nexus-section" aria-label="AS 고객센터 및 ASI 삐니">
-      <div class="support-hub-header">
-        <h2 class="section-title" style="margin-bottom: 0;" data-i18n="as_bbini_hub_title">
-          🛠️ AS 고객센터 & 🤖 ASI 삐니
-        </h2>
-        <span class="support-hub-badge" data-i18n="as_bbini_badge">
-          24시간 실시간 지원 · support@hkwb.world
-        </span>
-      </div>
-      <div class="support-dual-grid">
-        <div class="support-panel-card">
-          <h3 data-i18n="as_center_title">🛠️ AS 고객센터 (A/S Customer Center)</h3>
-          <p data-i18n="as_center_desc">
-            HK-NEXUS 안경폰 기기 점검, 지갑·연동 오류, 예치·이율 및 계정 문의를 빠르게 접수하고 공식 이메일로 연결합니다.
-          </p>
-          <div class="as-chip-row" role="group" aria-label="AS 접수 유형">
-            <button type="button" class="as-chip-btn active" onclick="selectAsTopic(this, '안경폰 기기·하드웨어 A/S')">
-              👓 안경폰 A/S
-            </button>
-            <button type="button" class="as-chip-btn" onclick="selectAsTopic(this, '지갑·파이코인·연동 지원')">
-              🔗 연동·지갑 지원
-            </button>
-            <button type="button" class="as-chip-btn" onclick="selectAsTopic(this, 'QR·패턴 보안 복구')">
-              🔐 보안·패턴 문의
-            </button>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto;">
-            <button type="button" class="bbini-send-btn" onclick="openCustomerCenterModal()" data-i18n="btn_open_as_form">
-              AS · 고객센터 접수창 열기
-            </button>
-            <a
-              href="mailto:support@hkwb.world?subject=%5BHK-NEXUS%20AS%20%EA%B3%A0%EA%B0%9D%EC%84%BC%ED%84%B0%5D%20%EC%A0%91%EC%88%98"
-              class="as-chip-btn"
-              style="display: inline-flex; align-items: center; padding: 8px 12px; text-decoration: none;"
-            >
-              ✉️ support@hkwb.world
-            </a>
-          </div>
+    <!-- ASI 삐니 고객 안내 비서 (단독 풀폭 확장) -->
+    <section id="asi-bbini-section" class="nexus-section" aria-label="ASI 삐니 고객 안내">
+      <h2 class="section-title" data-i18n="asi_bbini_title">🤖 ASI 삐니 (고객 안내 비서)</h2>
+      <div class="bbini-full-card">
+        <div class="bbini-chat-box" id="asiBbiniOutput">
+          안녕하세요! HK 넥서스 전담 <strong>ASI 삐니</strong>입니다. 안경폰 라인업(기본·해온·라온·누리온), SK·KT·LG A/S, Pi 10% 할인 결제, 백서·FAQ 및 HKWB·HK 인터넷 은행 연동을 무엇이든 물어보세요.
         </div>
-        <div class="support-panel-card">
-          <h3 data-i18n="asi_bbini_title">🤖 ASI 삐니 (고객 안내 비서)</h3>
-          <div class="bbini-chat-box" id="asiBbiniOutput" data-i18n="asi_bbini_welcome">
-            안녕하세요! HK-NEXUS 전담 <strong>ASI 삐니</strong>입니다. 안경폰 라인업(기본·해온·라온·누리온), Pi 10% 할인 결제, 예치 이율 및 AS 절차를 무엇이든 물어보세요.
-          </div>
-          <div class="bbini-input-row">
-            <input
-              type="text"
-              id="asiBbiniInput"
-              class="bbini-input"
-              placeholder="예: AS 접수 방법이나 예치 이율을 알려줘"
-              onkeydown="if(event.key==='Enter') askAsiBbini();"
-            />
-            <button type="button" class="bbini-send-btn" onclick="askAsiBbini()" data-i18n="btn_ask_bbini">
-              질문
-            </button>
-          </div>
+        <div class="bbini-input-row">
+          <input
+            type="text"
+            id="asiBbiniInput"
+            class="bbini-input"
+            placeholder="예: 안경폰 A/S 방법이나 예치 이율을 알려줘"
+            onkeydown="if(event.key==='Enter') askAsiBbini();"
+          />
+          <button type="button" class="bbini-send-btn" onclick="askAsiBbini()">질문</button>
         </div>
       </div>
+
       <div class="social-shortcuts-bar" aria-label="공식 유튜브 및 틱톡 바로가기">
         <a href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer" class="social-shortcut-link">
           <div>
-            <div style="font-size: 0.75rem; color: #38bdf8;">OFFICIAL YOUTUBE</div>
+            <div style="font-size: 0.72rem; color: #38bdf8;">OFFICIAL YOUTUBE</div>
             <div>▶️ 공식 유튜브 (@Hyekong2026)</div>
           </div>
           <span>↗</span>
         </a>
         <a href="https://www.tiktok.com/@hyekong2025" target="_blank" rel="noopener noreferrer" class="social-shortcut-link">
           <div>
-            <div style="font-size: 0.75rem; color: #38bdf8;">OFFICIAL TIKTOK</div>
+            <div style="font-size: 0.72rem; color: #38bdf8;">OFFICIAL TIKTOK</div>
             <div>🎵 공식 틱톡 (@hyekong2025)</div>
           </div>
           <span>↗</span>
@@ -877,7 +803,7 @@
       </div>
     </section>
 
-    <!-- 4. 은행 이동 직통 영역 (HKWB · HK 인터넷 은행) -->
+    <!-- 은행 이동 직통 영역 (HKWB · HK 인터넷 은행) -->
     <section id="bank-transfer-section" class="nexus-section" aria-label="은행 이동 바로가기">
       <h2 class="section-title" data-i18n="bank_section_title">🏦 은행 이동 (HKWB · HK 인터넷 은행)</h2>
       <div class="bank-nav-grid">
@@ -893,72 +819,8 @@
     </section>
   </main>
 
-  <!-- 5. 고객센터 연결 허브 모달 -->
-  <div
-    class="cs-modal-backdrop"
-    id="customerCenterModal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="csModalTitle"
-    onclick="if(event.target === this) closeCustomerCenterModal();"
-  >
-    <div class="cs-modal-card">
-      <div class="cs-modal-head">
-        <div>
-          <div style="font-size: 1.08rem; font-weight: 800; color: #38bdf8;" id="csModalTitle" data-i18n="cs_modal_title">
-            🎧 HK-NEXUS 고객센터 (Customer Center)
-          </div>
-          <div class="cs-channel-sub" data-i18n="cs_modal_subtitle">
-            ASI 삐니 실시간 지원 · 공식 이메일 및 인터넷 은행 직통 연결
-          </div>
-        </div>
-        <button type="button" class="cs-close-btn" onclick="closeCustomerCenterModal()" data-i18n="btn_close">
-          닫기 ✕
-        </button>
-      </div>
-      <div class="cs-quick-grid">
-        <a href="mailto:support@hkwb.world?subject=%5BHK-NEXUS%20%EA%B3%A0%EA%B0%9D%EC%84%BC%ED%84%B0%5D%20%EB%AC%B8%EC%9D%98" class="cs-channel-btn">
-          <span>✉️ 공식 이메일 문의</span>
-          <span class="cs-channel-sub">support@hkwb.world</span>
-        </a>
-        <button type="button" class="cs-channel-btn" onclick="copySupportEmail()">
-          <span>📋 이메일 주소 복사</span>
-          <span class="cs-channel-sub" id="copyEmailStatus">클릭 시 즉시 복사</span>
-        </button>
-        <a href="https://hkwb.world" target="_blank" rel="noopener noreferrer" class="cs-channel-btn">
-          <span>🌐 HKWB 메인 허브</span>
-          <span class="cs-channel-sub">hkwb.world 은행 이동</span>
-        </a>
-        <a href="https://ljw2358.github.io/HK-BANK" target="_blank" rel="noopener noreferrer" class="cs-channel-btn">
-          <span>🏦 HK 인터넷 은행 연동</span>
-          <span class="cs-channel-sub">HK 인터넷 은행 이동</span>
-        </a>
-      </div>
-      <div class="cs-form-box">
-        <strong style="font-size: 0.9rem; color: #e0f2fe;" data-i18n="cs_direct_form_title">
-          🤖 ASI 삐니 고객센터 즉시 문의 접수
-        </strong>
-        <select id="csCategorySelect" class="cs-select" aria-label="문의 유형 선택">
-          <option value="nexus_device">안경폰 / HK-NEXUS 기기·A/S 문의</option>
-          <option value="wallet_ubi">지갑 · 파이코인(Pi) · HK 인터넷 은행 이동 문의</option>
-          <option value="deposit_rate">예치 · 이율 · 중도 해지 문의</option>
-          <option value="account_security">계정 · QR · 패턴 보안 문의</option>
-        </select>
-        <textarea
-          id="csInquiryInput"
-          class="cs-textarea"
-          placeholder="문의하실 내용을 입력해 주세요. (추천인 코드: ljw2358)"
-        ></textarea>
-        <button type="button" class="bbini-send-btn" style="width: 100%; padding: 12px;" onclick="submitNexusCustomerInquiry()" data-i18n="cs_submit_btn">
-          고객센터 문의 접수 및 이메일 연결
-        </button>
-        <div class="cs-receipt" id="csInquiryReceipt"></div>
-      </div>
-    </div>
-  </div>
-
   <footer class="nexus-footer">
-    <div>HK-NEXUS · HKWB · HK 인터넷 은행 | 총재: 이재완 (혜공) · 추천인 코드: ljw2358 · 고객지원: support@hkwb.world</div>
+    <div>HK 넥서스 · HKWB · HK 인터넷 은행 | 총재: 이재완 (혜공) · 추천인 코드: ljw2358 · 고객지원: support@hkwb.world</div>
     <div style="margin-top: 4px;">© 2026 HK Group. All Rights Reserved.</div>
   </footer>
 
@@ -1027,155 +889,30 @@
       { code: "hy", label: "60. Հայերեն (Armenian)", dir: "ltr" }
     ];
 
-    // 2. 다국어 번역 사전 (2x5 핵심 생태계 10개 항목 & HK 인터넷 은행 반영)
     const NEXUS_I18N = {
       ko: {
         brand_nexus: "HK 넥서스",
         hero_headline: "손안의 기술로 세계를 연결하는 HK 넥서스",
-        hero_sub: "30g 초경량 스마트 글래스 · 60개국어 실시간 통역 · ASI 삐니 비서 · HKWB · HK 인터넷 은행 연동",
+        hero_sub: "30g 초경량 안경폰 · 60개국어 실시간 통역 · ASI 삐니 비서 · HKWB · HK 인터넷 은행 연동",
         lineup_title: "안경폰 4종 라인업",
         eco_section_title: "HK 넥서스 핵심 생태계 (10대 허브 · 2×5)",
-        eco_1_title: "30g 이하 경량",
-        eco_1_sub: "초경량 프레임 설계",
-        eco_2_title: "24시간 연속 구동",
-        eco_2_sub: "고효율 전력 관리",
-        eco_3_title: "ASI 삐니 연동",
-        eco_3_sub: "24시간 음성 비서",
-        eco_4_title: "60개국어 지원",
-        eco_4_sub: "다국어 즉시 변환",
-        eco_5_title: "파이 결제 10%",
-        eco_5_sub: "즉시 할인 정산",
-        eco_6_title: "HKWB · HK 인터넷 은행",
-        eco_6_sub: "인터넷 은행 직통 연결",
-        eco_7_title: "FUSION 허브",
-        eco_7_sub: "탈중앙 네트워크 통합",
-        eco_8_title: "QuantumBIO",
-        eco_8_sub: "차세대 바이오 헬스케어",
-        eco_9_title: "HK-ROBOT · UAM",
-        eco_9_sub: "로봇·도심항공 모빌리티",
-        eco_10_title: "Hologram · UBI",
-        eco_10_sub: "홀로그램·기본소득 환원",
         calc_title: "파이결제 10% 할인 계산기",
-        calc_cta: "파이(Pi) 10% 할인 적용 및 상담 신청",
-        as_bbini_hub_title: "🛠️ AS 고객센터 & 🤖 ASI 삐니",
-        as_center_title: "🛠️ AS 고객센터 (A/S Customer Center)",
         asi_bbini_title: "🤖 ASI 삐니 (고객 안내 비서)",
         bank_section_title: "🏦 은행 이동 (HKWB · HK 인터넷 은행)",
         btn_go_hkwb: "HKWB 이동",
-        btn_go_hkbank: "HK 인터넷 은행 이동",
-        cs_modal_title: "🎧 HK-NEXUS 고객센터 (Customer Center)",
-        btn_close: "닫기 ✕"
+        btn_go_hkbank: "HK 인터넷 은행 이동"
       },
       en: {
-        brand_nexus: "HK-NEXUS",
-        hero_headline: "HK-NEXUS, Connecting the World with Technology in Your Hand",
-        hero_sub: "Ultra-light 30g Smart Glasses · 60 Languages Real-Time Translation · ASI 삐니 · HKWB · HK Internet Bank",
+        brand_nexus: "HK Nexus",
+        hero_headline: "HK Nexus, Connecting the World with Technology in Your Hand",
+        hero_sub: "30g Ultra-Light Smart Glasses · 60 Languages Real-Time Translation · ASI 삐니 · HKWB · HK Internet Bank",
         lineup_title: "Smart Glasses 4-Model Lineup",
-        eco_section_title: "HK-NEXUS Core Ecosystem (10 Hubs · 2×5)",
-        eco_1_title: "Under 30g Ultra-Light",
-        eco_1_sub: "Featherweight Frame",
-        eco_2_title: "24h Continuous Power",
-        eco_2_sub: "High-Efficiency Battery",
-        eco_3_title: "ASI 삐니 Sync",
-        eco_3_sub: "24/7 Voice Concierge",
-        eco_4_title: "60 Languages",
-        eco_4_sub: "Real-Time Translation",
-        eco_5_title: "10% Pi Payment",
-        eco_5_sub: "Instant Discount Settlement",
-        eco_6_title: "HKWB · HK Internet Bank",
-        eco_6_sub: "Direct Internet Bank Link",
-        eco_7_title: "FUSION Hub",
-        eco_7_sub: "Decentralized Network",
-        eco_8_title: "QuantumBIO",
-        eco_8_sub: "Next-Gen Bio Healthcare",
-        eco_9_title: "HK-ROBOT · UAM",
-        eco_9_sub: "Robotics & Urban Mobility",
-        eco_10_title: "Hologram · UBI",
-        eco_10_sub: "Hologram & Basic Income",
+        eco_section_title: "HK Nexus Core Ecosystem (10 Hubs · 2×5)",
         calc_title: "Pi Payment 10% Discount Calculator",
-        calc_cta: "Apply Pi 10% Discount & Request Consultation",
-        as_bbini_hub_title: "🛠️ A/S Customer Center & 🤖 ASI 삐니",
-        as_center_title: "🛠️ A/S Customer Center",
         asi_bbini_title: "🤖 ASI 삐니 (Support Concierge)",
         bank_section_title: "🏦 Go to Bank (HKWB · HK Internet Bank)",
         btn_go_hkwb: "Go to HKWB",
-        btn_go_hkbank: "Go to HK Internet Bank",
-        cs_modal_title: "🎧 HK-NEXUS Customer Center",
-        btn_close: "Close ✕"
-      },
-      ja: {
-        brand_nexus: "HKネクサス",
-        hero_headline: "手の中の技術で世界をつなぐ HKネクサス",
-        hero_sub: "30g超軽量スマートグラス · 60言語リアルタイム翻訳 · ASI 삐니秘書 · HKWB · HKインターネット銀行連携",
-        lineup_title: "メガネフォン4種ラインナップ",
-        eco_section_title: "HKネクサス核心エコシステム (10大ハブ · 2×5)",
-        eco_1_title: "30g以下超軽量",
-        eco_1_sub: "超軽量フレーム設計",
-        eco_2_title: "24時間連続駆動",
-        eco_2_sub: "高効率電力管理",
-        eco_3_title: "ASI 삐니 連動",
-        eco_3_sub: "24時間音声秘書",
-        eco_4_title: "60言語サポート",
-        eco_4_sub: "多言語即時変換",
-        eco_5_title: "Pi決済 10%割引",
-        eco_5_sub: "即時割引精算",
-        eco_6_title: "HKWB · HKインターネット銀行",
-        eco_6_sub: "インターネット銀行直通連携",
-        eco_7_title: "FUSION ハブ",
-        eco_7_sub: "分散ネットワーク統合",
-        eco_8_title: "QuantumBIO",
-        eco_8_sub: "次世代バイオ医療",
-        eco_9_title: "HK-ROBOT · UAM",
-        eco_9_sub: "ロボット・都市航空",
-        eco_10_title: "Hologram · UBI",
-        eco_10_sub: "ホログラム・基本所得",
-        calc_title: "Pi決済10%割引計算機",
-        calc_cta: "Pi 10%割引適用・相談申し込み",
-        as_bbini_hub_title: "🛠️ ASカスタマーセンター & 🤖 ASI 삐니",
-        as_center_title: "🛠️ ASカスタマーセンター",
-        asi_bbini_title: "🤖 ASI 삐니 (カスタマー案内秘書)",
-        bank_section_title: "🏦 銀行移動 (HKWB · HKインターネット銀行)",
-        btn_go_hkwb: "HKWB へ移動",
-        btn_go_hkbank: "HKインターネット銀行へ移動",
-        cs_modal_title: "🎧 HK-NEXUS カスタマーセンター",
-        btn_close: "閉じる ✕"
-      },
-      "zh-CN": {
-        brand_nexus: "HK 넥서스",
-        hero_headline: "以掌中科技连接世界的 HK 넥서스",
-        hero_sub: "30g超轻智能眼镜 · 60种语言实时翻译 · ASI 삐니 助手 · HKWB · HK互联网银行联动",
-        lineup_title: "眼镜手机4款产品阵容",
-        eco_section_title: "HK 넥서스 核心生态系统 (10大枢纽 · 2×5)",
-        eco_1_title: "30g以下超轻",
-        eco_1_sub: "超轻镜架设计",
-        eco_2_title: "24小时连续续航",
-        eco_2_sub: "高效电源管理",
-        eco_3_title: "ASI 삐니 联动",
-        eco_3_sub: "24小时语音助手",
-        eco_4_title: "支持60种语言",
-        eco_4_sub: "多语言即时互译",
-        eco_5_title: "Pi支付 10%优惠",
-        eco_5_sub: "即时折扣结算",
-        eco_6_title: "HKWB · HK互联网银行",
-        eco_6_sub: "互联网银行直通连接",
-        eco_7_title: "FUSION 枢纽",
-        eco_7_sub: "去中心化网络整合",
-        eco_8_title: "QuantumBIO",
-        eco_8_sub: "新一代生物医疗",
-        eco_9_title: "HK-ROBOT · UAM",
-        eco_9_sub: "机器人与城市空中交通",
-        eco_10_title: "Hologram · UBI",
-        eco_10_sub: "全息显示与基本收入",
-        calc_title: "Pi支付10%折扣计算器",
-        calc_cta: "申请Pi 10%折扣与咨询",
-        as_bbini_hub_title: "🛠️ AS客服中心 & 🤖 ASI 삐니",
-        as_center_title: "🛠️ AS客服中心",
-        asi_bbini_title: "🤖 ASI 삐니 (客服助手)",
-        bank_section_title: "🏦 银行跳转 (HKWB · HK互联网银行)",
-        btn_go_hkwb: "前往 HKWB",
-        btn_go_hkbank: "前往 HK互联网银行",
-        cs_modal_title: "🎧 HK-NEXUS 客服中心",
-        btn_close: "关闭 ✕"
+        btn_go_hkbank: "Go to HK Internet Bank"
       }
     };
 
@@ -1192,27 +929,121 @@
       });
     }
 
-    // 3. 햄버거 메뉴 제어
+    // 2. 왼쪽 빈 화면에서 열리는 측면 사이드바 제어
     const openDrawerBtn = document.getElementById("openDrawerBtn");
-    const nexusDrawer = document.getElementById("nexusDrawer");
+    const nexusLeftSidebar = document.getElementById("nexusLeftSidebar");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+
+    function openNexusDrawer() {
+      if (nexusLeftSidebar) nexusLeftSidebar.classList.add("open");
+      if (drawerBackdrop) drawerBackdrop.classList.add("open");
+      if (openDrawerBtn) openDrawerBtn.setAttribute("aria-expanded", "true");
+    }
     function closeNexusDrawer() {
-      if (!nexusDrawer) return;
-      nexusDrawer.classList.remove("open");
+      if (nexusLeftSidebar) nexusLeftSidebar.classList.remove("open");
+      if (drawerBackdrop) drawerBackdrop.classList.remove("open");
       if (openDrawerBtn) openDrawerBtn.setAttribute("aria-expanded", "false");
     }
-    if (openDrawerBtn && nexusDrawer) {
+    if (openDrawerBtn) {
       openDrawerBtn.addEventListener("click", () => {
-        const isOpen = nexusDrawer.classList.toggle("open");
-        openDrawerBtn.setAttribute("aria-expanded", String(isOpen));
+        const isOpen = nexusLeftSidebar && nexusLeftSidebar.classList.contains("open");
+        if (isOpen) closeNexusDrawer();
+        else openNexusDrawer();
       });
     }
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeNexusDrawer();
+    });
+
+    function toggleDocPanel(panelId) {
+      const target = document.getElementById(panelId);
+      if (!target) return;
+      target.classList.toggle("open");
+    }
+
+    // 3. 백서 50선 & FAQ 20선 자동 렌더링
+    const WHITEPAPER_50_TOPICS = [
+      "HK 넥서스 비전: 손안의 기술로 세계를 연결하는 차세대 스마트 글래스폰",
+      "30g 이하 초경량 인체공학 티타늄·마그네슘 프레임 설계",
+      "36시간 연속 구동 고밀도 배터리 및 태양광 보조 충전 시스템",
+      "다초점·자동 변색 스마트 렌즈 광학 기술",
+      "비침습 광학 센서 기반 실시간 혈액 건강검진 알고리즘",
+      "1TB 내장 메모리 및 3인칭 시점 백그라운드 사진·동영상 촬영",
+      "60개국어 실시간 음성 통역 및 시야 AR 자막 오버레이",
+      "ASI 삐니 음성 비서 통합 아키텍처",
+      "파이(Pi) 결제 10% 즉시 할인 정산 프로토콜",
+      "HKWB(Web3 디지털 뱅크) 및 HK 인터넷 은행 원클릭 연동",
+      "SK·KT·LG 전국 통신 3사 오프라인 매장 A/S 네트워크",
+      "기본·해온·라온·누리온 4종 모델 라인업 세분화 전략",
+      "순이익 30% 기본소득(UBI) 글로벌 환원 모델",
+      "순이익 30% HK홀딩스 전략 인수 및 국경없는의사회 등 구호기금 지원",
+      "노약자 및 전 세대를 위한 직관적 음성·시선 UX",
+      "다중 생체인증(홍채·안면) 및 점선 패턴 잠금 보안",
+      "양자 내성 암호(PQC) 기반 단말기 하드웨어 보안 모듈",
+      "탈중앙 신원증명(DID)과 안경폰 고유 키 결합 구조",
+      "저전력 엣지 AI NPU 온디바이스 추론 엔진",
+      "초광대역(UWB) 근거리 보안 결제 및 공간 인식",
+      "소상공인·가맹점 파이(Pi) QR 스캔 즉시 결제 인프라",
+      "글로벌 여행자를 위한 오프라인 60개국어 언어팩 지원",
+      "실시간 심박·혈당·혈압 이상 징후 긴급 알림 서비스",
+      "시각·청각 보조 기능을 통한 디지털 포용성 확대",
+      "위성 통신 비상 SOS 및 재난 안전망 연동",
+      "FUSION 탈중앙 네트워크 허브 데이터 동기화",
+      "QuantumBIO 차세대 정밀 헬스케어 데이터 분석",
+      "HK-ROBOT 및 도심항공모빌리티(UAM) 원격 관제 인터페이스",
+      "홀로그램 공간 디스플레이 및 원격 협업 회의 지원",
+      "친환경 재활용 소재 프레임 및 탄소중립 제조 공정",
+      "MiCA(유럽연합 가상자산시장법) 100% 준비금 투명성 준수",
+      "미국 CLARITY Act 디지털 자산 분류 및 수탁 보호 체계",
+      "FATF 권고 AML/KYC 자금세탁방지 및 FDS 실시간 탐지",
+      "예치 기간별(6개월~5년) 우대 이율 및 Web3 +2%p 가산 구조",
+      "중도 해지 2% 투명 약관 및 이용자 자산 보호 원칙",
+      "저수지(Reserve Pool) 유동성 안정화 메커니즘",
+      "자동화 마켓 메이커(AMM) 유동성 풀 및 스왑 연동",
+      "고정밀 GPS·AR 내비게이션 도보·차량 길안내",
+      "멀티 디바이스 클라우드 백업 및 분실 시 5일 안전 재발급 절차",
+      "교육·원격 의료·산업 현장을 위한 B2B 특화 모드",
+      "추천인 코드(ljw2358) 기반 글로벌 커뮤니티 보상 생태계",
+      "오픈 API 및 서드파티 DApp 스토어 확장성",
+      "프라이버시 셔터 및 촬영 LED 표시등 안전 설계",
+      "저시력자를 위한 고대비 화면 확대 및 음성 낭독 기능",
+      "글로벌 통신사 eSIM 듀얼 프로파일 자동 로밍",
+      "블록체인 영수증 발급 및 세무·회계 자동 정산",
+      "T165 글로벌 인도주의 허브 스마트 오피스 연계",
+      "하드웨어 모듈형 부품 교체를 통한 수명 연장 설계",
+      "2027~2030년 글로벌 1억 대 보급 및 빈곤 퇴치 로드맵",
+      "인류 수명 연장과 풍요로운 미래 사회를 여는 HK 그룹 선언"
+    ];
+
+    const FAQ_20_TOPICS = [
+      "Q1. HK 넥서스 안경폰 무게는 얼마인가요? — 30g 이하 초경량으로 장시간 착용에도 편안합니다.",
+      "Q2. 배터리 사용 시간은 어떻게 되나요? — 최대 36시간 연속 구동 및 태양광 보조 충전을 지원합니다.",
+      "Q3. 도수가 있는 안경 착용자도 쓸 수 있나요? — 다초점 및 자동 변색 렌즈 맞춤 제작이 가능합니다.",
+      "Q4. 건강검진 기능은 어떻게 작동하나요? — 비침습 광학 혈액 분석 센서로 주요 생체 지표를 실시간 확인합니다.",
+      "Q5. 저장 용량과 촬영 기능은 어떤가요? — 1TB 내장 메모리로 3인칭 사진·동영상 및 백그라운드 촬영을 지원합니다.",
+      "Q6. 몇 개 언어를 통역할 수 있나요? — 한국어·영어·일본어·중국어 등 60개국어 실시간 통역을 지원합니다.",
+      "Q7. 모델 라인업 4종은 어떻게 다른가요? — 기본, 해온(야외 AR), 라온(비즈니스 통역), 누리온(플래그십 금융)으로 구성됩니다.",
+      "Q8. 파이(Pi) 결제 시 10% 할인은 어떻게 받나요? — Pi 결제 선택 시 원금에서 즉시 10%가 자동 차감됩니다.",
+      "Q9. 고장 시 A/S는 어디서 받나요? — 전국 SK·KT·LG 통신 3사 매장 및 공식 고객지원(support@hkwb.world)에서 지원합니다.",
+      "Q10. ASI 삐니는 어떤 역할을 하나요? — 24시간 음성 명령으로 통역, 촬영, 금융 이체, 길안내를 돕는 전담 비서입니다.",
+      "Q11. HKWB와 HK 인터넷 은행은 바로 연결되나요? — 네, 하단 '은행 이동' 버튼과 안경폰 지갑에서 즉시 연동됩니다.",
+      "Q12. 예치 이율은 어떻게 적용되나요? — 6개월~5년 기간별 기본 이율에 HKWB는 +2%p 우대 이율이 더해집니다.",
+      "Q13. 중도 해지 시 불이익이 있나요? — 중도 해지 시에도 약정된 2% 기본 이율이 투명하게 지급됩니다.",
+      "Q14. 분실하거나 도난당하면 내 자산은 안전한가요? — 생체·패턴 잠금으로 보호되며 5일 안전 검증 후 재발급됩니다.",
+      "Q15. AML/KYC 보안은 어떻게 진행되나요? — 6단계 안면·신분증 인증 및 실시간 이상거래 탐지로 계정을 보호합니다.",
+      "Q16. MiCA와 CLARITY 규제 준수는 무엇인가요? — 유럽 MiCA 및 미국 CLARITY 기준에 맞춘 준비금·자산 분리 보호 정책입니다.",
+      "Q17. 기본소득(UBI) 재원은 어디서 나오나요? — HK 그룹 순이익의 30%를 UBI 기금으로 배분하여 사용자에게 환원합니다.",
+      "Q18. 추천인 코드는 무엇인가요? — 공식 추천인 코드는 ljw2358입니다.",
+      "Q19. 스마트폰 없이 단독 사용이 가능한가요? — 단독 통신·eSIM 및 1TB 저장공간을 갖춘 독립형 안경폰입니다.",
+      "Q20. 공식 문의 이메일은 어디인가요? — support@hkwb.world 로 언제든 문의하실 수 있습니다."
+    ];
 
     // 4. 안경폰 4종 라인업 전환
     const LINEUP_DESCS = {
       basic: "기본형 · 초경량 30g 프레임 · 3인칭 사진·동영상 촬영 및 ASI 삐니 음성 연동 지원",
       haeon: "해온(Haeon) · 고휘도 야외 AR 디스플레이 · 60개국어 실시간 자막 및 길안내 특화",
       raon: "라온(Raon) · 듀얼 마이크 노이즈 캔슬링 · 원격 업무 및 실시간 다국어 회의 통역",
-      nurion: "누리온(Nurion) · 플래그십 생체·QR 패턴 보안 인증 · HKWB·HK 인터넷 은행 다이렉트 결제"
+      nurion: "누리온(Nurion) · 플래그십 생체·패턴 보안 인증 · HKWB·HK 인터넷 은행 다이렉트 결제"
     };
     function selectLineup(btn, key) {
       document.querySelectorAll(".lineup-tab").forEach(el => el.classList.remove("active"));
@@ -1235,58 +1066,7 @@
         " · 결제 금액: ₩ " + finalPay.toLocaleString();
     }
 
-    // 6. 고객센터 모달 및 AS · ASI 삐니 기능
-    function openCustomerCenterModal() {
-      const modal = document.getElementById("customerCenterModal");
-      if (modal) modal.classList.add("open");
-    }
-    function closeCustomerCenterModal() {
-      const modal = document.getElementById("customerCenterModal");
-      if (modal) modal.classList.remove("open");
-    }
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") {
-        closeCustomerCenterModal();
-        closeNexusDrawer();
-      }
-    });
-    async function copySupportEmail() {
-      const email = "support@hkwb.world";
-      const statusEl = document.getElementById("copyEmailStatus");
-      try {
-        await navigator.clipboard.writeText(email);
-        if (statusEl) statusEl.textContent = "✅ 복사 완료: " + email;
-      } catch (_) {
-        if (statusEl) statusEl.textContent = email;
-      }
-    }
-    function submitNexusCustomerInquiry() {
-      const categoryEl = document.getElementById("csCategorySelect");
-      const inputEl = document.getElementById("csInquiryInput");
-      const receiptEl = document.getElementById("csInquiryReceipt");
-      if (!inputEl || !receiptEl) return;
-      const message = inputEl.value.trim();
-      if (!message) {
-        inputEl.focus();
-        receiptEl.style.display = "block";
-        receiptEl.textContent = "⚠️ 문의 내용을 먼저 입력해 주세요.";
-        return;
-      }
-      const categoryText = categoryEl ? categoryEl.options[categoryEl.selectedIndex].text : "일반 문의";
-      const ticketId = "HKN-" + Date.now().toString().slice(-6);
-      receiptEl.style.display = "block";
-      receiptEl.innerHTML =
-        "✅ <strong>접수 완료 (접수번호: " + ticketId + ")</strong><br/>분류: " + categoryText;
-      const mailSubject = encodeURIComponent("[HK-NEXUS 고객센터 " + ticketId + "] " + categoryText);
-      const mailBody = encodeURIComponent("접수번호: " + ticketId + "\n문의유형: " + categoryText + "\n추천인 코드: ljw2358\n[문의내용]\n" + message);
-      window.location.href = "mailto:support@hkwb.world?subject=" + mailSubject + "&body=" + mailBody;
-    }
-    let selectedAsCategory = "안경폰 기기·하드웨어 A/S";
-    function selectAsTopic(btnEl, topic) {
-      selectedAsCategory = topic;
-      document.querySelectorAll(".as-chip-btn").forEach(el => el.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-    }
+    // 6. ASI 삐니 질문 응답
     function askAsiBbini() {
       const input = document.getElementById("asiBbiniInput");
       const output = document.getElementById("asiBbiniOutput");
@@ -1296,13 +1076,15 @@
         input.focus();
         return;
       }
-      let reply = "문의하신 내용은 공식 고객지원(support@hkwb.world) 또는 고객센터 접수창을 통해 추천인 코드(ljw2358)와 함께 바로 접수하실 수 있습니다.";
+      let reply = "문의하신 내용은 좌측 삼선 메뉴(백서 50선·FAQ 20선) 또는 공식 고객지원(support@hkwb.world, 추천인 ljw2358)을 통해 안내받으실 수 있습니다.";
       if (/as|수리|고장|점검|교환/i.test(q)) {
-        reply = "🛠️ <strong>[" + selectedAsCategory + "]</strong> 접수 안내: support@hkwb.world로 증상을 남겨주시면 순차적으로 A/S 절차를 안내해 드립니다.";
+        reply = "🛠️ <strong>안경폰 A/S 안내:</strong> 전국 SK·KT·LG 통신 3사 매장 및 공식 이메일(support@hkwb.world)로 접수하시면 신속히 점검·교환해 드립니다.";
       } else if (/이율|이자|예치|해지/i.test(q)) {
-        reply = "📈 <strong>예치 이율 안내 (ASI 삐니 고시):</strong> 6개월(4~7%), 1년(6~10%), 2년(8~14%), 3년(10~18%), 5년(15~23%), 중도 해지 이율은 2%입니다.";
+        reply = "📈 <strong>예치 이율 안내:</strong> 6개월(4~7%), 1년(6~10%), 2년(8~14%), 3년(10~18%), 5년(15~23%)이며, HKWB는 +2%p 우대, 중도 해지 이율은 2%입니다.";
       } else if (/은행|hkwb|hk 인터넷 은행|송금|지갑/i.test(q)) {
-        reply = "🏦 <strong>은행 이동 안내:</strong> 하단 'HKWB 이동(hkwb.world)' 또는 'HK 인터넷 은행 이동(ljw2358.github.io/HK-BANK)' 버튼을 통해 바로 이동하실 수 있습니다.";
+        reply = "🏦 <strong>은행 이동 안내:</strong> 하단 'HKWB 이동(hkwb.world)' 또는 'HK 인터넷 은행 이동(ljw2358.github.io/HK-BANK)' 버튼을 누르시면 바로 연결됩니다.";
+      } else if (/백서|faq|미카|mica|클라리티|clarity|aml|kyc/i.test(q)) {
+        reply = "📘 <strong>백서·FAQ·규제 보안 안내:</strong> 왼쪽 상단 삼선(☰) 버튼을 누르시면 왼쪽 사이드바에서 백서 50선, FAQ 20선, AML/KYC, MiCA, CLARITY 보안 문서를 바로 확인하실 수 있습니다.";
       }
       output.innerHTML = "🤖 <strong>ASI 삐니:</strong> " + reply;
       input.value = "";
@@ -1318,7 +1100,16 @@
         applyNexusLanguage(saved);
         selectEl.addEventListener("change", e => applyNexusLanguage(e.target.value));
       }
+      const wpList = document.getElementById("whitepaper50List");
+      if (wpList) {
+        wpList.innerHTML = WHITEPAPER_50_TOPICS.map(item => "<li>" + item + "</li>").join("");
+      }
+      const faqList = document.getElementById("faq20List");
+      if (faqList) {
+        faqList.innerHTML = FAQ_20_TOPICS.map(item => "<li>" + item + "</li>").join("");
+      }
     });
   </script>
 </body>
 </html>
+
